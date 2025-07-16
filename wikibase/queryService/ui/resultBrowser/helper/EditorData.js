@@ -87,8 +87,9 @@ return class EditorData {
 		this._xmlParser = new X2JS();
 
 		this._osmauth = osmAuth({
-			oauth_consumer_key: opts.config.api.osm.oauth_key,
-			oauth_secret: opts.config.api.osm.oauth_secret,
+			client_id: opts.config.api.osm.client_id,
+			redirect_uri: `${window.location.origin}/land.html`,
+			scope: 'write_api',
 			auto: true,
 			url: this._baseUrl,
 			loading: (a, b, c) => {
