@@ -24,8 +24,7 @@ var CONFIG = ( function ( window, $ ) {
 				program: 'Sophox',
 				baseurl: 'https://www.openstreetmap.org',
 				apiurl: 'https://api.openstreetmap.org',
-				oauth_key: '9soeWHZj2aoJ27LPnW4wwOpZkQEhNKFcYO1ITdus',
-				oauth_secret: 'YK3qtCW6GBQ9U1lU3yxjXC66tdPUCOIHS0fMXrVR',
+				client_id: '9soeWHZj2aoJ27LPnW4wwOpZkQEhNKFcYO1ITdus',
 			},
 			sparql: {
 				uri: '/sparql',
@@ -66,8 +65,7 @@ var CONFIG = ( function ( window, $ ) {
 				osm: {
 					baseurl: 'https://master.apis.dev.openstreetmap.org',
 					apiurl: 'https://master.apis.dev.openstreetmap.org',
-					oauth_key: 'zUUyJWdtiP4ABHMoHjO71SarsA3CQFcjpKVsp7gp',
-					oauth_secret: 'ZSSX1cDxlhv6U3wgLq4DR6QfibVLXWGOnsLoQbAt',
+					client_id: 'zUUyJWdtiP4ABHMoHjO71SarsA3CQFcjpKVsp7gp',
 				},
 				sparql: {
 					uri: 'http://sophox.localhost/sparql',
