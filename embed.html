@@ -506,48 +506,8 @@ body {
 
 	<!-- endbuild -->
 
-	<!-- build:js js/embed.wdqs.min.js -->
-	<script src="wikibase/config.js"></script>
-	<script src="wikibase/queryService/VariableNames.js"></script>
-	<script src="wikibase/queryService/ui/i18n/getMessage.js"></script>
-	<script src="wikibase/queryService/ui/dialog/QueryExampleDialog.js"></script>
-	<script src="wikibase/queryService/ui/ResultView.js"></script>
-	<script src="wikibase/queryService/ui/resultBrowser/helper/FormatterHelper.js"></script>
-	<script src="wikibase/queryService/ui/resultBrowser/helper/Options.js"></script>
-	<script src="wikibase/queryService/ui/resultBrowser/AbstractResultBrowser.js"></script>
-	<script src="wikibase/queryService/ui/resultBrowser/AbstractChartResultBrowser.js"></script>
-	<script src="wikibase/queryService/ui/resultBrowser/AbstractDimpleChartResultBrowser.js"></script>
-	<script src="wikibase/queryService/ui/resultBrowser/ImageResultBrowser.js"></script>
-	<script src="wikibase/queryService/ui/resultBrowser/TableResultBrowser.js"></script>
-	<script src="wikibase/queryService/ui/resultBrowser/CoordinateResultBrowser.js"></script>
-	<script src="wikibase/queryService/ui/resultBrowser/TreeMapResultBrowser.js"></script>
-	<script src="wikibase/queryService/ui/resultBrowser/TreeResultBrowser.js"></script>
-	<script src="wikibase/queryService/ui/resultBrowser/BubbleChartResultBrowser.js"></script>
-	<script src="wikibase/queryService/ui/resultBrowser/LineChartResultBrowser.js"></script>
-	<script src="wikibase/queryService/ui/resultBrowser/BarChartResultBrowser.js"></script>
-	<script src="wikibase/queryService/ui/resultBrowser/ScatterChartResultBrowser.js"></script>
-	<script src="wikibase/queryService/ui/resultBrowser/AreaChartResultBrowser.js"></script>
-	<script src="wikibase/queryService/ui/resultBrowser/TimelineResultBrowser.js"></script>
-	<script src="wikibase/queryService/ui/resultBrowser/MultiDimensionResultBrowser.js"></script>
-	<script src="wikibase/queryService/ui/resultBrowser/GraphResultBrowser.js"></script>
-	<script src="wikibase/queryService/ui/resultBrowser/GraphResultBrowserNodeBrowser.js"></script>
-	<script src="wikibase/queryService/ui/resultBrowser/PolestarResultBrowser.js"></script>
-	<script src="wikibase/queryService/api/Sparql.js"></script>
-	<script src="wikibase/queryService/api/QuerySamples.js"></script>
-	<script src="wikibase/queryService/api/EntityInLanguageCache.js"></script>
-	<script src="wikibase/queryService/api/Wikibase.js"></script>
-	<script src="wikibase/queryService/api/NoOpTracking.js"></script>
-	<script src="wikibase/queryService/api/Tracking.js"></script>
-	<script src="wikibase/queryService/api/TrackingFactory.js"></script>
-	<script src="wikibase/queryService/api/UrlShortener.js"></script>
-	<script src="wikibase/queryService/RdfNamespaces.js"></script>
-	<script src="wikibase/queryService/ui/Banner.js"></script>
-	<script src="wikibase/queryService/ui/queryHelper/QueryHelper.js"></script>
-	<script src="wikibase/queryService/ui/queryHelper/SparqlQuery.js"></script>
-	<script src="wikibase/queryService/ui/queryHelper/SelectorBox.js"></script>
-	<script src="wikibase/queryService/ui/queryHelper/QueryTemplate.js"></script>
-	<script src="wikibase/queryService/ui/toolbar/ActionBar.js"></script>
-	<script src="wikibase/embedInit.js"></script>
+	<!-- build:mjs wikibase/embedInit.mjs -->
+	<script src="wikibase/embedInit.mjs" type="module"></script>
 	<!-- endbuild -->
 </body>
 </html>

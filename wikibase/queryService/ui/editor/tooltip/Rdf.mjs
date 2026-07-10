@@ -1,0 +1,132 @@
+import { api } from '../../../api/api.mjs';
+import { RdfNamespaces } from '../../../RdfNamespaces.mjs';
+
+export const TooltipRdf = ( function ( CodeMirror, $, _ ) {
+	'use strict';
+
+	/**
+	 * Wikibase RDF tooltip for codemirror editor
+	 *
+	 * @license GNU GPL v2+
+	 * @class wikibase.queryService.ui.editor.tooltip.Rdf
+	 *
+	 * @author Jonas Kress
+	 * @constructor
+	 * @param {wikibase.queryService.ui.editor.tooltip.TooltipRepository} tooltipRepository
+	 */
+	function SELF( tooltipRepository, rdfNamespaces ) {
+		this._tooltipRepository = tooltipRepository;
+		this._rdfNamespaces = rdfNamespaces;
+
+		if ( !this._api ) {
+			this._api = new api.Wikibase();
+		}
+
+		if ( !this._rdfNamespaces ) {
+			this._rdfNamespaces = RdfNamespaces;
+		}
+	}
+
+	/**
+	 * @property {wikibase.queryService.RdfNamespaces}
+	 * @private
+	 */
+	SELF.prototype._rdfNamespaces = null;
+
+	/**
+	 * @property {CodeMirror}
+	 * @private
+	 */
+	SELF.prototype._editor = null;
+
+	/**
+	 * Set the editor the onmouseover callback is registered to
+	 *
+	 * @param {CodeMirror} editor
+	 */
+	SELF.prototype.setEditor = function ( editor ) {
+		this._editor = editor;
+		this._registerHandler();
+	};
+
+	SELF.prototype._registerHandler = function () {
+		var self = this;
+
+		CodeMirror.on( this._editor.getWrapperElement(), 'mouseover', _.debounce( function ( e ) {
+			self._triggerTooltip( e );
+		}, 300 ) );
+	};// TODO: Remove CodeMirror dependency
+
+	SELF.prototype._triggerTooltip = function ( e ) {
+		this._removeToolTip();
+		this._createTooltip( e );
+	};
+
+	SELF.prototype._createTooltip = function ( e ) {
+		var posX = e.clientX,
+			posY = e.clientY + $( window ).scrollTop(),
+			token = this._editor.getTokenAt( this._editor.coordsChar( {
+				left: posX,
+				top: posY
+			} ) ).string;
+
+		if ( !token.match( /.+\:(Q|P|L)[0-9]+$/ ) ) {
+			return;
+		}
+
+		var prefixes = this._extractPrefixes( this._editor.doc.getValue() );
+		var prefix = token.split( ':', 1 )[0];
+		var entityId = token.split( ':' ).pop();
+
+		if ( !prefixes[prefix] ) {
+			return;
+		}
+
+		var self = this;
+		this._tooltipRepository.getTooltipContentForId( entityId ).then( function ( content ) {
+			self._showToolTip( content, {
+				x: posX,
+				y: posY
+			} );
+		} );
+	};
+
+	SELF.prototype._removeToolTip = function () {
+		$( '.wikibaseRDFtoolTip' ).remove();
+	};
+
+	SELF.prototype._showToolTip = function ( $content, pos ) {
+		if ( !$content || !pos ) {
+			return;
+		}
+
+		$( '<div class="panel panel-info">' ).css( 'position', 'absolute' ).css( 'z-index', '100' )
+			.css( 'max-width', '200px' ).css( {
+				top: pos.y + 2,
+				left: pos.x + 2
+			} ).addClass( 'wikibaseRDFtoolTip' ).append(
+				$( '<div class="panel-body">' ).append( $content ).css( 'padding', '10px' ) )
+			.appendTo( 'body' ).fadeIn( 'slow' );
+	};
+
+	SELF.prototype._extractPrefixes = function ( text ) {
+		var prefixes = this._rdfNamespaces.getPrefixMap( this._rdfNamespaces.ENTITY_TYPES ),
+			lines = text.split( '\n' ),
+			matches;
+
+		var self = this;
+		$.each( lines, function ( index, line ) {
+			// PREFIX wd: <http://www.wikidata.org/entity/>
+			if ( ( matches = line.match( /(PREFIX) (\S+): <([^>]+)>/ ) ) ) {
+				if ( self._rdfNamespaces.ENTITY_TYPES[matches[3]] ) {
+					prefixes[matches[2]] = self._rdfNamespaces.ENTITY_TYPES[matches[3]];
+				}
+			}
+		} );
+
+		return prefixes;
+	};
+
+	return SELF;
+
+}( CodeMirror, jQuery, _ ) );

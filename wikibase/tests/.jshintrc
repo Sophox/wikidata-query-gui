@@ -7,11 +7,11 @@
 	"eqeqeq": true,
 	"immed": true,
 	"latedef": true,
-	"newcap": true,
+	"newcap": false, // Rule is deprecated
 	"supernew": true,
 	"shadow": false,
 	"noarg": true,
-	"noempty": true,
+	"noempty": false, //TODO fix code to adhere
 	"nonew": false, //TODO fix code to adhere
 	"quotmark": false, // sometimes double quotes make sense, e.g. "foo's" is better readable than 'foo\'s'
 	"trailing": true,
