@@ -182,8 +182,7 @@ export const SparqlQuery = ( function ( $, sparqljs ) {
 	 * @param {string[]} [variables] cleanup only variables in this list
 	 */
 	SELF.prototype.cleanupVariables = function ( variables ) {
-		var self = this,
-			usedVariables = this.getTripleVariables();
+		var usedVariables = this.getTripleVariables();
 
 		// TODO check sub queries
 		var toRemove = this._query.variables.filter( function ( variable ) {
@@ -198,9 +197,9 @@ export const SparqlQuery = ( function ( $, sparqljs ) {
 			return false;
 		} );
 
-		toRemove.forEach( function ( v ) {
-			self.removeVariable( v );
-		} );
+		for ( const v of toRemove ) {
+			this.removeVariable( v );
+		}
 	};
 
 	/**

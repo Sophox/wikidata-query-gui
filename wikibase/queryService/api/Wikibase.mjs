@@ -133,9 +133,9 @@ export const Wikibase = ( function ( $ ) {
 			this._query( query ).then(
 				function ( data ) {
 					if ( data.entities ) {
-						Object.keys( data.entities ).forEach( function ( id ) {
+						for ( const id in data.entities ) {
 							self._entitiesDataCache.setKeyInLanguage( id, lang, data.entities[id] );
-						} );
+						}
 						deferred.resolve( self._entitiesDataCache.getDataForKeysInLanguage( ids, lang ) );
 					} else {
 						deferred.reject();

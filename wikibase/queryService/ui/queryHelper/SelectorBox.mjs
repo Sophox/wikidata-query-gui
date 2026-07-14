@@ -532,8 +532,7 @@ export const SelectorBox = ( function ( $ ) {
 	SELF.prototype._addItemMetaData = function ( $element, items ) {
 		var data = {};
 
-		items.forEach( function ( item ) {
-
+		for ( const item of items ) {
 			if ( !data[item.data.id] ) {
 				data[item.data.id] = {};
 			}
@@ -543,8 +542,7 @@ export const SelectorBox = ( function ( $ ) {
 			if ( item.data.propertyId ) {
 				data[item.data.id].propertyId = item.data.propertyId;
 			}
-
-		} );
+		}
 
 		$element.data( 'items', data );
 	};

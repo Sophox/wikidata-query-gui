@@ -214,13 +214,13 @@ export const AbstractDimpleChartResultBrowser = ( function ( $, _, d3, window, d
 			var hide = false,
 				newFilters = [];
 
-			filterValues.forEach( function ( field ) {
+			for ( const field of filterValues ) {
 				if ( field === e.aggField.slice( -1 )[0] ) {
 					hide = true;
 				} else {
 					newFilters.push( field );
 				}
-			} );
+			}
 
 			d3.select( this ).style( 'opacity', hide ? 0.2 : 0.8 );
 			if ( !hide ) {

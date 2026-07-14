@@ -82,9 +82,9 @@ export const BubbleChartResultBrowser = ( function ( $, d3, window ) {
 			var classes = [];
 			function recurse( name, node ) {
 				if ( node.children ) {
-					node.children.forEach( function ( child ) {
+					for ( const child of node.children ) {
 						recurse( node.name, child );
-					} );
+					}
 				} else {
 					classes.push( {
 						packageName: name,

@@ -306,18 +306,15 @@ export const App = ( function ( $, window, _, Cookies, moment ) {
 	 * @private
 	 */
 	SELF.prototype._calculateNavBarText = function () {
-		var self = this;
-		self._navbarLabelIDs.forEach( function ( label ) {
-			self._navbarLabelTexts[label] = $( label ).text();
-		} );
+		for ( const label of this._navbarLabelIDs ) {
+			this._navbarLabelTexts[label] = $( label ).text();
+		}
 	};
 
 	/**
 	 * @private
 	 */
 	SELF.prototype._toggleLabelOnResize = function ( e ) {
-		var self = this;
-
 		// To prevent getting .position and .width when the navbar is hidden
 		if ( !$( '.navbar-collapse' ).is( ':visible' ) ) {
 			return;
@@ -326,18 +323,18 @@ export const App = ( function ( $, window, _, Cookies, moment ) {
 		// This is to find a fix value, to prevent the following code run repeatingly during resizing because of #right-navbar's left and width's change
 		var languageLeft = $( '#right-navbar' ).position().left + $( '#right-navbar' ).width() - this._languageSelectorDefaultWidth;
 
-		if ( languageLeft < self._maximumWidthBeforeLineBroke ) {
-			self._navbarLabelIDs.forEach( function ( label ) {
+		if ( languageLeft < this._maximumWidthBeforeLineBroke ) {
+			for ( const label of this._navbarLabelIDs ) {
 				var targetText = '';
 				if ( label === '#language-toggle' ) {
 					targetText = '&nbsp;';
 				}
 				$( label ).html( targetText );
-			} );
+			}
 		} else {
-			self._navbarLabelIDs.forEach( function ( label ) {
-				$( label ).text( self._navbarLabelTexts[label] );
-			} );
+			for ( const label of this._navbarLabelIDs ) {
+				$( label ).text( this._navbarLabelTexts[label] );
+			}
 		}
 	};
 

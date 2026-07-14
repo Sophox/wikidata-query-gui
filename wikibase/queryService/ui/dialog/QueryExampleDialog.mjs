@@ -248,9 +248,9 @@ export const QueryExampleDialog = ( function ( $ ) {
 		return this._wikibaseApi.getLabels( tagCloud.map( function ( v ) {
 			return v.id;
 		} ) ).then( function ( data ) {
-			tagCloud.forEach( function ( tag ) {
+			for ( const tag of tagCloud ) {
 				tag.label = _.compact( data.entities[tag.id].labels )[0].value;
-			} );
+			}
 			return tagCloud;
 		} );
 	};

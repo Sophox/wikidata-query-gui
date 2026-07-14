@@ -100,9 +100,9 @@ export const ImageResultBrowser = ( function ( $, _ ) {
 			$element = $( '<div class="item hidden">' );
 
 		this._grid.append( $element );
-		components.forEach( function ( component ) {
+		for ( const component of components ) {
 			baseWidth += parseFloat( $element.css( component ) );
-		} );
+		}
 		$element.remove();
 
 		return baseWidth;
