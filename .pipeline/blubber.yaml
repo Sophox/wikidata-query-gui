@@ -5,7 +5,7 @@ runs: { insecurely: false }
 entrypoint: [./entrypoint.sh]
 variants:
   all-dependencies:
-    base: docker-registry.wikimedia.org/nodejs18-devel
+    base: docker-registry.wikimedia.org/nodejs24-slim
     node:
       requirements: [package.json, package-lock.json]
     apt:

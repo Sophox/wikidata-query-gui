@@ -19,7 +19,7 @@ test-on-merge-requests:
     - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
   # Note: Browser test is not run due to issues, see https://phabricator.wikimedia.org/T384237
   image:
-    name: docker-registry.wikimedia.org/releng/node20-test-browser
+    name: docker-registry.wikimedia.org/releng/node24-test-browser
     # WMF node image runs npm ci and npm test in entrypoint. Gitlab
     # does not allow to have no 'script' in job spec. Below is the
     # workaround to have entrypoint script run
