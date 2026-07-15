@@ -9,6 +9,7 @@ import { FormatterHelper } from './queryService/ui/resultBrowser/helper/Formatte
 import { RdfNamespaces } from './queryService/RdfNamespaces.mjs';
 import { App } from './queryService/ui/App.mjs';
 import { QueryHelper } from './queryService/ui/queryHelper/QueryHelper.mjs';
+import { SelectorBox } from './queryService/ui/queryHelper/SelectorBox.mjs';
 
 ( function ( $, CONFIG, moment ) {
 	'use strict';
@@ -118,7 +119,7 @@ import { QueryHelper } from './queryService/ui/queryHelper/QueryHelper.mjs';
 		app = new App(
 			$( '.wikibase-queryservice ' ),
 			editor,
-			new QueryHelper( api, sparqlApiHelper ),
+			new QueryHelper( api, new SelectorBox( api, sparqlApiHelper ) ),
 			sparqlApi,
 			querySamplesApi,
 			api,

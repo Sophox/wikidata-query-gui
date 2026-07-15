@@ -1,7 +1,6 @@
 export const Sparql = ( function ( $ ) {
 	'use strict';
 
-	const SPARQL_SERVICE_URI = 'https://query.wikidata.org/bigdata/namespace/wdq/sparql';
 	const ERROR_CODES = {
 		TIMEOUT: 10,
 		MALFORMED: 20,
@@ -25,11 +24,14 @@ export const Sparql = ( function ( $ ) {
 	 * @author Jonas Kress
 	 * @constructor
 	 *
-	 * @param {string} [serviceUri] Optional URI to the SPARQL service endpoint
+	 * @param {string} serviceUri URI to the SPARQL service endpoint
 	 * @param {string} [language]
 	 */
 	function SELF( serviceUri, language ) {
-		this._serviceUri = serviceUri || SPARQL_SERVICE_URI;
+		if ( !serviceUri ) {
+			throw new Error( 'serviceUri missing' );
+		}
+		this._serviceUri = serviceUri;
 		this._language = language || DEFAULT_LANGUAGE;
 	}
 

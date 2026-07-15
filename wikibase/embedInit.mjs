@@ -1,4 +1,5 @@
 import { QueryHelper } from './queryService/ui/queryHelper/QueryHelper.mjs';
+import { SelectorBox } from './queryService/ui/queryHelper/SelectorBox.mjs';
 import { ResultView } from './queryService/ui/ResultView.mjs';
 import { api as wikibaseQueryServiceApi } from './queryService/api/api.mjs';
 import { CONFIG } from './config.mjs';
@@ -65,7 +66,7 @@ import { CONFIG } from './config.mjs';
 			config.api['query-builder'].server
 		);
 		let query = decodeURIComponent( window.location.hash.substr( 1 ) );
-		const qh = new QueryHelper( api, sparqlApi );
+		const qh = new QueryHelper( api, new SelectorBox( api, sparqlApi ) );
 		const $editor = $( '<div>' );
 
 		resultView.trackingNamespace = 'wikibase.queryService.ui.embed.';

@@ -1,6 +1,4 @@
-import { SelectorBox } from './SelectorBox.mjs';
 import { SparqlQuery } from './SparqlQuery.mjs';
-import { api as queryServiceApi } from '../../api/api.mjs';
 import { RdfNamespaces } from '../../RdfNamespaces.mjs';
 import { QueryTemplate } from './QueryTemplate.mjs';
 import { i18n } from '../i18n/i18n.mjs';
@@ -28,14 +26,12 @@ export const QueryHelper = ( function ( $, _ ) {
 	 *
 	 * @author Jonas Kress
 	 * @constructor
-	 * @param {wikibase.queryService.api.Wikibase} [api]
-	 * @param {wikibase.queryService.api.Sparql} [sparqlApi]
-	 * @param {wikibase.queryService.ui.queryHelper.SelectorBox} [selectorBox]
+	 * @param {wikibase.queryService.api.Wikibase} api
+	 * @param {wikibase.queryService.ui.queryHelper.SelectorBox} selectorBox
 	 */
-	function SELF( api, sparqlApi, selectorBox ) {
-		this._api = api || new queryServiceApi.Wikibase();
-		this._selectorBox = selectorBox
-			|| new SelectorBox( this._api, sparqlApi );
+	function SELF( api, selectorBox ) {
+		this._api = api;
+		this._selectorBox = selectorBox;
 		this._query = new SparqlQuery();
 	}
 

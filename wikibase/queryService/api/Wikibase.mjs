@@ -48,14 +48,11 @@ export const Wikibase = ( function ( $ ) {
 	 *
 	 * @author Jonas Kress
 	 * @constructor
-	 * @param {string} endpoint default: 'https://www.wikidata.org/w/api.php'
+	 * @param {string} [endpoint="https://www.wikidata.org/w/api.php"]
+	 * @param {string} [defaultLanguage]
 	 */
 	function SELF( endpoint, defaultLanguage ) {
-		this._endpoint = API_ENDPOINT;
-
-		if ( endpoint ) {
-			this._endpoint = endpoint;
-		}
+		this._endpoint = endpoint || API_ENDPOINT;
 
 		if ( defaultLanguage ) {
 			this._language = defaultLanguage;
@@ -77,7 +74,7 @@ export const Wikibase = ( function ( $ ) {
 	SELF.prototype._endpoint = null;
 
 	/**
-	 * @property {string}
+	 * @property {string|null}
 	 * @private
 	 */
 	SELF.prototype._language = null;

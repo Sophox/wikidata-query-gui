@@ -258,10 +258,11 @@ export const SelectorBox = ( function ( $ ) {
 	 * @author Jonas Kress
 	 * @constructor
 	 * @param {wikibase.queryService.api.Wikibase} [api]
+	 * @param {wikibase.queryService.api.Sparql} sparqlApi
 	 */
 	function SELF( api, sparqlApi ) {
 		this._api = api || new wikibaseQueryServiceApi.Wikibase();
-		this._sparqlApi = sparqlApi || new wikibaseQueryServiceApi.Sparql();
+		this._sparqlApi = sparqlApi;
 	}
 
 	/**

@@ -11,7 +11,7 @@ export const SparqlQuery = ( function ( $, sparqljs ) {
 	 *
 	 * @author Jonas Kress
 	 * @constructor
-	 * @param {Object} query
+	 * @param {Object} [query]
 	 */
 	function SELF( query ) {
 		this._query = query;

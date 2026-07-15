@@ -2,7 +2,6 @@ import { api } from '../api/api.mjs';
 import { ResultView } from './ResultView.mjs';
 import { Actionbar } from './toolbar/ActionBar.mjs';
 import { Banner } from './Banner.mjs';
-import { QueryHelper } from './queryHelper/QueryHelper.mjs';
 import { RdfNamespaces } from '../RdfNamespaces.mjs';
 
 export const App = ( function ( $, window, _, Cookies, moment ) {
@@ -447,9 +446,6 @@ export const App = ( function ( $, window, _, Cookies, moment ) {
 	SELF.prototype._initQueryHelper = function () {
 		const self = this;
 
-		if ( !this._queryHelper ) {
-			this._queryHelper = new QueryHelper();
-		}
 		this._queryHelper.setChangeListener( function ( ve ) {
 			self._editor.setValue( ve.getQuery() );
 
