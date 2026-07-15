@@ -6,7 +6,7 @@ import { api as wikibaseQueryServiceApi } from '../../../../queryService/api/api
 
 	QUnit.module( 'wikibase.queryService.ui.queryHelper' );
 
-	var TEST_CASES = [
+	const TEST_CASES = [
 		{
 			name: 'Cat query',
 			sparqlIn: 'SELECT ?item ?itemLabel WHERE { ?item wdt:P31 wd:Q146 . SERVICE wikibase:label { bd:serviceParam wikibase:language "en" } }',
@@ -57,7 +57,7 @@ import { api as wikibaseQueryServiceApi } from '../../../../queryService/api/api
 		}
 	];
 
-	var LABELS = {
+	const LABELS = {
 		P18: 'image',
 		P569: 'date of birth',
 		P570: 'date of birth',
@@ -73,7 +73,7 @@ import { api as wikibaseQueryServiceApi } from '../../../../queryService/api/api
 
 	QUnit.test( 'When instantiating QueryHelper there should be no error ', function ( assert ) {
 		assert.expect( 2 );
-		var qh = new QueryHelper();
+		const qh = new QueryHelper();
 
 		assert.ok( true, 'Instantiating must not throw an error' );
 		assert.ok( ( qh instanceof QueryHelper ),
@@ -86,9 +86,9 @@ import { api as wikibaseQueryServiceApi } from '../../../../queryService/api/api
 			assert ) {
 			assert.expect( 2 );
 
-			var api = new wikibaseQueryServiceApi.Wikibase();
+			const api = new wikibaseQueryServiceApi.Wikibase();
 			sinon.stub( api, 'searchEntities' ).callsFake( function ( id ) {
-				var label = id;
+				let label = id;
 				if ( LABELS[id] ) {
 					label = LABELS[id];
 				}
@@ -101,10 +101,10 @@ import { api as wikibaseQueryServiceApi } from '../../../../queryService/api/api
 				} ).promise();
 			} );
 
-			var qh = new QueryHelper( api );
+			const qh = new QueryHelper( api );
 			qh.setQuery( testCase.sparqlIn );
 
-			var $html = $( '<div>' );
+			const $html = $( '<div>' );
 			qh.draw( $html );
 			$html.find( '.btn' ).remove();
 			$html.find( '.select2' ).remove();

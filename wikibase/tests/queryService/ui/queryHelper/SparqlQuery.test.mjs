@@ -5,7 +5,7 @@ import { SparqlQuery } from '../../../../queryService/ui/queryHelper/SparqlQuery
 
 	QUnit.module( 'wikibase.queryService.ui.queryHelper' );
 
-	var QUERY = {
+	const QUERY = {
 		SIMPLE: 'SELECT * WHERE {}',
 		LIMIT: 'SELECT * WHERE {} LIMIT 10',
 		VARIABLES: 'SELECT ?x1 ?x2 ?x3 WHERE {} LIMIT 10',
@@ -20,7 +20,7 @@ import { SparqlQuery } from '../../../../queryService/ui/queryHelper/SparqlQuery
 
 	QUnit.test( 'When instantiating new SparqlQuery then', function ( assert ) {
 		assert.expect( 2 );
-		var q = new SparqlQuery();
+		const q = new SparqlQuery();
 
 		assert.ok( true, 'must not throw an error' );
 		assert.ok( ( q instanceof SparqlQuery ), 'object must be type of SparqlQuery' );
@@ -29,7 +29,7 @@ import { SparqlQuery } from '../../../../queryService/ui/queryHelper/SparqlQuery
 	QUnit.test( 'When parsing query is \'' + QUERY.SIMPLE + '\' then', function ( assert ) {
 		assert.expect( 1 );
 
-		var q = new SparqlQuery();
+		const q = new SparqlQuery();
 		q.parse( QUERY.SIMPLE );
 		q.getQueryString();
 
@@ -39,9 +39,9 @@ import { SparqlQuery } from '../../../../queryService/ui/queryHelper/SparqlQuery
 	QUnit.test( 'When parsing query ' + QUERY.LIMIT, function ( assert ) {
 		assert.expect( 1 );
 
-		var q = new SparqlQuery();
+		const q = new SparqlQuery();
 		q.parse( QUERY.LIMIT );
-		var limit = q.getLimit();
+		const limit = q.getLimit();
 
 		assert.equal( 10, limit, 'then LIMIT must be 10' );
 	} );
@@ -50,9 +50,9 @@ import { SparqlQuery } from '../../../../queryService/ui/queryHelper/SparqlQuery
 		function ( assert ) {
 			assert.expect( 1 );
 
-			var q = new SparqlQuery();
+			const q = new SparqlQuery();
 			q.parse( QUERY.LIMIT );
-			var limit = q.getLimit();
+			const limit = q.getLimit();
 			q.setLimit( ( limit * 2 ) );
 
 			assert.equal( 20, q.getLimit(), 'LIMIT must be 20' );
@@ -62,7 +62,7 @@ import { SparqlQuery } from '../../../../queryService/ui/queryHelper/SparqlQuery
 		assert ) {
 		assert.expect( 2 );
 
-		var q = new SparqlQuery();
+		const q = new SparqlQuery();
 		q.parse( QUERY.LIMIT );
 		q.setLimit( null );
 
@@ -74,7 +74,7 @@ import { SparqlQuery } from '../../../../queryService/ui/queryHelper/SparqlQuery
 	QUnit.test( 'When query is \'' + QUERY.VARIABLES + '\' then', function ( assert ) {
 		assert.expect( 5 );
 
-		var q = new SparqlQuery();
+		const q = new SparqlQuery();
 		q.parse( QUERY.VARIABLES );
 
 		assert.ok( q.hasVariable( '?x1' ), '?x1 must be a variable' );
@@ -88,7 +88,7 @@ import { SparqlQuery } from '../../../../queryService/ui/queryHelper/SparqlQuery
 	QUnit.test( 'When query is \'' + QUERY.VARIABLES + '\' and I delete ?x2 then', function ( assert ) {
 		assert.expect( 4 );
 
-		var q = new SparqlQuery();
+		const q = new SparqlQuery();
 		q.parse( QUERY.VARIABLES );
 		q.removeVariable( '?x2' );
 
@@ -100,7 +100,7 @@ import { SparqlQuery } from '../../../../queryService/ui/queryHelper/SparqlQuery
 	} );
 
 	QUnit.test( 'When query is \'' + QUERY.SIMPLE + '\' THEN', function ( assert ) {
-		var q = new SparqlQuery();
+		const q = new SparqlQuery();
 		q.parse( QUERY.SIMPLE );
 
 		assert.notOk( q.hasVariable( '?XX' ), '?XX must not be a variable' );
@@ -112,9 +112,9 @@ import { SparqlQuery } from '../../../../queryService/ui/queryHelper/SparqlQuery
 	QUnit.test( 'When query is \'' + QUERY.TRIPLES_UNION + '\' then', function ( assert ) {
 		assert.expect( 16 );
 
-		var q = new SparqlQuery();
+		const q = new SparqlQuery();
 		q.parse( QUERY.TRIPLES_UNION );
-		var triples = q.getTriples();
+		const triples = q.getTriples();
 
 		assert.equal( triples.length, 5, 'there should be 5 triples' );
 
@@ -163,9 +163,9 @@ import { SparqlQuery } from '../../../../queryService/ui/queryHelper/SparqlQuery
 		assert ) {
 		assert.expect( 2 );
 
-		var q = new SparqlQuery();
+		const q = new SparqlQuery();
 		q.parse( QUERY.TRIPLES );
-		var triples = q.getTriples();
+		let triples = q.getTriples();
 
 		triples[0].remove();
 		triples[2].remove();
@@ -183,9 +183,9 @@ import { SparqlQuery } from '../../../../queryService/ui/queryHelper/SparqlQuery
 	QUnit.test( 'When query is \'' + QUERY.SUBQUERIES + '\' then', function ( assert ) {
 		assert.expect( 4 );
 
-		var q = new SparqlQuery();
+		const q = new SparqlQuery();
 		q.parse( QUERY.SUBQUERIES );
-		var queries = q.getSubQueries();
+		let queries = q.getSubQueries();
 
 		assert.equal( queries.length, 1, 'expecting one subquery' );
 		assert.ok( ( queries[0] instanceof SparqlQuery ),
@@ -201,13 +201,13 @@ import { SparqlQuery } from '../../../../queryService/ui/queryHelper/SparqlQuery
 		function ( assert ) {
 			assert.expect( 5 );
 
-			var q = new SparqlQuery();
+			const q = new SparqlQuery();
 			q.parse( QUERY.TRIPLES );
 
 			q.addTriple( 'SX', 'PX', 'OX' );
 			q.addTriple( 'SY', 'PY', 'OY', true );
 
-			var triples = q.getTriples();
+			const triples = q.getTriples();
 
 			assert.equal( triples.length, 5, 'there should be 5 triple ' );
 
@@ -229,7 +229,7 @@ import { SparqlQuery } from '../../../../queryService/ui/queryHelper/SparqlQuery
 	QUnit.test( 'When query is \'' + QUERY.BOUND + '\'', function ( assert ) {
 		assert.expect( 1 );
 
-		var q = new SparqlQuery();
+		const q = new SparqlQuery();
 		q.parse( QUERY.BOUND );
 
 		assert.deepEqual( q.getBoundVariables(), [
@@ -240,7 +240,7 @@ import { SparqlQuery } from '../../../../queryService/ui/queryHelper/SparqlQuery
 	QUnit.test( 'When query is \'' + QUERY.COMMENTS + '\'', function ( assert ) {
 		assert.expect( 3 );
 
-		var q = new SparqlQuery();
+		const q = new SparqlQuery();
 		q.parse( QUERY.COMMENTS );
 
 		assert.strictEqual( q.getQueryString(), QUERY.COMMENTS,
@@ -252,44 +252,44 @@ import { SparqlQuery } from '../../../../queryService/ui/queryHelper/SparqlQuery
 	} );
 
 	QUnit.test( 'When query is \'' + QUERY.LABEL_SERVICE + '\'', function ( assert ) {
-		var q = new SparqlQuery();
+		const q = new SparqlQuery();
 		q.parse( QUERY.LABEL_SERVICE );
-		var s = q.getServices();
+		const s = q.getServices();
 
 		assert.equal( s.length, 1, 'There should be one service' );
 		assert.equal( s[0].name, 'http://wikiba.se/ontology#label', 'Wikibase label service should be in services' );
 	} );
 
 	QUnit.test( 'When query is \'' + QUERY.LABEL_SERVICE + '\' and Wikibase label is removed', function ( assert ) {
-		var q = new SparqlQuery();
+		const q = new SparqlQuery();
 		q.parse( QUERY.LABEL_SERVICE );
 		q.removeService( 'http://wikiba.se/ontology#label' );
 
-		var s = q.getServices();
+		const s = q.getServices();
 
 		assert.equal( s.length, 0, 'There should be no services' );
 	} );
 
 	QUnit.test( 'When query is \'' + QUERY.LABEL_SERVICE + '\' and some service is removed', function ( assert ) {
-		var q = new SparqlQuery();
+		const q = new SparqlQuery();
 		q.parse( QUERY.LABEL_SERVICE );
 		q.removeService( 'SOME_SERVICE' );
 
-		var s = q.getServices();
+		const s = q.getServices();
 
 		assert.equal( s.length, 1, 'There should be one service' );
 		assert.equal( s[0].name, 'http://wikiba.se/ontology#label', 'Wikibase label service should be in services' );
 	} );
 
 	QUnit.test( 'When query is \'' + QUERY.TRIPLE_VARIABLES + '\'', function ( assert ) {
-		var q = new SparqlQuery();
+		const q = new SparqlQuery();
 		q.parse( QUERY.TRIPLE_VARIABLES );
 
 		assert.deepEqual( q.getTripleVariables(), [ '?x1', '?x2', '?x3' ], 'all variables should be returned' );
 	} );
 
 	QUnit.test( 'When query is \'' + QUERY.TRIPLE_VARIABLES + '\' and variables are cleaned up ', function ( assert ) {
-		var q = new SparqlQuery();
+		const q = new SparqlQuery();
 		q.parse( QUERY.TRIPLE_VARIABLES );
 		q.cleanupVariables();
 
@@ -298,7 +298,7 @@ import { SparqlQuery } from '../../../../queryService/ui/queryHelper/SparqlQuery
 	} );
 
 	QUnit.test( 'When query is \'' + QUERY.TRIPLE_VARIABLES + '\' and variables are cleaned up with filter ', function ( assert ) {
-		var q = new SparqlQuery();
+		const q = new SparqlQuery();
 		q.parse( QUERY.TRIPLE_VARIABLES );
 		q.cleanupVariables( [ '?someUnrelatedVariable' ] );
 
@@ -306,14 +306,14 @@ import { SparqlQuery } from '../../../../queryService/ui/queryHelper/SparqlQuery
 	} );
 
 	QUnit.test( 'When query is \'' + QUERY.SIMPLE + '\' ', function ( assert ) {
-		var q = new SparqlQuery();
+		const q = new SparqlQuery();
 		q.parse( QUERY.SIMPLE );
 
 		assert.ok( q.isWildcardQuery(), 'isWildcardQuery returns true' );
 	} );
 
 	QUnit.test( 'When query is \'' + QUERY.VARIABLES + '\' ', function ( assert ) {
-		var q = new SparqlQuery();
+		const q = new SparqlQuery();
 		q.parse( QUERY.VARIABLES );
 
 		assert.notOk( q.isWildcardQuery(), 'isWildcardQuery returns false' );

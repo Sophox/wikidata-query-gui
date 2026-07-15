@@ -4,7 +4,7 @@ import { ResultBrowser } from '../../../../queryService/ui/resultBrowser/resultB
 	'use strict';
 
 	QUnit.module( 'wikibase.queryService.ui.resultBrowser' );
-	var browsers = [
+	const browsers = [
 		'TableResultBrowser', 'ImageResultBrowser', 'CoordinateResultBrowser',
 		'BubbleChartResultBrowser', 'LineChartResultBrowser', 'BarChartResultBrowser',
 		'AreaChartResultBrowser', 'ScatterChartResultBrowser', 'TreeMapResultBrowser',
@@ -12,7 +12,7 @@ import { ResultBrowser } from '../../../../queryService/ui/resultBrowser/resultB
 		'GraphResultBrowser'
 	];
 
-	var data = {
+	const data = {
 		EMPTY: { 'head': { 'vars': [ ] }, 'results': { 'bindings': [ ] } },
 		TableResultBrowser: { 'head': { 'vars': [ 'item', 'itemLabel' ] }, 'results': { 'bindings': [ { 'item': { 'type': 'uri', 'value': 'http://www.wikidata.org/entity/Q498787' }, 'itemLabel': { 'xml:lang': 'en', 'type': 'literal', 'value': 'Muezza' } }, { 'item': { 'type': 'uri', 'value': 'http://www.wikidata.org/entity/Q677525' }, 'itemLabel': { 'xml:lang': 'en', 'type': 'literal', 'value': 'Orangey' } } ] } },
 		ImageResultBrowser: { 'head': { 'vars': [ 'spaceProbeLabel', 'date', 'picture' ] }, 'results': { 'bindings': [ { 'date': { 'datatype': 'http://www.w3.org/2001/XMLSchema#dateTime', 'type': 'literal', 'value': '1957-10-04T00:00:00Z' }, 'picture': { 'type': 'uri', 'value': 'http://commons.wikimedia.org/wiki/Special:FilePath/Sputnik.jpg' }, 'spaceProbeLabel': { 'xml:lang': 'fr', 'type': 'literal', 'value': 'Spoutnik1' } }, { 'date': { 'datatype': 'http://www.w3.org/2001/XMLSchema#dateTime', 'type': 'literal', 'value': '1957-10-04T00:00:00Z' }, 'picture': { 'type': 'uri', 'value': 'http://commons.wikimedia.org/wiki/Special:FilePath/Sputnik%201.jpg' }, 'spaceProbeLabel': { 'xml:lang': 'fr', 'type': 'literal', 'value': 'Spoutnik1' } }, { 'date': { 'datatype': 'http://www.w3.org/2001/XMLSchema#dateTime', 'type': 'literal', 'value': '1961-02-12T00:00:00Z' }, 'picture': { 'type': 'uri', 'value': 'http://commons.wikimedia.org/wiki/Special:FilePath/Venera%201%20%28a%29%20%28Memorial%20Museum%20of%20Astronautics%29.JPG' }, 'spaceProbeLabel': { 'xml:lang': 'fr', 'type': 'literal', 'value': 'Venera1' } } ] } },
@@ -31,7 +31,7 @@ import { ResultBrowser } from '../../../../queryService/ui/resultBrowser/resultB
 	data.ScatterChartResultBrowser = data.AbstractDimpleChartResultBrowser;
 	delete data.AbstractDimpleChartResultBrowser;
 
-	var expected = {
+	const expected = {
 		TableResultBrowser: '<div class="bootstrap-table',
 		ImageResultBrowser: '<div class="img-grid">',
 		CoordinateResultBrowser: '<div id="map" .*class="leaflet-container',
@@ -47,15 +47,15 @@ import { ResultBrowser } from '../../../../queryService/ui/resultBrowser/resultB
 	$.each( browsers, function ( index, browser ) {
 
 		QUnit.test( 'When instantiating ' + browser + ' there should be no error ', function ( assert ) {
-			var b = new ResultBrowser[ browser ]();
+			const b = new ResultBrowser[ browser ]();
 			b.setResult( { foo: true } );
 			assert.ok( true, 'Instantiating must not throw an error' );
 		} );
 
 		if ( browser !== 'TableResultBrowser' ) {
 			QUnit.test( 'When ' + browser + ' is visiting TableResultBrowser with drawable data then drawable must be true', function ( assert ) {
-				var b = new ResultBrowser[ browser ]();
-				var tb = new ResultBrowser.TableResultBrowser();
+				const b = new ResultBrowser[ browser ]();
+				const tb = new ResultBrowser.TableResultBrowser();
 				tb.addVisitor( b );
 
 				$.each( browsers, function ( i, ob ) {
@@ -72,8 +72,8 @@ import { ResultBrowser } from '../../../../queryService/ui/resultBrowser/resultB
 			} );
 
 			QUnit.test( 'When ' + browser + ' is visiting TableResultBrowser with not drawable data then drawable must be false', function ( assert ) {
-				var b = new ResultBrowser[ browser ]();
-				var tb = new ResultBrowser.TableResultBrowser();
+				const b = new ResultBrowser[ browser ]();
+				const tb = new ResultBrowser.TableResultBrowser();
 				tb.addVisitor( b );
 				tb.setResult( data.EMPTY );
 				tb.draw( $( '<div> ' ) );
@@ -83,10 +83,10 @@ import { ResultBrowser } from '../../../../queryService/ui/resultBrowser/resultB
 		}
 
 		QUnit.test( 'When rendering ' + browser + ' then expected result should be displayed ', function ( assert ) {
-			var b = new ResultBrowser[ browser ]();
+			const b = new ResultBrowser[ browser ]();
 			b.setResult( data[ browser ] );
 
-			var $result = $( '<div>' ).width( 100 ).height( 100 );
+			const $result = $( '<div>' ).width( 100 ).height( 100 );
 			$result.appendTo( 'body' );
 
 			b.draw( $result );

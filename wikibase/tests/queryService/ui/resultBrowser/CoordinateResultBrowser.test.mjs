@@ -4,7 +4,7 @@ import { CoordinateResultBrowser } from '../../../../queryService/ui/resultBrows
 	'use strict';
 
 	QUnit.module( 'wikibase.queryService.ui.resultBrowser' );
-	var crb = new CoordinateResultBrowser();
+	const crb = new CoordinateResultBrowser();
 
 	QUnit.test( '_splitWktLiteral internal helper function', function ( assert ) {
 		assert.expect( 2 );
@@ -23,7 +23,7 @@ import { CoordinateResultBrowser } from '../../../../queryService/ui/resultBrows
 	} );
 
 	QUnit.test( '_extractGeoJsonWktLiteral internal helper function', function ( assert ) {
-		var testCases = [
+		const testCases = [
 			[
 				'<http://www.wikidata.org/entity/Q2> Point(1 2)',
 				{ 'type': 'Point', 'coordinates': [ 1, 2 ] },
@@ -48,9 +48,9 @@ import { CoordinateResultBrowser } from '../../../../queryService/ui/resultBrows
 		assert.expect( testCases.length );
 
 		testCases.forEach( function ( testCase ) {
-			var done = assert.async();
-			var result = crb._extractGeoJsonWktLiteral( testCase[0] );
-			var message = '_extractGeoJsonWktLiteral ' + testCase[2];
+			const done = assert.async();
+			const result = crb._extractGeoJsonWktLiteral( testCase[ 0 ] );
+			const message = '_extractGeoJsonWktLiteral ' + testCase[ 2 ];
 			if ( result === null ) {
 				assert.strictEqual( result, testCase[1], message );
 				done();

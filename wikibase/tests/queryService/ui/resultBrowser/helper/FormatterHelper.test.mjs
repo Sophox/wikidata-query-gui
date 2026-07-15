@@ -9,7 +9,7 @@ import { RdfNamespaces } from '../../../../../queryService/RdfNamespaces.mjs';
 
 	FormatterHelper.initMoment();
 
-	var helper = new FormatterHelper();
+	const helper = new FormatterHelper();
 
 	QUnit.test( 'Setup', function ( assert ) {
 		assert.expect( 1 );
@@ -18,7 +18,7 @@ import { RdfNamespaces } from '../../../../../queryService/RdfNamespaces.mjs';
 	} );
 
 	QUnit.test( 'parseDate', function ( assert ) {
-		var testCases = [
+		const testCases = [
 			[ '2016-12-31', '2016-12-31' ],
 			[ '2016-12-31T00:00:00', '2016-12-31' ],
 
@@ -39,13 +39,13 @@ import { RdfNamespaces } from '../../../../../queryService/RdfNamespaces.mjs';
 		assert.expect( testCases.length );
 
 		testCases.forEach( function ( testCase ) {
-			var result = helper.parseDate( testCase[0] );
+			const result = helper.parseDate( testCase[ 0 ] );
 			assert.strictEqual( result.format( 'YYYY-MM-DD' ), testCase[1] );
 		} );
 	} );
 
 	QUnit.test( '_formatDate', function ( assert ) {
-		var testCases = [
+		const testCases = [
 			[ '-1000000-12-31T00:00:00Z', '1000001 BCE' ],
 			[ '-275760-01-01T00:00:00Z', '275761 BCE' ],
 			[ '-275759-01-01T00:00:00Z', '1 January 275760 BCE' ],
@@ -71,14 +71,13 @@ import { RdfNamespaces } from '../../../../../queryService/RdfNamespaces.mjs';
 	} );
 
 	QUnit.test( 'abbreviateUri', function ( assert ) {
-		var namespaces = RdfNamespaces.NAMESPACE_SHORTCUTS,
-			testCases = [],
-			groupName, group, prefixName, prefixUri;
+		const namespaces = RdfNamespaces.NAMESPACE_SHORTCUTS;
+		const testCases = [];
 
-		for ( groupName in namespaces ) {
-			group = namespaces[ groupName ];
-			for ( prefixName in group ) {
-				prefixUri = group[ prefixName ];
+		for ( const groupName in namespaces ) {
+			const group = namespaces[ groupName ];
+			for ( const prefixName in group ) {
+				const prefixUri = group[ prefixName ];
 				testCases.push( [ prefixUri, prefixName + ':' ] );
 			}
 		}

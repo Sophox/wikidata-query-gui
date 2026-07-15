@@ -6,10 +6,18 @@ import { api as wikibaseQueryServiceApi } from '../../../../../queryService/api/
 
 	QUnit.module( 'wikibase.queryService.ui.editor.hint.Rdf' );
 
-	var HINT_UNKNOWN_PREFIX = { 'list': [ { 'text': '', 'displayText': 'Unknown prefix \'XXX:\'' } ], 'from': { 'line': 1, 'char': 4 }, 'to': { 'line': 1, 'char': 5 } };
-	var HINT_START_SEARCH = { 'from': {	'char': 7,	'line': 1	},	'list': [ { 'displayText': 'Type to search for an entity',	'text': ''	} ], 'to': { 'char': 8,	'line': 1 } };
+	const HINT_UNKNOWN_PREFIX = {
+		'list': [ { 'text': '', 'displayText': 'Unknown prefix \'XXX:\'' } ],
+		'from': { 'line': 1, 'char': 4 },
+		'to': { 'line': 1, 'char': 5 }
+	};
+	const HINT_START_SEARCH = {
+		'from': { 'char': 7, 'line': 1 },
+		'list': [ { 'displayText': 'Type to search for an entity', 'text': '' } ],
+		'to': { 'char': 8, 'line': 1 }
+	};
 
-	var VALID_SCENARIOS = [
+	const VALID_SCENARIOS = [
 		{
 			scenario: 'PREFIX0:TERM', prefix: 'PREFIX0', content: 'PREFIX0:TERM', line: 'PREFIX0:TERM', y: 1, x: 8,
 			result: { 'from': { 'char': 8, 'line': 1 }, 'list': [ { 'className': 'wikibase-rdf-hint', 'displayText': 'LABEL (ID) DESCRIPTION\n', 'text': 'ID' } ], 'to': { 'char': 12, 'line': 1 } }
@@ -59,7 +67,7 @@ import { api as wikibaseQueryServiceApi } from '../../../../../queryService/api/
 	QUnit.test( 'When there is nothing to autocomplete', function ( assert ) {
 		assert.expect( 1 );
 
-		var rdf = new Rdf( null, { getPrefixMap: sinon.stub().returns( {} ) } );
+		const rdf = new Rdf( null, { getPrefixMap: sinon.stub().returns( {} ) } );
 		rdf.getHint( 'XXX', 'XXX', 1, 3 ).done( function ( hint ) {
 			assert.notOk( true, 'Hinting should not succed' );
 		} ).fail( function () {
@@ -70,7 +78,7 @@ import { api as wikibaseQueryServiceApi } from '../../../../../queryService/api/
 	QUnit.test( 'When empty prefix map', function ( assert ) {
 		assert.expect( 1 );
 
-		var rdf = new Rdf( null, { getPrefixMap: sinon.stub().returns( {} ) } );
+		const rdf = new Rdf( null, { getPrefixMap: sinon.stub().returns( {} ) } );
 		rdf.getHint( 'XXX:', 'XXX:', 1, 4 ).done( function ( hint ) {
 			assert.deepEqual( hint, HINT_UNKNOWN_PREFIX, 'Hint must be a unknown prefix hint' );
 		} );
@@ -79,7 +87,7 @@ import { api as wikibaseQueryServiceApi } from '../../../../../queryService/api/
 	QUnit.test( 'When prefix exist, but there is nothing to search for', function ( assert ) {
 		assert.expect( 1 );
 
-		var rdf = new Rdf( null, { getPrefixMap: sinon.stub().returns( { 'PREFIX': 'item' } ) } );
+		const rdf = new Rdf( null, { getPrefixMap: sinon.stub().returns( { 'PREFIX': 'item' } ) } );
 		rdf.getHint( 'PREFIX:', 'PREFIX:', 1, 7 ).done( function ( hint ) {
 			assert.deepEqual( hint, HINT_START_SEARCH, 'Hint equals start search' );
 		} );
@@ -87,20 +95,27 @@ import { api as wikibaseQueryServiceApi } from '../../../../../queryService/api/
 
 	$.each( VALID_SCENARIOS, function ( key, test ) {
 
-		var api = new wikibaseQueryServiceApi.Wikibase();
-		var apiStub = sinon.stub( api, 'searchEntities' ).returns( $.Deferred().resolve( { search: [ { label: 'LABEL', id: 'ID', description: 'DESCRIPTION' } ] } ).promise() );
+		const api = new wikibaseQueryServiceApi.Wikibase();
+		const apiStub = sinon.stub( api, 'searchEntities' )
+			.returns( $.Deferred()
+				.resolve( { search: [ { label: 'LABEL', id: 'ID', description: 'DESCRIPTION' } ] } )
+				.promise()
+			);
 
 		QUnit.test( 'When running valid scenario: ' + this.scenario, function ( assert ) {
 			assert.expect( 1 );
 
-			var prefix = {};
+			const prefix = {};
 			prefix[test.prefix] = 'item';
-			var rdf = new Rdf( api, { getPrefixMap: sinon.stub().returns( prefix ), ENTITY_TYPES: { 'ENTITY_URI': 'item' } } );
+			const rdf = new Rdf( api, {
+				getPrefixMap: sinon.stub().returns( prefix ),
+				ENTITY_TYPES: { 'ENTITY_URI': 'item' }
+			} );
 			rdf.getHint( test.content, test.line, test.y, test.x ).done( function ( hint ) {
 				sinon.assert.calledWith( apiStub, 'TERM', 'item' );
 
 				$.each( hint.list, function ( key, hint ) {
-					var hintElement = $( '<span>' )[0];
+					const hintElement = $( '<span>' )[ 0 ];
 					hint.render( hintElement );
 					hint.displayText = hintElement.textContent;
 					delete hint.render;

@@ -118,8 +118,8 @@ import { RdfNamespaces } from '../../../../queryService/RdfNamespaces.mjs';
 	QUnit.test( '_buildTemplate internal function', function ( assert ) {
 		assert.expect( 4 );
 
-		var variables = {};
-		var template = QueryTemplate._buildTemplate( [ 'a ', '?b', ' c ', '?d', ' e ?f g' ], variables );
+		const variables = {};
+		const template = QueryTemplate._buildTemplate( [ 'a ', '?b', ' c ', '?d', ' e ?f g' ], variables );
 
 		assert.equal( template.text(), 'a ?b c ?d e ?f g', 'template text should look like template' );
 		assert.ok( '?b' in variables, 'variables should contain the variables from the template' );
@@ -127,7 +127,7 @@ import { RdfNamespaces } from '../../../../queryService/RdfNamespaces.mjs';
 		assert.equal( Object.getOwnPropertyNames( variables ).length, 2, 'variables should not contain any other properties' );
 	} );
 
-	var testCases = [
+	const testCases = [
 		{
 			description: 'query template with single variable',
 			sparql: '#TEMPLATE={ "template": "Find ?thing\u200Bs", "variables": { "?thing": {} } }\nSELECT ?human WHERE { BIND(wd:Q5 AS ?thing) ?human wdt:P31 ?thing }',
@@ -144,7 +144,7 @@ import { RdfNamespaces } from '../../../../queryService/RdfNamespaces.mjs';
 			text: 'Find human\u200Bs that are human\u200Bs'
 		}
 	];
-	var labels = {
+	const labels = {
 		'?thing': 'human',
 		'?prop': 'sex or gender'
 	};
@@ -153,13 +153,13 @@ import { RdfNamespaces } from '../../../../queryService/RdfNamespaces.mjs';
 		QUnit.test( testCase.description, function ( assert ) {
 			assert.expect( 1 );
 
-			var query = new SparqlQuery();
+			const query = new SparqlQuery();
 			query.parse( testCase.sparql, RdfNamespaces.ALL_PREFIXES );
-			var qt = QueryTemplate.parse( query );
-			var $html = qt.getHtml(
-				function ( variable ) { return $.Deferred().resolve( labels[variable] ).promise(); },
-				{ add: function () {} },
-				function () {}
+			const qt = QueryTemplate.parse( query );
+			const $html = qt.getHtml(
+				( variable ) => $.Deferred().resolve( labels[ variable ] ).promise(),
+				{ add: () => {} },
+				() => {}
 			);
 
 			assert.equal( $html.text(), testCase.text );

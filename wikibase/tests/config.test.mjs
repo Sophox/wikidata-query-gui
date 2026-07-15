@@ -1,6 +1,8 @@
+import { CONFIG } from '../config.mjs';
+
 ( function ( $, QUnit ) {
 	'use strict';
-	var oldGetJson = $.getJSON;
+	const oldGetJson = $.getJSON;
 
 	QUnit.module(
 		'config',
@@ -13,10 +15,10 @@
 	);
 
 	QUnit.test( 'Default and custom config exist', function ( assert ) {
-		var done = assert.async();
+		const done = assert.async();
 
 		$.getJSON = function ( url ) {
-			var deferred = $.Deferred();
+			const deferred = $.Deferred();
 
 			if ( url === './default-config.json' ) {
 				deferred.resolve( {
@@ -37,7 +39,7 @@
 		};
 
 		CONFIG.getConfig().then( function ( actualConfig ) {
-			var expected = {
+			const expected = {
 				aKey: 'aValue',
 				customKey: 'customValue',
 				anObject: { foo: 'bar', pie: true, wikidata: false },
@@ -57,15 +59,15 @@
 	} );
 
 	QUnit.test( 'Default config exists, custom config does not', function ( assert ) {
-		var done = assert.async(),
-			config = {
-				aKey: 'aValue',
-				anObject: { foo: 'bar', wikidata: true },
-				notZero: 0
-			};
+		const done = assert.async();
+		const config = {
+			aKey: 'aValue',
+			anObject: { foo: 'bar', wikidata: true },
+			notZero: 0
+		};
 
 		$.getJSON = function ( url ) {
-			var deferred = $.Deferred();
+			const deferred = $.Deferred();
 
 			if ( url === './default-config.json' ) {
 				deferred.resolve( config );
@@ -95,16 +97,14 @@
 	} );
 
 	QUnit.test( 'Failed loading default-config.json', function ( assert ) {
-		var done = assert.async(),
-			originalConsole = window.console;
+		const done = assert.async();
+		const originalConsole = window.console;
 		window.console = {
-			error: function () {
-				// do nothing
-			}
+			error: () => { /* do nothing */ }
 		};
 
 		$.getJSON = function ( url ) {
-			var deferred = $.Deferred();
+			const deferred = $.Deferred();
 
 			if ( url === './default-config.json' ) {
 				deferred.reject(

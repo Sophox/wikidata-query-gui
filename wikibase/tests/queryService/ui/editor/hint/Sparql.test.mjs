@@ -5,7 +5,7 @@ import { Sparql } from '../../../../../queryService/ui/editor/hint/Sparql.mjs';
 
 	QUnit.module( 'wikibase.queryService.ui.editor.hint.Sparql' );
 
-	var VALID_SCENARIOS = [
+	const VALID_SCENARIOS = [
 		{
 			scenario: 'New variable', content: '?a', line: '?a', y: 1, x: 2,
 			result: { 'from': { 'char': 0, 'line': 1 }, 'to': { 'char': 2, 'line': 1 }, 'list': [ '?a' ] }
@@ -29,9 +29,9 @@ import { Sparql } from '../../../../../queryService/ui/editor/hint/Sparql.mjs';
 
 	QUnit.test( 'When there is nothing to autocomplete', function ( assert ) {
 		assert.expect( 1 );
-		var done = assert.async();
+		const done = assert.async();
 
-		var sparql = new Sparql();
+		const sparql = new Sparql();
 		sparql.getHint( 'XXX', 'XXX', 1, 3 ).then(
 			function ( hint ) {
 				assert.notOk( true, 'Hinting should not succeed' );
@@ -46,9 +46,9 @@ import { Sparql } from '../../../../../queryService/ui/editor/hint/Sparql.mjs';
 
 		QUnit.test( 'When running valid scenario: ' + this.scenario, function ( assert ) {
 			assert.expect( 1 );
-			var done = assert.async();
+			const done = assert.async();
 
-			var sparql = new Sparql();
+			const sparql = new Sparql();
 			sparql.getHint( test.content, test.line, test.y, test.x ).done( function ( hint ) {
 				assert.deepEqual( hint, test.result, 'Hint must return valid hint' );
 			} ).always( done );

@@ -6,7 +6,7 @@ import { Options } from '../../../../../queryService/ui/resultBrowser/helper/Opt
 	QUnit.module( 'wikibase.queryService.ui.resultBrowser.helper.Options' );
 
 	QUnit.test( 'get', function ( assert ) {
-		var options = new Options( {
+		const options = new Options( {
 			test1: 'foo',
 			test2: [ 'bar' ],
 			/* test3 not defined */
@@ -22,7 +22,7 @@ import { Options } from '../../../../../queryService/ui/resultBrowser/helper/Opt
 	} );
 
 	QUnit.test( 'getArray', function ( assert ) {
-		var options = new Options( {
+		const options = new Options( {
 			test1: 'foo',
 			test2: [ 'bar' ]
 			/* test3 not defined */
@@ -36,7 +36,7 @@ import { Options } from '../../../../../queryService/ui/resultBrowser/helper/Opt
 	} );
 
 	QUnit.test( 'getColumnNames', function ( assert ) {
-		var options = new Options( {
+		const options = new Options( {
 			test1: '?foo',
 			test2: [ '?bar', '?baz' ],
 			/* test3 not defined */
@@ -47,7 +47,7 @@ import { Options } from '../../../../../queryService/ui/resultBrowser/helper/Opt
 		assert.deepEqual( options.getColumnNames( 'test2', [ '?unused' ] ), [ 'bar', 'baz' ] );
 		assert.deepEqual( options.getColumnNames( 'test3', [ '?default' ] ), [ 'default' ] );
 
-		var realWarn = window.console.warn;
+		const realWarn = window.console.warn;
 		window.console.warn = sinon.spy();
 		assert.deepEqual( options.getColumnNames( 'test4', undefined ), [] );
 		assert.ok( window.console.warn.calledOnce );

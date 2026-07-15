@@ -6,17 +6,16 @@ import { App } from '../../../queryService/ui/App.mjs';
 	QUnit.module( 'wikibase.queryService.ui.App' );
 
 	QUnit.test( 'DownloadJS works with utf-8 ', function ( assert ) {
-
-		var stubAppendChild = sinon.stub( window.document.body, 'appendChild' ),
-			stubSetTimeout = sinon.stub( window, 'setTimeout' ),
-			data = '{ "foo": "testöäüРоссийская中华人民共和国😀🤩𝄞😈" }',
-			filename = 'file.json',
-			mimetype = 'application/json;charset=utf-8',
-			done = assert.async();
+		const stubAppendChild = sinon.stub( window.document.body, 'appendChild' );
+		const stubSetTimeout = sinon.stub( window, 'setTimeout' );
+		const data = '{ "foo": "testöäüРоссийская中华人民共和国😀🤩𝄞😈" }';
+		const filename = 'file.json';
+		const mimetype = 'application/json;charset=utf-8';
+		const done = assert.async();
 
 		// download.js uses body.appendChild(), so stub that for our test
 		stubAppendChild.callsFake( function ( a ) {
-			var url = $( a ).attr( 'href' );
+			const url = $( a ).attr( 'href' );
 
 			$.ajax( { url: url, dataType: 'text' } ).then( function ( response ) {
 				assert.strictEqual( data, response, 'original data and blob data should be the same' );
@@ -39,11 +38,11 @@ import { App } from '../../../queryService/ui/App.mjs';
 	} );
 
 	QUnit.test( '_updateTitle', function ( assert ) {
-		var originalTitle = document.title;
+		const originalTitle = document.title;
 		try {
 			document.title = '_updateTitle test';
-			var app = Object.create( App.prototype );
-			var query = '';
+			const app = Object.create( App.prototype );
+			let query = '';
 			app._editor = {
 				getValue: function () {
 					return query;

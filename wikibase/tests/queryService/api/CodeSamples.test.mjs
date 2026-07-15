@@ -5,7 +5,7 @@ import { CodeSamples } from '../../../queryService/api/CodeSamples.mjs';
 
 	QUnit.module( 'wikibase.queryService.api.CodeSamples' );
 
-	var tests = [
+	const tests = [
 		{
 			name: 'simple',
 			endpoint: 'http://sparql.example/endpoint',
@@ -22,7 +22,7 @@ import { CodeSamples } from '../../../queryService/api/CodeSamples.mjs';
 
 	$.each( tests, function ( index, test ) {
 		QUnit.test( test.name, function ( assert ) {
-			var done = assert.async();
+			const done = assert.async();
 
 			function handleError( part ) {
 				return function () {
@@ -37,7 +37,7 @@ import { CodeSamples } from '../../../queryService/api/CodeSamples.mjs';
 					new CodeSamples( test.endpoint, test.root, test.index )
 						.getExamples( query )
 						.then( function ( examples ) {
-							var promises = [];
+							const promises = [];
 							$.each( examples, function ( lang, data ) {
 								promises.push( $.get(
 									'queryService/api/code-examples/' + test.name + '/' + lang + '.txt',
