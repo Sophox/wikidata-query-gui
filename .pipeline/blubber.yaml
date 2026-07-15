@@ -1,4 +1,4 @@
-# syntax=docker-registry.wikimedia.org/repos/releng/blubber/buildkit:v1.6.0
+# syntax=docker-registry.wikimedia.org/repos/releng/blubber/buildkit:v1.8.0
 version: v4
 base: docker-registry.wikimedia.org/httpd
 runs: { insecurely: false }
@@ -8,8 +8,6 @@ variants:
     base: docker-registry.wikimedia.org/nodejs24-slim
     node:
       requirements: [package.json, package-lock.json]
-    apt:
-      packages: [grunt]
     copies:
       - from: local
         source: .
@@ -21,7 +19,7 @@ variants:
         - from: local
           source: .
           destination: .
-      command: [grunt,only_build]
+      command: [npx,grunt,only_build]
 
   production:
     copies:
