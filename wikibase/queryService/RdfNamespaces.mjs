@@ -99,7 +99,7 @@ export const RdfNamespaces = ( function ( $ ) {
 				}
 			} );
 			return prefixes;
-		},
+		}
 	};
 
 } )( jQuery );

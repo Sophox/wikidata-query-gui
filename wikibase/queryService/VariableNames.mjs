@@ -31,7 +31,6 @@ export const VariableNames = ( function ( $ ) {
 		// Regex pattern for matching a prefix
 		PrefixPattern: '[' + BASE_LETTERS + '](?:[' + NEXT_LETTERS + '.-]*[' + NEXT_LETTERS + '-])?',
 
-
 		// Create a valid variable name from the input by replacing
 		// invalid characters and adding a "?" to the beginning.
 		makeVariableName: function ( name ) {

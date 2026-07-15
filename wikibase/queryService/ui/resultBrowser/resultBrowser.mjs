@@ -15,19 +15,19 @@ import { TreeMapResultBrowser } from './TreeMapResultBrowser.mjs';
 import { TreeResultBrowser } from './TreeResultBrowser.mjs';
 
 export const ResultBrowser = {
-    AreaChartResultBrowser,
-    BarChartResultBrowser,
-    BubbleChartResultBrowser,
-    CoordinateResultBrowser,
-    GraphResultBrowser,
-    GraphResultBrowserNodeBrowser,
-    ImageResultBrowser,
-    LineChartResultBrowser,
-    MultiDimensionResultBrowser,
-    PolestarResultBrowser,
-    ScatterChartResultBrowser,
-    TableResultBrowser,
-    TimelineResultBrowser,
-    TreeMapResultBrowser,
-    TreeResultBrowser
+	AreaChartResultBrowser,
+	BarChartResultBrowser,
+	BubbleChartResultBrowser,
+	CoordinateResultBrowser,
+	GraphResultBrowser,
+	GraphResultBrowserNodeBrowser,
+	ImageResultBrowser,
+	LineChartResultBrowser,
+	MultiDimensionResultBrowser,
+	PolestarResultBrowser,
+	ScatterChartResultBrowser,
+	TableResultBrowser,
+	TimelineResultBrowser,
+	TreeMapResultBrowser,
+	TreeResultBrowser
 };

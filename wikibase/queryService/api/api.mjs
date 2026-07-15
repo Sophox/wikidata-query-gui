@@ -7,11 +7,11 @@ import { UrlShortener } from './UrlShortener.mjs';
 import { Wikibase } from './Wikibase.mjs';
 
 export const api = {
-    CodeSamples,
-    EntityInLanguageCache,
-    QuerySamples,
-    Sparql,
-    getTrackingServiceBasedOnGlobalContext,
-    UrlShortener,
-    Wikibase
+	CodeSamples,
+	EntityInLanguageCache,
+	QuerySamples,
+	Sparql,
+	getTrackingServiceBasedOnGlobalContext,
+	UrlShortener,
+	Wikibase
 };

@@ -20,7 +20,7 @@ module.exports = function ( grunt ) {
 			]
 		},
 		eslint: {
-			src: '.',
+			all: [ '*.mjs', '*.cjs', 'wikibase/**/*.mjs', 'wikibase/**/*.cjs', 'tests/**/*.mjs', 'test/**/*.cjs' ],
 			options: {
 				fix: grunt.option( 'fix' ) || false
 			}
@@ -204,22 +204,22 @@ module.exports = function ( grunt ) {
 		},
 		rollup: {
 			options: {
-			  plugins: [
-				terser({
-					compress: {
-					warnings: false,
-					},
-				}),
-			  ]
+				plugins: [
+					terser( {
+						compress: {
+							warnings: false
+						}
+					} )
+				]
 			},
 			init: {
 				src: 'wikibase/init.mjs',
-				dest: 'build/wikibase/init.mjs',
+				dest: 'build/wikibase/init.mjs'
 			},
 			embedInit: {
 				src: 'wikibase/embedInit.mjs',
-				dest: 'build/wikibase/embedInit.mjs',
-			},
+				dest: 'build/wikibase/embedInit.mjs'
+			}
 		},
 		cssmin: {
 			options: {
@@ -246,6 +246,7 @@ module.exports = function ( grunt ) {
 			options: {
 				blockReplacements: {
 					mjs: function ( block ) {
+						// eslint-disable-next-line security/detect-non-literal-fs-filename
 						const fileContent = fs.readFileSync( buildFolder + '/' + block.dest );
 						const hash = crypto.createHash( 'md5' ).update( fileContent ).digest( 'hex' );
 						return '<script src="' + block.dest + '?v=' + hash + '" type="module"></script>';

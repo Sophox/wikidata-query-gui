@@ -14,6 +14,16 @@ module.exports = {
 		'promise',
 		'compat'
 	],
+	parser: "@babel/eslint-parser",
+	parserOptions: {
+		requireConfigFile: false,
+		babelOptions: {
+			babelrc: false,
+			configFile: false,
+		},
+		sourceType: "module",
+		allowImportExportEverywhere: true
+	},
 	rules: {
 		'no-jquery/no-global-selector': 'off',
 		'no-underscore-dangle': 'off',
