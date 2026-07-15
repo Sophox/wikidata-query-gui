@@ -37,6 +37,24 @@ The banner message may be configured per site deployment. In order display a ban
 
 Empty values, falsy values and undefined banner keys will result in the banner not showing.
 
+## Content Security Policy
+
+The GUI ships a Content Security Policy header from Apache via `production/service-vhost.conf`. It is currently `Content-Security-Policy-Report-Only` — violations are reported but not blocked — and will later be flipped to enforcing.
+
+**If you add code that loads a new external resource, update the CSP allowlist in the same change.** Otherwise the resource will be silently blocked once enforcing is on.
+
+| Loading | Directive |
+| --- | --- |
+| `<script src="…">` | `script-src` |
+| stylesheet, `<style>` | `style-src` |
+| `<img src="…">` | `img-src` |
+| font, `@font-face` | `font-src` |
+| `fetch()`, `XMLHttpRequest`, WebSocket | `connect-src` |
+| `<iframe src="…">` | `frame-src` |
+| `<form action="…">` | `form-action` |
+
+Add the origin (e.g. `https://widgets.example.com`) after existing entries in the directive, space-separated. To verify, `curl -I` the running container for the header, and check the browser devtools console for violation reports.
+
 ## Run tests
 
 Run eslint, JSHint, JSCS and QUnit tests.
