@@ -100,9 +100,7 @@ export const Options = ( function ( $ ) {
 				}
 				return true;
 			} )
-			.map( function ( variableName ) {
-				return variableName.substring( 1 );
-			} );
+			.map( ( variableName ) => variableName.substring( 1 ) );
 	};
 
 	return SELF;

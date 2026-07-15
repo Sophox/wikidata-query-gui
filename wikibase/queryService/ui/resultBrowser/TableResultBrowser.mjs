@@ -205,8 +205,7 @@ export const TableResultBrowser = ( function ( $, window ) {
 	 * @param {jQuery} $table in which to select the first cell
 	 */
 	SELF.prototype.selectFirstCell = function ( $table ) {
-		const $cell = $table.find( 'td' ).first();
-		this.selectCell( $cell );
+		this.selectCell( $table.find( 'td' ).first() );
 	};
 
 	/**

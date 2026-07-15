@@ -325,10 +325,7 @@ export const App = ( function ( $, window, _, Cookies, moment ) {
 
 		if ( languageLeft < this._maximumWidthBeforeLineBroke ) {
 			for ( const label of this._navbarLabelIDs ) {
-				let targetText = '';
-				if ( label === '#language-toggle' ) {
-					targetText = '&nbsp;';
-				}
+				const targetText = label === '#language-toggle' ? '&nbsp;' : '';
 				$( label ).html( targetText );
 			}
 		} else {
@@ -577,9 +574,6 @@ export const App = ( function ( $, window, _, Cookies, moment ) {
 	 * @private
 	 */
 	SELF.prototype._initRdfNamespaces = function () {
-		let category;
-		let select;
-		let ns;
 		const container = $( '.namespace-shortcuts' );
 		const namespaces = RdfNamespaces.NAMESPACE_SHORTCUTS;
 
@@ -588,10 +582,10 @@ export const App = ( function ( $, window, _, Cookies, moment ) {
 		} );
 
 		// add namespaces to dropdowns
-		for ( category in namespaces ) {
-			select = $( '<select>' ).attr( 'class', 'form-control' ).append(
+		for ( const category in namespaces ) {
+			const select = $( '<select>' ).attr( 'class', 'form-control' ).append(
 				$( '<option>' ).text( category ) ).appendTo( container );
-			for ( ns in namespaces[category] ) {
+			for ( const ns in namespaces[category] ) {
 				select.append(
 					$( '<option>' ).text( ns ).attr( 'value', namespaces[category][ns] )
 				);
@@ -662,8 +656,7 @@ export const App = ( function ( $, window, _, Cookies, moment ) {
 				} );
 			} );
 		}, function () {
-			const e = $( this );
-			e.popover( 'destroy' );
+			$( this ).popover( 'destroy' );
 		} );
 	};
 
@@ -688,9 +681,7 @@ export const App = ( function ( $, window, _, Cookies, moment ) {
 
 		$( '.addPrefixes' ).click( function () {
 			const standardPrefixes = RdfNamespaces.STANDARD_PREFIXES;
-			const prefixes = Object.keys( standardPrefixes ).map( function ( x ) {
-				return standardPrefixes[x];
-			} ).join( '\n' );
+			const prefixes = Object.values( standardPrefixes ).join( '\n' );
 
 			self._editor.prepandValue( prefixes + '\n\n' );
 			self._track( 'buttonClick.addPrefixes' );
@@ -895,12 +886,11 @@ export const App = ( function ( $, window, _, Cookies, moment ) {
 	 * @private
 	 */
 	SELF.prototype._handleNamespaceSelected = function ( e ) {
-		let ns;
 		const uri = e.target.value;
 		const current = this._editor.getValue();
 
 		if ( current.indexOf( '<' + uri + '>' ) === -1 ) {
-			ns = $( e.target ).find( ':selected' ).text();
+			const ns = $( e.target ).find( ':selected' ).text();
 			this._editor.setValue( 'PREFIX ' + ns + ': <' + uri + '>\n' + current );
 		}
 
@@ -916,10 +906,10 @@ export const App = ( function ( $, window, _, Cookies, moment ) {
 			return;
 		}
 
-		let hash = encodeURIComponent( this._editor.getValue() );
-		hash = hash.replace( /[!'()*]/g, function ( c ) {
-			return '%' + c.charCodeAt( 0 ).toString( 16 );
-		} );
+		const hash = encodeURIComponent( this._editor.getValue() )
+			.replace( /[!'()*]/g, function ( c ) {
+				return '%' + c.charCodeAt( 0 ).toString( 16 );
+			} );
 
 		if ( window.location.hash !== hash ) {
 			if ( window.history.pushState ) {

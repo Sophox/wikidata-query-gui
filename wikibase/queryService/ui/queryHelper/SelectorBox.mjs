@@ -610,7 +610,6 @@ export const SelectorBox = ( function ( $ ) {
 	 * @private
 	 */
 	SELF.prototype._searchEntitiesSparqlCreateQuery = function ( term, type, triple, sparql ) {
-
 		let query = this._getSparqlTemplate( term, type, triple, sparql );
 
 		function findFirstStringProperty( predicate ) {

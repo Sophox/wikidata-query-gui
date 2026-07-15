@@ -189,11 +189,11 @@ export const Rdf = ( function ( $ ) {
 		const prefixes = this._rdfNamespaces.getPrefixMap( this._rdfNamespaces.ENTITY_TYPES );
 		const types = this._rdfNamespaces.ENTITY_TYPES;
 		const lines = text.split( '\n' );
-		let matches;
 
 		$.each( lines, function ( index, line ) {
 			// PREFIX wd: <http://www.wikidata.org/entity/>
-			if ( ( matches = line.match( /(PREFIX) (\S+): <([^>]+)>/ ) ) ) {
+			const matches = line.match( /(PREFIX) (\S+): <([^>]+)>/ );
+			if ( matches ) {
 				if ( types[matches[3]] ) {
 					prefixes[matches[2]] = types[matches[3]];
 				}

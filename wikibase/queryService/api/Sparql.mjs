@@ -471,9 +471,9 @@ export const Sparql = ( function ( $ ) {
 	SELF.prototype.getSparqlTsv = function () {
 		const self = this;
 		const data = this._rawData;
-		let output = data.head.vars.map( function ( vname ) {
-			return '?' + vname;
-		} ).join( '\t' ) + '\n';
+		let output = data.head.vars
+			.map( ( vname ) => '?' + vname )
+			.join( '\t' ) + '\n';
 
 		output = this._processData( data, function ( row, out ) {
 			let rowOut = '';

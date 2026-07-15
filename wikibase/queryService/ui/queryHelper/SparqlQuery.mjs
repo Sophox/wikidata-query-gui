@@ -428,9 +428,8 @@ export const SparqlQuery = ( function ( $, sparqljs ) {
 	 * @return {?string}
 	 */
 	SELF.prototype.getCommentContent = function ( start ) {
-		let i, comment;
-		for ( i = 0; i < this._queryComments.length; i++ ) {
-			comment = this._queryComments[ i ];
+		for ( let i = 0; i < this._queryComments.length; i++ ) {
+			const comment = this._queryComments[ i ];
 			if ( comment.startsWith( '#' + start ) ) {
 				return comment.substring( 1 + start.length );
 			}

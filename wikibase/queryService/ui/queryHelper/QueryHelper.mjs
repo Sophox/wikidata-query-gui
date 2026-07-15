@@ -614,11 +614,10 @@ export const QueryHelper = ( function ( $, _ ) {
 			return deferred.reject().promise();
 		}
 
-		let type = {
+		const type = {
 			P: 'property',
 			Q: 'item'
-		};
-		type = type[entity[1]];
+		}[entity[1]];
 		const term = entity[0];
 
 		this._api.searchEntities( term, type ).done( function ( data ) {

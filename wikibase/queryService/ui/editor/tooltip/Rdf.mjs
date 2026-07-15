@@ -112,12 +112,12 @@ export const TooltipRdf = ( function ( CodeMirror, $, _ ) {
 	SELF.prototype._extractPrefixes = function ( text ) {
 		const prefixes = this._rdfNamespaces.getPrefixMap( this._rdfNamespaces.ENTITY_TYPES );
 		const lines = text.split( '\n' );
-		let matches;
 
 		const self = this;
 		$.each( lines, function ( index, line ) {
 			// PREFIX wd: <http://www.wikidata.org/entity/>
-			if ( ( matches = line.match( /(PREFIX) (\S+): <([^>]+)>/ ) ) ) {
+			const matches = line.match( /(PREFIX) (\S+): <([^>]+)>/ );
+			if ( matches ) {
 				if ( self._rdfNamespaces.ENTITY_TYPES[matches[3]] ) {
 					prefixes[matches[2]] = self._rdfNamespaces.ENTITY_TYPES[matches[3]];
 				}

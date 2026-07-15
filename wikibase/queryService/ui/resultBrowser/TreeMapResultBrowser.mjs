@@ -104,11 +104,8 @@ export const TreeMapResultBrowser = ( function ( $, d3, window ) {
 				if ( value.data.size && value.data.size > 0 ) {
 					size = value.data.size;
 				}
-				let id = key;
 				const url = value.data.url;
-				if ( url ) {
-					id = url;
-				}
+				const id = url || key;
 
 				node = {
 					id: id + Math.random(),
@@ -137,8 +134,6 @@ export const TreeMapResultBrowser = ( function ( $, d3, window ) {
 		const headerHeight = 20;
 		const headerColor = '#555555';
 		const transitionDuration = 500;
-		let root;
-		let node;
 
 		const treemap = d3.layout.treemap().round( false ).size( [ chartWidth, chartHeight ] )
 			.sticky( true ).value( function ( d ) {
@@ -148,15 +143,12 @@ export const TreeMapResultBrowser = ( function ( $, d3, window ) {
 		const chart = d3.select( $element[0] ).append( 'svg:svg' ).attr( 'width', chartWidth ).attr(
 			'height', chartHeight ).append( 'svg:g' );
 
-		node = root = data;
+		let node = data;
+		const root = data;
 		const nodes = treemap.nodes( root );
 
-		const children = nodes.filter( function ( d ) {
-			return !d.children;
-		} );
-		const parents = nodes.filter( function ( d ) {
-			return d.children;
-		} );
+		const children = nodes.filter( ( d ) => !d.children );
+		const parents = nodes.filter( ( d ) => d.children );
 
 		// create parent cells
 		const parentCells = chart.selectAll( 'g.cell.parent' ).data( parents, function ( d ) {
@@ -271,14 +263,10 @@ export const TreeMapResultBrowser = ( function ( $, d3, window ) {
 		}
 
 		function getRGBComponents( color ) {
-			const r = color.substring( 1, 3 );
-			const g = color.substring( 3, 5 );
-			const b = color.substring( 5, 7 );
-
 			return {
-				R: parseInt( r, 16 ),
-				G: parseInt( g, 16 ),
-				B: parseInt( b, 16 )
+				R: parseInt( color.substring( 1, 3 ), 16 ),
+				G: parseInt( color.substring( 3, 5 ), 16 ),
+				B: parseInt( color.substring( 5, 7 ), 16 )
 			};
 		}
 

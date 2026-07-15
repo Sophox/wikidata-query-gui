@@ -385,11 +385,10 @@ export const FormatterHelper = ( function ( $, moment ) {
 	 */
 	SELF.prototype.abbreviateUri = function ( uri ) {
 		const prefixes = RdfNamespaces.ALL_PREFIXES;
-		let ns;
 		let length = 0;
 		let longestNs;
 
-		for ( ns in prefixes ) {
+		for ( const ns in prefixes ) {
 			if ( uri.indexOf( prefixes[ns] ) === 0 ) {
 				if ( prefixes[ns].length > length ) {
 					length = prefixes[ns].length;

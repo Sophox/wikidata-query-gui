@@ -214,10 +214,7 @@ export const QueryExampleDialog = ( function ( $ ) {
 
 		// filter selected tags from tag cloud
 		const tagFilter = function ( tag ) {
-			const selectedTags = filterTags.map(
-				function ( v ) {
-					return v.match( /\((.*)\)/ )[1];
-				} );
+			const selectedTags = filterTags.map( ( v ) => v.match( /\((.*)\)/ )[1] );
 
 			return selectedTags.indexOf( tag ) !== -1;
 		};
@@ -241,18 +238,18 @@ export const QueryExampleDialog = ( function ( $ ) {
 			} );
 		} );
 
-		tagCloud = _.compact( tagCloud ).sort( function ( a, b ) {
-			return b.weight - a.weight;
-		} ).slice( 0, 50 );
+		tagCloud = _.compact( tagCloud )
+			.sort( ( a, b ) => b.weight - a.weight )
+			.slice( 0, 50 );
 
-		return this._wikibaseApi.getLabels( tagCloud.map( function ( v ) {
-			return v.id;
-		} ) ).then( function ( data ) {
-			for ( const tag of tagCloud ) {
-				tag.label = _.compact( data.entities[tag.id].labels )[0].value;
-			}
-			return tagCloud;
-		} );
+		return this._wikibaseApi
+			.getLabels( tagCloud.map( ( v ) => v.id ) )
+			.then( function ( data ) {
+				for ( const tag of tagCloud ) {
+					tag.label = _.compact( data.entities[tag.id].labels )[0].value;
+				}
+				return tagCloud;
+			} );
 	};
 
 	/**

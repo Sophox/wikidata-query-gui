@@ -111,13 +111,12 @@ export const BubbleChartResultBrowser = ( function ( $, d3, window ) {
 			height: diameter
 		} );
 
-		const node = svg.selectAll( '.node' ).data(
-			bubble.nodes( classes( root ) ).filter( function ( d ) {
-				return !d.children;
-			} ) ).enter().append( 'g' ).attr( 'class', 'node' ).attr( 'transform',
-			function ( d ) {
-				return 'translate(' + d.x + ',' + d.y + ')';
-			} );
+		const node = svg.selectAll( '.node' )
+			.data( bubble.nodes( classes( root ) ).filter( ( d ) => !d.children ) )
+			.enter()
+			.append( 'g' )
+			.attr( 'class', 'node' )
+			.attr( 'transform', ( d ) => 'translate(' + d.x + ',' + d.y + ')' );
 
 		node.append( 'title' ).text( function ( d ) {
 			return d.className + ': ' + d.value;

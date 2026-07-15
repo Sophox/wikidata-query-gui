@@ -108,9 +108,7 @@ export const TimelineResultBrowser = ( function ( $, vis, window, _ ) {
 	 * @private
 	 */
 	SELF.prototype._getHtml = function ( row ) {
-		const $result = $( '<div/>' ).append( this._getFormatter().formatRow( row, true ) );
-
-		return $result;
+		return $( '<div/>' ).append( this._getFormatter().formatRow( row, true ) );
 	};
 
 	/**

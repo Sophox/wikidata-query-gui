@@ -128,8 +128,7 @@ export const QuerySamples = ( function ( $ ) {
 	};
 
 	SELF.prototype._extractTagsFromSPARQL = function ( sparql ) {
-		const tags = sparql.match( /\b[QP]\d+\b/g );
-		return tags || [];
+		return sparql.match( /\b[QP]\d+\b/g ) || [];
 	};
 
 	SELF.prototype._parseHTML = function ( html ) {

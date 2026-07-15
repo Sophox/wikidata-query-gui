@@ -186,9 +186,7 @@ export const MultiDimensionResultBrowser = ( function ( $, d3, window ) {
 
 				// TODO - this line only works because the data encodes data with integers
 				// Sorting/comparing should be defined at the type/dimension level
-				dim.domain.sort( function ( a, b ) {
-					return a - b;
-				} );
+				dim.domain.sort( ( a, b ) => a - b );
 			}
 			if ( !( 'scale' in dim ) ) {
 				// use type's default scale for dimension

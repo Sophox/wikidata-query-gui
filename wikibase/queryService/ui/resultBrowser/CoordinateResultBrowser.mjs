@@ -550,8 +550,8 @@ export const CoordinateResultBrowser = ( function ( $, L, d3, _, wellknown, wind
 	SELF.prototype._extractGeoJsonCommonsMap = function ( url ) {
 		// rewrite data URL to API because the data URL doesn’t support CORS at all
 		const titleURI = url.match( /^http:\/\/commons.wikimedia.org\/data\/main\/(.*)$/ )[1];
-		let title = decodeURIComponent( titleURI );
-		title = title.replace( /\+/g, ' ' ); // TODO workaround for T178184, remove when possible
+		const title = decodeURIComponent( titleURI )
+			.replace( /\+/g, ' ' ); // TODO workaround for T178184, remove when possible
 		return $.getJSON(
 			'https://commons.wikimedia.org/w/api.php',
 			{
@@ -564,9 +564,8 @@ export const CoordinateResultBrowser = ( function ( $, L, d3, _, wellknown, wind
 				maxage: 3600 // cache for one hour
 			}
 		).then( function ( response ) {
-			let pageId, content;
-			for ( pageId in response.query.pages ) {
-				content = response.query.pages[ pageId ].revisions[ 0 ][ '*' ];
+			for ( const pageId in response.query.pages ) {
+				const content = response.query.pages[ pageId ].revisions[ 0 ][ '*' ];
 				return JSON.parse( content ).data;
 			}
 		} ).promise();
@@ -576,9 +575,7 @@ export const CoordinateResultBrowser = ( function ( $, L, d3, _, wellknown, wind
 	 * @private
 	 */
 	SELF.prototype._getItemDescription = function ( row ) {
-		const $result = $( '<div/>' ).append( this._getFormatter().formatRow( row, true ) );
-
-		return $result;
+		return $( '<div/>' ).append( this._getFormatter().formatRow( row, true ) );
 	};
 
 	/**
