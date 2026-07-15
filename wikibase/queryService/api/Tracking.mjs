@@ -1,9 +1,9 @@
 export const Tracking = ( function ( $ ) {
 	'use strict';
 
-	var STATSD_API_ENDPOINT = 'https://www.wikidata.org/beacon/statsv';
-	var STATS_API_ENDPOINT = 'https://www.wikidata.org/beacon/stats';
-	var METRIC_PREFIX = 'mediawiki_';
+	const STATSD_API_ENDPOINT = 'https://www.wikidata.org/beacon/statsv';
+	const STATS_API_ENDPOINT = 'https://www.wikidata.org/beacon/stats';
+	const METRIC_PREFIX = 'mediawiki_';
 
 	/**
 	 * API for the Tracking API
@@ -69,7 +69,7 @@ export const Tracking = ( function ( $ ) {
 			labels = {};
 		}
 
-		var statsdExample = this._formatDogstatsd( this._getMetricName( metricName ), value + '|' + valueType, labels );
+		const statsdExample = this._formatDogstatsd( this._getMetricName( metricName ), value + '|' + valueType, labels );
 
 		return $.ajax( {
 			url: this._statsEndpoint + '?' + statsdExample
@@ -110,17 +110,17 @@ export const Tracking = ( function ( $ ) {
 		// * Other producer: Wikimedia\Stats\Formatters\DogStatsdFormatter in MediaWiki core
 		// * Consumer: https://github.com/prometheus/statsd_exporter/blob/v0.28.0/pkg/mapper/escape.go#L21
 		// * Spec: https://docs.datadoghq.com/developers/dogstatsd/datagram_shell?tab=metrics
-		var rLegal = /^[A-Za-z0-9_]+$/;
-		var labelStr = '';
-		for ( var labelKey in labels ) {
+		const rLegal = /^[A-Za-z0-9_]+$/;
+		let labelStr = '';
+		for ( const labelKey in labels ) {
 			if ( !rLegal.test( labelKey ) ) {
 				throw new TypeError( 'Invalid stat label "' + labelKey + '"' );
 			}
-			var val = labels[ labelKey ];
+			let val = labels[ labelKey ];
 			if ( !rLegal.test( val ) ) {
 				val = '_invalid_value';
 			}
-			var labelStart = !labelStr ? encodeURIComponent( '|#' ) : ',';
+			const labelStart = !labelStr ? encodeURIComponent( '|#' ) : ',';
 			labelStr += labelStart + labelKey + ':' + val;
 		}
 

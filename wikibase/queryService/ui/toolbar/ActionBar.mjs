@@ -31,7 +31,7 @@ export const Actionbar = ( function ( $ ) {
 	 * @param {number|boolean} [progress] false if no progress, or actual progress 0-100
 	 */
 	SELF.prototype.show = function ( messageKey, extraText, type, progress ) {
-		var text = messageKey;
+		let text = messageKey;
 
 		if ( $.i18n ) {
 			text = $.i18n( messageKey );

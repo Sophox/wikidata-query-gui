@@ -36,8 +36,8 @@ export const SparqlQuery = ( function ( $, sparqljs ) {
 	 * @param {Object} prefixes
 	 */
 	SELF.prototype.parse = function ( query, prefixes ) {
-		var parser = new sparqljs.Parser( prefixes ),
-			queryComments = [];
+		const parser = new sparqljs.Parser( prefixes );
+		const queryComments = [];
 		this._query = parser.parse( query );
 		$.each( query.split( '\n' ), function ( index, line ) {
 			if ( line.indexOf( '#' ) === 0 ) {
@@ -54,8 +54,8 @@ export const SparqlQuery = ( function ( $, sparqljs ) {
 	 */
 	SELF.prototype.getQueryString = function () {
 		try {
-			var sparql = new sparqljs.Generator().stringify( this._query ),
-				comments = this._queryComments.join( '\n' ).trim();
+			const sparql = new sparqljs.Generator().stringify( this._query );
+			const comments = this._queryComments.join( '\n' ).trim();
 
 			if ( comments !== '' ) {
 				return comments + '\n' + sparql;
@@ -123,7 +123,7 @@ export const SparqlQuery = ( function ( $, sparqljs ) {
 			return;
 		}
 
-		var variables = this.getQueryString().match( new RegExp( '(' + VariableNames.VariablePattern + ')', 'g' ) );
+		const variables = this.getQueryString().match( new RegExp( '(' + VariableNames.VariablePattern + ')', 'g' ) );
 		this._query.variables = $.unique( variables ) || '*';
 	};
 
@@ -165,7 +165,7 @@ export const SparqlQuery = ( function ( $, sparqljs ) {
 			return;
 		}
 
-		var index = this._query.variables.indexOf( name );
+		const index = this._query.variables.indexOf( name );
 		if ( index >= 0 ) {
 			this._query.variables.splice( index, 1 );
 		}
@@ -182,10 +182,10 @@ export const SparqlQuery = ( function ( $, sparqljs ) {
 	 * @param {string[]} [variables] cleanup only variables in this list
 	 */
 	SELF.prototype.cleanupVariables = function ( variables ) {
-		var usedVariables = this.getTripleVariables();
+		const usedVariables = this.getTripleVariables();
 
 		// TODO check sub queries
-		var toRemove = this._query.variables.filter( function ( variable ) {
+		const toRemove = this._query.variables.filter( function ( variable ) {
 			if ( variables && variables.indexOf( variable ) === -1 ) {
 				return false;
 			}
@@ -208,7 +208,7 @@ export const SparqlQuery = ( function ( $, sparqljs ) {
 	 * @return {Object}
 	 */
 	SELF.prototype.getTriples = function ( node, isOptional ) {
-		var triples = [];
+		let triples = [];
 		if ( !node ) {
 			node = this._query.where;
 		}
@@ -216,7 +216,7 @@ export const SparqlQuery = ( function ( $, sparqljs ) {
 			isOptional = false;
 		}
 
-		var self = this;
+		const self = this;
 		$.each( node, function ( k, v ) {
 			if ( v.type && v.type === 'bgp' ) {
 				triples = triples.concat( self._createTriples( v.triples, isOptional ) );
@@ -238,7 +238,7 @@ export const SparqlQuery = ( function ( $, sparqljs ) {
 	 * @return {Object}
 	 */
 	SELF.prototype.getBindings = function () {
-		var bindings = {};
+		const bindings = {};
 
 		$.each( this._query.where, function ( k, v ) {
 			if ( v.type && v.type === 'bind' ) {
@@ -253,8 +253,8 @@ export const SparqlQuery = ( function ( $, sparqljs ) {
 	 * @private
 	 */
 	SELF.prototype._createTriples = function ( triplesData, isOptional ) {
-		var self = this,
-			triples = [];
+		const self = this;
+		const triples = [];
 
 		$.each( triplesData, function ( i, triple ) {
 			triples.push( {
@@ -276,7 +276,7 @@ export const SparqlQuery = ( function ( $, sparqljs ) {
 	 * @return {wikibase.queryService.ui.queryHelper.SparqlQuery[]}
 	 */
 	SELF.prototype.getSubQueries = function () {
-		var queries = [];
+		const queries = [];
 
 		function findSubqueriesInGroup( group ) {
 			$.each( group.patterns, function ( k, v ) {
@@ -309,7 +309,7 @@ export const SparqlQuery = ( function ( $, sparqljs ) {
 	 * @param {boolean} isOptional
 	 */
 	SELF.prototype.addTriple = function ( subject, predicate, object, isOptional ) {
-		var triple = {
+		const triple = {
 			type: 'bgp',
 			triples: [
 				{
@@ -321,7 +321,7 @@ export const SparqlQuery = ( function ( $, sparqljs ) {
 		};
 
 		if ( isOptional ) {
-			var optionalTriple = {
+			const optionalTriple = {
 				type: 'optional',
 				patterns: [
 					triple
@@ -341,7 +341,7 @@ export const SparqlQuery = ( function ( $, sparqljs ) {
 	 * @return {string[]}
 	 */
 	SELF.prototype.getTripleVariables = function () {
-		var variables = {};
+		const variables = {};
 
 		$.each( this.getTriples(), function ( i, t ) {
 			if ( typeof t.triple.subject === 'string' && t.triple.subject.startsWith( '?' ) ) {
@@ -365,7 +365,7 @@ export const SparqlQuery = ( function ( $, sparqljs ) {
 	 * @return {string[]}
 	 */
 	SELF.prototype.getBoundVariables = function () {
-		var variables = {};
+		const variables = {};
 
 		$.each( this.getTriples(), function ( i, t ) {
 			if ( t.triple.subject.startsWith( '?' ) && !t.triple.object.startsWith( '?' ) ) {
@@ -386,7 +386,7 @@ export const SparqlQuery = ( function ( $, sparqljs ) {
 	 * @return {object[]}
 	 */
 	SELF.prototype.getServices = function () {
-		var services = [];
+		const services = [];
 
 		$.each( this._query.where, function ( i, node ) {
 			if ( node && node.type === 'service' ) {
@@ -405,7 +405,7 @@ export const SparqlQuery = ( function ( $, sparqljs ) {
 	 * @return {wikibase.queryService.ui.queryHelper.SparqlQuery}
 	 */
 	SELF.prototype.removeService = function ( serviceId ) {
-		var self = this;
+		const self = this;
 
 		$.each( this._query.where, function ( i, node ) {
 			if ( node.type === 'service' && node.name === serviceId ) {
@@ -428,7 +428,7 @@ export const SparqlQuery = ( function ( $, sparqljs ) {
 	 * @return {?string}
 	 */
 	SELF.prototype.getCommentContent = function ( start ) {
-		var i, comment;
+		let i, comment;
 		for ( i = 0; i < this._queryComments.length; i++ ) {
 			comment = this._queryComments[ i ];
 			if ( comment.startsWith( '#' + start ) ) {
@@ -444,7 +444,7 @@ export const SparqlQuery = ( function ( $, sparqljs ) {
 	 * @return {wikibase.queryService.ui.queryHelper.SparqlQuery}
 	 */
 	SELF.prototype.clone = function () {
-		var query = new SELF();
+		const query = new SELF();
 		query.parse( this.getQueryString() );
 		return query;
 	};

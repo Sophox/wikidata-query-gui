@@ -1,7 +1,7 @@
 export const CodeExample = ( function ( $, CodeMirror ) {
 	'use strict';
 
-	var CODEMIRROR_DEFAULTS = { readOnly: true, autofocus: true, autoRefresh: true, lineNumbers: true, lineWrapping: true };
+	const CODEMIRROR_DEFAULTS = { readOnly: true, autofocus: true, autoRefresh: true, lineNumbers: true, lineWrapping: true };
 
 	/**
 	 * A ui dialog for code examples with current query
@@ -39,7 +39,7 @@ export const CodeExample = ( function ( $, CodeMirror ) {
 	 * @private
 	 */
 	SELF.prototype._init = function () {
-		var self = this;
+		const self = this;
 
 		this._$element.on( 'show.bs.modal', function () {
 			self._getCodeExamples().then( function ( d ) {
@@ -52,16 +52,16 @@ export const CodeExample = ( function ( $, CodeMirror ) {
 	 * @private
 	 */
 	SELF.prototype._update = function ( examples ) {
-		var $tabs = this._$element.find( '.nav-tabs' ).empty(),
-			$panes = this._$element.find( '.tab-content' ).empty(),
-			$tab = $( '<li role="presentation"></li>' ),
-			$pane = $( '<div role="tabpanel" class="tab-pane">' ),
-			$button = $( '<a role="tab" data-toggle="tab">' );
+		const $tabs = this._$element.find( '.nav-tabs' ).empty();
+		const $panes = this._$element.find( '.tab-content' ).empty();
+		const $tab = $( '<li role="presentation"></li>' );
+		const $pane = $( '<div role="tabpanel" class="tab-pane">' );
+		const $button = $( '<a role="tab" data-toggle="tab">' );
 
 		$.each( examples, function ( lang, data ) {
-			var code = data.code,
-				mode = data.mimetype;
-			var $text = $( '<textarea>' ).text( code );
+			const code = data.code;
+			const mode = data.mimetype;
+			const $text = $( '<textarea>' ).text( code );
 			$tabs.append(
 				$tab.clone()
 					.addClass( $tabs.is( ':empty' ) ? 'active' : '' )

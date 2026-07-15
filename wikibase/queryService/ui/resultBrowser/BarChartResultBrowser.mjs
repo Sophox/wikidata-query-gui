@@ -3,7 +3,7 @@ import { AbstractDimpleChartResultBrowser } from './AbstractDimpleChartResultBro
 export const BarChartResultBrowser = ( function ( dimple ) {
 	'use strict';
 
-	var PARENT = AbstractDimpleChartResultBrowser;
+	const PARENT = AbstractDimpleChartResultBrowser;
 
 	/**
 	 * A bar chart result browser

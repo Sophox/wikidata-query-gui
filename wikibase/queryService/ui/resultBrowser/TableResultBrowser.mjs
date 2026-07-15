@@ -17,8 +17,8 @@ export const TableResultBrowser = ( function ( $, window ) {
 	function SELF() {
 	}
 
-	var TABLE_PAGE_SIZE = 200;
-	var TABLE_PAGE_SIZE_LIST = [ 10, 50, 100, 200, 500, 1000 ];
+	const TABLE_PAGE_SIZE = 200;
+	const TABLE_PAGE_SIZE_LIST = [ 10, 50, 100, 200, 500, 1000 ];
 
 	SELF.prototype = new AbstractResultBrowser();
 
@@ -83,7 +83,7 @@ export const TableResultBrowser = ( function ( $, window ) {
 				return -1;
 			}
 
-			var f = this._getFormatter();
+			const f = this._getFormatter();
 			if ( f.isNumber( data1 ) && f.isNumber( data2 ) ) {
 				return this._sorter.number( Number( data1.value ), Number( data2.value ) );
 			}
@@ -104,11 +104,11 @@ export const TableResultBrowser = ( function ( $, window ) {
 	 * @param {jQuery} $element to draw at
 	 */
 	SELF.prototype.draw = function ( $element ) {
-		var data = this._result;
+		const data = this._result;
 
 		if ( typeof data.boolean !== 'undefined' ) {
 			// ASK query
-			var $table = $( '<table>' ).attr( 'class', 'table' );
+			const $table = $( '<table>' ).attr( 'class', 'table' );
 			$table.append( '<tr><td>' + data.boolean + '</td></tr>' ).addClass( 'boolean' );
 			$element.html( $table );
 			return;
@@ -117,7 +117,7 @@ export const TableResultBrowser = ( function ( $, window ) {
 		this.columns = data.head.vars;
 		this.rows = data.results.bindings;
 
-		var $wrapper = $( '<table/>' );
+		const $wrapper = $( '<table/>' );
 		$element.html( $wrapper );
 		this.drawBootstrapTable( $wrapper );
 
@@ -132,8 +132,8 @@ export const TableResultBrowser = ( function ( $, window ) {
 	 * @param {jQuery} $element to draw at
 	 */
 	SELF.prototype.drawBootstrapTable = function ( $element ) {
-		var self = this,
-			showPagination = ( this.rows.length > TABLE_PAGE_SIZE );
+		const self = this;
+		const showPagination = ( this.rows.length > TABLE_PAGE_SIZE );
 
 		jQuery.fn.bootstrapTable.columnDefaults.formatter = function ( data, row, index ) {
 			if ( !data ) {
@@ -143,7 +143,7 @@ export const TableResultBrowser = ( function ( $, window ) {
 			return self._getFormatter().formatValue( data ).html();
 		};
 
-		var events = {
+		const events = {
 			'click .explore': $.proxy( this._getFormatter().handleExploreItem, this ),
 			'click .gallery': this._getFormatter().handleCommonResourceItem
 		};
@@ -205,7 +205,7 @@ export const TableResultBrowser = ( function ( $, window ) {
 	 * @param {jQuery} $table in which to select the first cell
 	 */
 	SELF.prototype.selectFirstCell = function ( $table ) {
-		var $cell = $table.find( 'td' ).first();
+		const $cell = $table.find( 'td' ).first();
 		this.selectCell( $cell );
 	};
 
@@ -236,7 +236,7 @@ export const TableResultBrowser = ( function ( $, window ) {
 	 * @param {jQuery} $cell to scroll to
 	 */
 	SELF.prototype.scrollToCell = function ( $cell ) {
-		var offset = $cell.offset().top;
+		const offset = $cell.offset().top;
 		$( 'html, body' ).scrollTop( offset - window.innerHeight / 3 );
 	};
 
@@ -291,7 +291,7 @@ export const TableResultBrowser = ( function ( $, window ) {
 				} );
 				break;
 			case 'ArrowLeft':
-				var $leftCell = this._$selectedCell.prev();
+				const $leftCell = this._$selectedCell.prev();
 				if ( $leftCell.length === 0 ) { // if leftmost cell, go to the previous page
 					if ( this._pageLoading === false ) {
 						this._pageLoading = true;
@@ -308,7 +308,7 @@ export const TableResultBrowser = ( function ( $, window ) {
 				}
 				break;
 			case 'ArrowRight':
-				var $rightCell = this._$selectedCell.next();
+				const $rightCell = this._$selectedCell.next();
 				if ( $rightCell.length === 0 ) {
 					if ( this._pageLoading === false ) {
 						this._pageLoading = true;
@@ -335,7 +335,7 @@ export const TableResultBrowser = ( function ( $, window ) {
 	 * @param {jQuery} $element whose text to copy
 	 */
 	SELF.prototype.copyToClipboard = function ( $element ) {
-		var $temp = $( '<input>' );
+		const $temp = $( '<input>' );
 		$( 'body' ).append( $temp );
 		$temp.val( $element.text().trim() ).select();
 		document.execCommand( 'copy' );

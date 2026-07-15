@@ -5,43 +5,43 @@ import { TooltipRdf } from './tooltip/Rdf.mjs';
 export const Editor = ( function ( $, CodeMirror ) {
 	'use strict';
 
-	var CODEMIRROR_DEFAULTS = {
-			'lineNumbers': true,
-			'matchBrackets': true,
-			'mode': 'sparql',
-			'extraKeys': {
-				'Ctrl-Space': 'autocomplete',
-				'Ctrl-Alt-Space': 'autocomplete',
-				'Alt-Enter': 'autocomplete',
-				'Tab': function ( cm ) {
-					var spaces = Array( cm.getOption( 'indentUnit' ) + 1 ).join( ' ' );
-					cm.replaceSelection( spaces );
-				},
-				'F11': function ( cm ) {
-					cm.setOption( 'fullScreen', !cm.getOption( 'fullScreen' ) );
-				},
-				'Esc': function ( cm ) {
-					if ( cm.getOption( 'fullScreen' ) ) {
-						cm.setOption( 'fullScreen', false );
-					}
-				},
-				'Ctrl-/': function ( cm ) {
-					cm.toggleComment( {
-						commentBlankLines: true,
-						fullLines: true
-					} );
+	const CODEMIRROR_DEFAULTS = {
+		'lineNumbers': true,
+		'matchBrackets': true,
+		'mode': 'sparql',
+		'extraKeys': {
+			'Ctrl-Space': 'autocomplete',
+			'Ctrl-Alt-Space': 'autocomplete',
+			'Alt-Enter': 'autocomplete',
+			'Tab': function ( cm ) {
+				const spaces = Array( cm.getOption( 'indentUnit' ) + 1 ).join( ' ' );
+				cm.replaceSelection( spaces );
+			},
+			'F11': function ( cm ) {
+				cm.setOption( 'fullScreen', !cm.getOption( 'fullScreen' ) );
+			},
+			'Esc': function ( cm ) {
+				if ( cm.getOption( 'fullScreen' ) ) {
+					cm.setOption( 'fullScreen', false );
 				}
 			},
-			'viewportMargin': Infinity,
-			'hintOptions': {
-				closeCharacters: /[]/,
-				completeSingle: false
+			'Ctrl-/': function ( cm ) {
+				cm.toggleComment( {
+					commentBlankLines: true,
+					fullLines: true
+				} );
 			}
 		},
-		ERROR_LINE_MARKER = null,
-		ERROR_CHARACTER_MARKER = null;
+		'viewportMargin': Infinity,
+		'hintOptions': {
+			closeCharacters: /[]/,
+			completeSingle: false
+		}
+	};
+	let ERROR_LINE_MARKER = null;
+	let ERROR_CHARACTER_MARKER = null;
 
-	var LOCAL_STORAGE_KEY = 'wikibase.queryService.ui.Editor';
+	const LOCAL_STORAGE_KEY = 'wikibase.queryService.ui.Editor';
 
 	/**
 	 * An ui editor for the Wikibase query service
@@ -116,7 +116,7 @@ export const Editor = ( function ( $, CodeMirror ) {
 	 * @param {HTMLElement} element
 	 */
 	SELF.prototype.fromTextArea = function ( element ) {
-		var self = this;
+		const self = this;
 
 		this._editor = CodeMirror.fromTextArea( element, CODEMIRROR_DEFAULTS );
 
@@ -142,7 +142,7 @@ export const Editor = ( function ( $, CodeMirror ) {
 	};
 
 	SELF.prototype._registerHints = function () {
-		var self = this;
+		const self = this;
 
 		CodeMirror
 			.registerHelper(
@@ -152,10 +152,10 @@ export const Editor = ( function ( $, CodeMirror ) {
 					if ( editor !== self._editor ) {
 						return;
 					}
-					var lineContent = editor.getLine( editor.getCursor().line ),
-						editorContent = editor.doc.getValue(),
-						cursorPos = editor.getCursor().ch,
-						lineNum = editor.getCursor().line;
+					const lineContent = editor.getLine( editor.getCursor().line );
+					const editorContent = editor.doc.getValue();
+					const cursorPos = editor.getCursor().ch;
+					const lineNum = editor.getCursor().line;
 
 					self._getHints( editorContent, lineContent, lineNum, cursorPos ).done(
 						function ( hint ) {
@@ -167,7 +167,7 @@ export const Editor = ( function ( $, CodeMirror ) {
 	};
 
 	SELF.prototype._getHints = function ( editorContent, lineContent, lineNum, cursorPos ) {
-		var self = this;
+		const self = this;
 
 		return this._rdfHint.getHint(
 			editorContent, lineContent, lineNum, cursorPos
@@ -228,9 +228,9 @@ export const Editor = ( function ( $, CodeMirror ) {
 	 * @param {string} description
 	 */
 	SELF.prototype.highlightError = function ( description ) {
-		var line,
-			character,
-			match = null;
+		let line;
+		let character;
+		let match = null;
 
 		match = description.match( /line ([0-9]*)\:/i );
 		if ( match ) {
@@ -299,7 +299,7 @@ export const Editor = ( function ( $, CodeMirror ) {
 	 * Return the value from the local storage, if any
 	 */
 	SELF.prototype.getStoredValue = function () {
-		var value = null;
+		let value = null;
 		try {
 			if ( localStorage ) {
 				value = localStorage.getItem( LOCAL_STORAGE_KEY );
@@ -314,7 +314,7 @@ export const Editor = ( function ( $, CodeMirror ) {
 	 */
 	SELF.prototype.restoreValue = function () {
 		try {
-			var value = this.getStoredValue();
+			const value = this.getStoredValue();
 			if ( value ) {
 				this.setValue( value );
 				this.refresh();
@@ -348,7 +348,7 @@ export const Editor = ( function ( $, CodeMirror ) {
 	};
 
 	SELF.prototype.updatePlaceholder = function ( lang ) {
-		var placeholder = this._editor.getTextArea().placeholder;
+		const placeholder = this._editor.getTextArea().placeholder;
 		this._editor.options.placeholder = placeholder;
 		$( this._editor.display.wrapper ).find( '.CodeMirror-placeholder' ).text( placeholder );
 	};

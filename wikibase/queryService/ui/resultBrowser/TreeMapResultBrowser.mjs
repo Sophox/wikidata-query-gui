@@ -31,12 +31,12 @@ export const TreeMapResultBrowser = ( function ( $, d3, window ) {
 	 * @param {jQuery} $element to draw at
 	 */
 	SELF.prototype.draw = function ( $element ) {
-		var self = this,
-			data = {},
-			layer = data,
-			size = null,
-			url = null,
-			prevRow = null;
+		const self = this;
+		const data = {};
+		let layer = data;
+		let size = null;
+		let url = null;
+		let prevRow = null;
 
 		this._iterateResult( function ( field, key, row ) {
 			if ( row !== prevRow ) {
@@ -72,8 +72,8 @@ export const TreeMapResultBrowser = ( function ( $, d3, window ) {
 			url: url
 		};
 
-		var children = this._createTreeData( data );
-		var treeData = {
+		const children = this._createTreeData( data );
+		const treeData = {
 			name: 'treeMap',
 			children: children
 		};
@@ -82,16 +82,16 @@ export const TreeMapResultBrowser = ( function ( $, d3, window ) {
 	};
 
 	SELF.prototype._createTreeData = function ( data ) {
-		var self = this,
-			nodes = [],
-			node;
+		const self = this;
+		const nodes = [];
+		let node;
 
 		if ( data.data ) {
 			return nodes;
 		}
 
 		$.each( data, function ( key, value ) {
-			var children = self._createTreeData( value );
+			const children = self._createTreeData( value );
 
 			if ( children.length !== 0 ) {
 				node = {
@@ -100,12 +100,12 @@ export const TreeMapResultBrowser = ( function ( $, d3, window ) {
 					children: children
 				};
 			} else {
-				var size = 1;
+				let size = 1;
 				if ( value.data.size && value.data.size > 0 ) {
 					size = value.data.size;
 				}
-				var id = key;
-				var url = value.data.url;
+				let id = key;
+				const url = value.data.url;
 				if ( url ) {
 					id = url;
 				}
@@ -128,41 +128,41 @@ export const TreeMapResultBrowser = ( function ( $, d3, window ) {
 		// copied from http://www.billdwhite.com/wordpress/wp-content/js/treemap_headers_03.html
 		// with little modification
 
-		var supportsForeignObject = false;// FIXME:Modernizr.svgforeignobject;
-		var chartWidth = $( window ).width(),
-			chartHeight = $( window ).height(),
-			xscale = d3.scale.linear().range( [ 0, chartWidth ] ),
-			yscale = d3.scale.linear().range( [ 0, chartHeight ] ),
-			color = d3.scale.category10(),
-			headerHeight = 20,
-			headerColor = '#555555',
-			transitionDuration = 500,
-			root,
-			node;
+		const supportsForeignObject = false;// FIXME:Modernizr.svgforeignobject;
+		const chartWidth = $( window ).width();
+		const chartHeight = $( window ).height();
+		const xscale = d3.scale.linear().range( [ 0, chartWidth ] );
+		const yscale = d3.scale.linear().range( [ 0, chartHeight ] );
+		const color = d3.scale.category10();
+		const headerHeight = 20;
+		const headerColor = '#555555';
+		const transitionDuration = 500;
+		let root;
+		let node;
 
-		var treemap = d3.layout.treemap().round( false ).size( [ chartWidth, chartHeight ] )
+		const treemap = d3.layout.treemap().round( false ).size( [ chartWidth, chartHeight ] )
 			.sticky( true ).value( function ( d ) {
 				return d.size;
 			} );
 
-		var chart = d3.select( $element[0] ).append( 'svg:svg' ).attr( 'width', chartWidth ).attr(
+		const chart = d3.select( $element[0] ).append( 'svg:svg' ).attr( 'width', chartWidth ).attr(
 			'height', chartHeight ).append( 'svg:g' );
 
 		node = root = data;
-		var nodes = treemap.nodes( root );
+		const nodes = treemap.nodes( root );
 
-		var children = nodes.filter( function ( d ) {
+		const children = nodes.filter( function ( d ) {
 			return !d.children;
 		} );
-		var parents = nodes.filter( function ( d ) {
+		const parents = nodes.filter( function ( d ) {
 			return d.children;
 		} );
 
 		// create parent cells
-		var parentCells = chart.selectAll( 'g.cell.parent' ).data( parents, function ( d ) {
+		const parentCells = chart.selectAll( 'g.cell.parent' ).data( parents, function ( d ) {
 			return 'p-' + d.id;
 		} );
-		var parentEnterTransition = parentCells.enter().append( 'g' ).attr( 'class', 'cell parent' )
+		const parentEnterTransition = parentCells.enter().append( 'g' ).attr( 'class', 'cell parent' )
 			.on( 'click', function ( d ) {
 				zoom( d );
 			} );
@@ -172,7 +172,7 @@ export const TreeMapResultBrowser = ( function ( $, d3, window ) {
 		parentEnterTransition.append( 'foreignObject' ).attr( 'class', 'foreignObject' ).append(
 			'xhtml:body' ).attr( 'class', 'labelbody' ).append( 'div' ).attr( 'class', 'label' );
 		// update transition
-		var parentUpdateTransition = parentCells.transition().duration( transitionDuration );
+		const parentUpdateTransition = parentCells.transition().duration( transitionDuration );
 		parentUpdateTransition.select( '.cell' ).attr( 'transform', function ( d ) {
 			return 'translate(' + d.dx + ',' + d.y + ')';
 		} );
@@ -188,11 +188,11 @@ export const TreeMapResultBrowser = ( function ( $, d3, window ) {
 		parentCells.exit().remove();
 
 		// create children cells
-		var childrenCells = chart.selectAll( 'g.cell.child' ).data( children, function ( d ) {
+		const childrenCells = chart.selectAll( 'g.cell.child' ).data( children, function ( d ) {
 			return 'c-' + d.id;
 		} );
 		// enter transition
-		var childEnterTransition = childrenCells.enter().append( 'g' ).attr( 'class', 'cell child' )
+		const childEnterTransition = childrenCells.enter().append( 'g' ).attr( 'class', 'cell child' )
 			.on( 'click', function ( d ) {
 				zoom( node === d.parent ? root : d.parent );
 			} );
@@ -227,7 +227,7 @@ export const TreeMapResultBrowser = ( function ( $, d3, window ) {
 		//		        }
 
 		// update transition
-		var childUpdateTransition = childrenCells.transition().duration( transitionDuration );
+		const childUpdateTransition = childrenCells.transition().duration( transitionDuration );
 		childUpdateTransition.select( '.cell' ).attr( 'transform', function ( d ) {
 			return 'translate(' + d.x + ',' + d.y + ')';
 		} );
@@ -265,15 +265,15 @@ export const TreeMapResultBrowser = ( function ( $, d3, window ) {
 
 		// and another one
 		function textHeight( d ) {
-			var ky = chartHeight / d.dy;
+			const ky = chartHeight / d.dy;
 			yscale.domain( [ d.y, d.y + d.dy ] );
 			return ( ky * d.dy ) / headerHeight;
 		}
 
 		function getRGBComponents( color ) {
-			var r = color.substring( 1, 3 ),
-				g = color.substring( 3, 5 ),
-				b = color.substring( 5, 7 );
+			const r = color.substring( 1, 3 );
+			const g = color.substring( 3, 5 );
+			const b = color.substring( 5, 7 );
 
 			return {
 				R: parseInt( r, 16 ),
@@ -283,9 +283,9 @@ export const TreeMapResultBrowser = ( function ( $, d3, window ) {
 		}
 
 		function idealTextColor( bgColor ) {
-			var nThreshold = 105;
-			var components = getRGBComponents( bgColor );
-			var bgDelta = ( components.R * 0.299 ) + ( components.G * 0.587 )
+			const nThreshold = 105;
+			const components = getRGBComponents( bgColor );
+			const bgDelta = ( components.R * 0.299 ) + ( components.G * 0.587 )
 					+ ( components.B * 0.114 );
 			return ( ( 255 - bgDelta ) < nThreshold ) ? '#000000' : '#ffffff';
 		}
@@ -294,9 +294,9 @@ export const TreeMapResultBrowser = ( function ( $, d3, window ) {
 			treemap.padding( [ headerHeight / ( chartHeight / d.dy ), 0, 0, 0 ] ).nodes( d );
 
 			// moving the next two lines above treemap layout messes up padding of zoom result
-			var kx = chartWidth / d.dx;
-			var ky = chartHeight / d.dy;
-			var level = d;
+			const kx = chartWidth / d.dx;
+			const ky = chartHeight / d.dy;
+			const level = d;
 
 			xscale.domain( [ d.x, d.x + d.dx ] );
 			yscale.domain( [ d.y, d.y + d.dy ] );
@@ -313,7 +313,7 @@ export const TreeMapResultBrowser = ( function ( $, d3, window ) {
 			//		            }
 			//		        }
 
-			var zoomTransition = chart.selectAll( 'g.cell' ).transition().duration(
+			const zoomTransition = chart.selectAll( 'g.cell' ).transition().duration(
 				transitionDuration ).attr( 'transform', function ( d ) {
 				return 'translate(' + xscale( d.x ) + ',' + yscale( d.y ) + ')';
 			} ).each( 'end', function ( d, i ) {

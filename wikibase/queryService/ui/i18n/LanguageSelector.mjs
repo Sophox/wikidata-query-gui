@@ -60,7 +60,7 @@ export const LanguageSelector = ( function ( $ ) {
 	 * @private
 	 */
 	SELF.prototype._create = function ( listener ) {
-		var self = this;
+		const self = this;
 
 		this._$element.text( $.uls.data.getAutonym( this._defaultLanguage ) );
 		this._getLanguages().done( function ( langs ) {
@@ -84,11 +84,11 @@ export const LanguageSelector = ( function ( $ ) {
 	 * @private
 	 */
 	SELF.prototype._getLanguages = function () {
-		var deferred = $.Deferred();
+		const deferred = $.Deferred();
 
 		this._api.getLanguages().done( function ( data ) {
 
-			var langs = {};
+			const langs = {};
 			$.each( data.query.languages, function ( k, v ) {
 				langs[v.code] = v['*'];
 			} );

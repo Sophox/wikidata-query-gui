@@ -2,7 +2,7 @@ export const getMessage = ( function ( $ ) {
 	'use strict';
 
 	function getMessage( key, message, args ) {
-		var i18nMessage = null;
+		let i18nMessage = null;
 
 		if ( $.i18n ) {
 			try {

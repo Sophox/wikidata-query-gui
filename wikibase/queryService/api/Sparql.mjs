@@ -1,19 +1,19 @@
 export const Sparql = ( function ( $ ) {
 	'use strict';
 
-	var SPARQL_SERVICE_URI = 'https://query.wikidata.org/bigdata/namespace/wdq/sparql',
-		ERROR_CODES = {
-			TIMEOUT: 10,
-			MALFORMED: 20,
-			SERVER: 30,
-			UNKNOWN: 100
-		},
-		ERROR_MAP = {
-			'QueryTimeoutException: Query deadline is expired': ERROR_CODES.TIMEOUT,
-			'java.util.concurrent.TimeoutException': ERROR_CODES.TIMEOUT,
-			'MalformedQueryException: ': ERROR_CODES.MALFORMED
-		},
-		DEFAULT_LANGUAGE = 'en';
+	const SPARQL_SERVICE_URI = 'https://query.wikidata.org/bigdata/namespace/wdq/sparql';
+	const ERROR_CODES = {
+		TIMEOUT: 10,
+		MALFORMED: 20,
+		SERVER: 30,
+		UNKNOWN: 100
+	};
+	const ERROR_MAP = {
+		'QueryTimeoutException: Query deadline is expired': ERROR_CODES.TIMEOUT,
+		'java.util.concurrent.TimeoutException': ERROR_CODES.TIMEOUT,
+		'MalformedQueryException: ': ERROR_CODES.MALFORMED
+	};
+	const DEFAULT_LANGUAGE = 'en';
 
 	/**
 	 * SPARQL API for the Wikibase query service
@@ -92,16 +92,16 @@ export const Sparql = ( function ( $ ) {
 	 */
 	SELF.prototype.queryDataUpdatedTime = function () {
 		// Cache the update time only for a minute
-		var deferred = $.Deferred(),
-			query = encodeURI( 'prefix schema: <http://schema.org/> '
-				+ 'SELECT * WHERE {<http://www.wikidata.org> schema:dateModified ?y}' ),
-			url = this._serviceUri + '?query=' + query + '&nocache='
-				+ Math.floor( Date.now() / 60000 ),
-			settings = {
-				headers: {
-					Accept: 'application/sparql-results+json'
-				}
-			};
+		const deferred = $.Deferred();
+		const query = encodeURI( 'prefix schema: <http://schema.org/> '
+				+ 'SELECT * WHERE {<http://www.wikidata.org> schema:dateModified ?y}' );
+		const url = this._serviceUri + '?query=' + query + '&nocache='
+				+ Math.floor( Date.now() / 60000 );
+		const settings = {
+			headers: {
+				Accept: 'application/sparql-results+json'
+			}
+		};
 
 		$.ajax( url, settings ).done( function ( data, textStatus, jqXHR ) {
 			if ( !data.results.bindings[0] ) {
@@ -109,15 +109,15 @@ export const Sparql = ( function ( $ ) {
 				return;
 			}
 
-			var updateDate = new Date( data.results.bindings[0][data.head.vars[0]].value ),
-				dateText = updateDate.toLocaleTimeString( navigator.language, {
-					timeZoneName: 'short'
-				} ) + ', ' + updateDate.toLocaleDateString( navigator.language, {
-					month: 'short',
-					day: 'numeric',
-					year: 'numeric'
-				} ),
-				differenceInSeconds = Math.round( ( new Date() - updateDate ) / 1000 );
+			const updateDate = new Date( data.results.bindings[0][data.head.vars[0]].value );
+			const dateText = updateDate.toLocaleTimeString( navigator.language, {
+				timeZoneName: 'short'
+			} ) + ', ' + updateDate.toLocaleDateString( navigator.language, {
+				month: 'short',
+				day: 'numeric',
+				year: 'numeric'
+			} );
+			const differenceInSeconds = Math.round( ( new Date() - updateDate ) / 1000 );
 
 			deferred.resolve( dateText, differenceInSeconds );
 		} ).fail( function () {
@@ -135,7 +135,7 @@ export const Sparql = ( function ( $ ) {
 	 * @return {jQuery.Promise} query
 	 */
 	SELF.prototype.query = function ( query, timeout ) {
-		var self = this;
+		const self = this;
 
 		query = this._replaceAutoLanguage( query );
 		return this._replaceAutoCoordinates( query ).then( function ( query ) {
@@ -144,20 +144,20 @@ export const Sparql = ( function ( $ ) {
 	};
 
 	SELF.prototype._query = function ( query, timeout ) {
-		var data = 'query=' + encodeURIComponent( query );
+		let data = 'query=' + encodeURIComponent( query );
 		if ( timeout ) {
 			data += '&maxQueryTimeMillis=' + timeout;
 		}
 
-		var self = this,
-			deferred = $.Deferred(),
-			settings = {
-				headers: {
-					Accept: 'application/sparql-results+json',
-					'Api-User-Agent': 'query-service-ui (' + window.location.protocol + '//' + window.location.host + ')'
-				},
-				data: data
-			};
+		const self = this;
+		const deferred = $.Deferred();
+		const settings = {
+			headers: {
+				Accept: 'application/sparql-results+json',
+				'Api-User-Agent': 'query-service-ui (' + window.location.protocol + '//' + window.location.host + ')'
+			},
+			data: data
+		};
 		function done( data, textStatus, request ) {
 			self._executionTime = Date.now() - self._executionTime;
 
@@ -182,7 +182,7 @@ export const Sparql = ( function ( $ ) {
 		this._queryUri = this._serviceUri + '?' + settings.data;
 
 		this._executionTime = Date.now();
-		var ajaxRequest = $.ajax( this._serviceUri, settings ).done( done ).fail( function ( request, options, exception ) {
+		const ajaxRequest = $.ajax( this._serviceUri, settings ).done( done ).fail( function ( request, options, exception ) {
 			if ( request.statusText === 'abort' ) { // Aborted by user, do nothing
 				return;
 			}
@@ -206,7 +206,7 @@ export const Sparql = ( function ( $ ) {
 	 * Get execution time in ms of the submitted query
 	 */
 	SELF.prototype._generateErrorMessage = function ( request, options, exception ) {
-		var error = {
+		const error = {
 			code: ERROR_CODES.UNKNOWN,
 			message: null,
 			debug: request.responseText
@@ -218,11 +218,11 @@ export const Sparql = ( function ( $ ) {
 		}
 
 		try { // extract error from server response
-			var errorToMatch = error.debug.substring(
+			const errorToMatch = error.debug.substring(
 				error.debug.indexOf( 'java.util.concurrent.ExecutionException:' )
 			);
 
-			for ( var errorKey in ERROR_MAP ) {
+			for ( const errorKey in ERROR_MAP ) {
 				if ( errorToMatch.indexOf( errorKey ) !== -1 ) {
 					error.code = ERROR_MAP[ errorKey ];
 					error.message = null;
@@ -291,10 +291,10 @@ export const Sparql = ( function ( $ ) {
 	 * @return {*} The provided context, modified by the rowHandler.
 	 */
 	SELF.prototype._processData = function ( data, rowHandler, context ) {
-		var results = data.results.bindings.length;
-		for ( var i = 0; i < results; i++ ) {
-			var rowBindings = {};
-			for ( var j = 0; j < data.head.vars.length; j++ ) {
+		const results = data.results.bindings.length;
+		for ( let i = 0; i < results; i++ ) {
+			const rowBindings = {};
+			for ( let j = 0; j < data.head.vars.length; j++ ) {
 				if ( data.head.vars[j] in data.results.bindings[i] ) {
 					rowBindings[data.head.vars[j]] = data.results.bindings[i][data.head.vars[j]];
 				} else {
@@ -313,7 +313,7 @@ export const Sparql = ( function ( $ ) {
 	 * @return {string}
 	 */
 	SELF.prototype._encodeCsv = function ( string ) {
-		var result = string.replace( /"/g, '""' );
+		let result = string.replace( /"/g, '""' );
 		if ( /[",\n]/.test( result ) ) {
 			result = '"' + result + '"';
 		}
@@ -335,15 +335,15 @@ export const Sparql = ( function ( $ ) {
 	 * @return {string} csv
 	 */
 	SELF.prototype.getResultAsCsv = function () {
-		var self = this,
-			data = self._rawData,
-			output = data.head.vars.map( this._encodeCsv ).join( ',' ) + '\n';
+		const self = this;
+		const data = self._rawData;
+		let output = data.head.vars.map( this._encodeCsv ).join( ',' ) + '\n';
 
 		output = this._processData( data, function ( row, out ) {
-			var rowOut = '';
-			var first = true;
-			var rowCSV;
-			for ( var rowVar in row ) {
+			let rowOut = '';
+			let first = true;
+			let rowCSV;
+			for ( const rowVar in row ) {
 				if ( row[rowVar] === undefined ) {
 					rowCSV = '';
 				} else {
@@ -368,26 +368,26 @@ export const Sparql = ( function ( $ ) {
 	 * @return {string}
 	 */
 	SELF.prototype.getResultHTML = function () {
-		var data = this._rawData;
-		var $result = $( '<html>' );
-		var $head = $( '<head>' ).append( $( '<meta>' ).attr( 'charset', 'utf-8' ) );
+		const data = this._rawData;
+		const $result = $( '<html>' );
+		const $head = $( '<head>' ).append( $( '<meta>' ).attr( 'charset', 'utf-8' ) );
 		$result.append( $head );
-		var heading = [];
-		var $table = $( '<table>' );
-		var $thead = $( '<thead>' );
-		var $tr = $( '<tr>' );
+		const heading = [];
+		const $table = $( '<table>' );
+		const $thead = $( '<thead>' );
+		let $tr = $( '<tr>' );
 		data.head.vars.forEach( function ( head ) {
 			$tr.append( '<th>' + head + '</th>' );
 			heading.push( head );
 		} );
 		$thead.append( $tr );
 		$table.append( $thead );
-		var $tbody = $( '<tbody>' );
+		const $tbody = $( '<tbody>' );
 		data.results.bindings.forEach( function ( result ) {
 			$tr = $( '<tr>' );
-			for ( var head in heading ) {
+			for ( const head in heading ) {
 				if ( result[heading[head]] ) {
-					var value = result[heading[head]].value.replace( /&/g, '&amp;' )
+					const value = result[heading[head]].value.replace( /&/g, '&amp;' )
 						.replace( />/g, '&gt;' )
 						.replace( /</g, '&lt;' );
 					$tr.append( '<td>' + value + '</td>' );
@@ -398,7 +398,7 @@ export const Sparql = ( function ( $ ) {
 			$tbody.append( $tr );
 		} );
 		$table.append( $tbody );
-		var $body = $( '<body>' ).append( $table );
+		const $body = $( '<body>' ).append( $table );
 		$result.append( $body );
 		return $result.prop( 'outerHTML' );
 	};
@@ -409,12 +409,12 @@ export const Sparql = ( function ( $ ) {
 	 * @return {string}
 	 */
 	SELF.prototype.getResultAsJson = function () {
-		var output = [],
-			data = this._rawData;
+		let output = [];
+		const data = this._rawData;
 
 		output = this._processData( data, function ( row, out ) {
-			var extractRow = {};
-			for ( var rowVar in row ) {
+			const extractRow = {};
+			for ( const rowVar in row ) {
 				extractRow[rowVar] = ( row[rowVar] || {} ).value;
 			}
 			out.push( extractRow );
@@ -439,14 +439,14 @@ export const Sparql = ( function ( $ ) {
 	 * @return {string}
 	 */
 	SELF.prototype._renderValueTSV = function ( binding ) {
-		var value = binding.value.replace( /\t/g, '' );
+		const value = binding.value.replace( /\t/g, '' );
 		switch ( binding.type ) {
 			case 'uri':
 				return '<' + value + '>';
 			case 'bnode':
 				return '_:' + value;
 			case 'literal':
-				var lvalue = JSON.stringify( value );
+				const lvalue = JSON.stringify( value );
 				if ( binding['xml:lang'] ) {
 					return lvalue + '@' + binding['xml:lang'];
 				}
@@ -469,17 +469,17 @@ export const Sparql = ( function ( $ ) {
 	 * @return {string}
 	 */
 	SELF.prototype.getSparqlTsv = function () {
-		var self = this,
-			data = this._rawData,
-			output = data.head.vars.map( function ( vname ) {
-				return '?' + vname;
-			} ).join( '\t' ) + '\n';
+		const self = this;
+		const data = this._rawData;
+		let output = data.head.vars.map( function ( vname ) {
+			return '?' + vname;
+		} ).join( '\t' ) + '\n';
 
 		output = this._processData( data, function ( row, out ) {
-			var rowOut = '';
-			var first = true;
-			var rowTSV;
-			for ( var rowVar in row ) {
+			let rowOut = '';
+			let first = true;
+			let rowTSV;
+			for ( const rowVar in row ) {
 				if ( row[rowVar] === undefined ) {
 					rowTSV = '';
 				} else {
@@ -504,14 +504,14 @@ export const Sparql = ( function ( $ ) {
 	 * @return {string}
 	 */
 	SELF.prototype.getSimpleTsv = function () {
-		var data = this._rawData,
-			output = data.head.vars.join( '\t' ) + '\n';
+		const data = this._rawData;
+		let output = data.head.vars.join( '\t' ) + '\n';
 
 		output = this._processData( data, function ( row, out ) {
-			var rowOut = '';
-			var first = true;
-			var rowTSV;
-			for ( var rowVar in row ) {
+			let rowOut = '';
+			let first = true;
+			let rowTSV;
+			for ( const rowVar in row ) {
 				if ( row[rowVar] === undefined ) {
 					rowTSV = '';
 				} else {
@@ -536,20 +536,20 @@ export const Sparql = ( function ( $ ) {
 	 * @return {object}
 	 */
 	SELF.prototype.getResultAsGeoJson = function () {
-		var output = [],
-			data = this._rawData;
+		let output = [];
+		const data = this._rawData;
 
-		var self = this;
+		const self = this;
 		output = this._processData( data, function ( row, out ) {
 			// add a new row but missing geometry.coordinates
-			var newRow = { type: 'Feature', geometry: { type: 'Point' }, properties: {} };
-			for ( var rowVar in row ) {
+			const newRow = { type: 'Feature', geometry: { type: 'Point' }, properties: {} };
+			for ( const rowVar in row ) {
 				if ( !row[rowVar] ) {
 					continue;
 				}
-				var binding = row[rowVar];
+				const binding = row[rowVar];
 				if ( binding.type === 'literal' && binding.datatype === 'http://www.opengis.net/ont/geosparql#wktLiteral' ) {
-					var value = self._extractCoordinatesFromWKTLiteral( binding.value );
+					const value = self._extractCoordinatesFromWKTLiteral( binding.value );
 					if ( value.valid === true ) {
 						newRow.geometry.coordinates = [ value.lon, value.lat ];
 					}
@@ -572,33 +572,33 @@ export const Sparql = ( function ( $ ) {
 	 * @return {object}
 	 */
 	SELF.prototype.getResultAsGPX = function () {
-		var output = [],
-			data = this._rawData;
+		let output = [];
+		const data = this._rawData;
 
-		var self = this;
+		const self = this;
 		output = this._processData( data, function ( row, out ) {
 			// add a new row but missing geometry.coordinates
-			var rowExport = '<wpt ';
-			var properties = '';
-			var hasCoordinates = false;
-			var nameTag = '';
-			for ( var rowVar in row ) {
+			let rowExport = '<wpt ';
+			let properties = '';
+			let hasCoordinates = false;
+			let nameTag = '';
+			for ( const rowVar in row ) {
 				if ( !row[rowVar] ) {
 					continue;
 				}
-				var binding = row[rowVar];
+				const binding = row[rowVar];
 				if ( binding.type === 'literal' && binding.datatype === 'http://www.opengis.net/ont/geosparql#wktLiteral' && !hasCoordinates ) {
-					var value = self._extractCoordinatesFromWKTLiteral( binding.value );
+					const value = self._extractCoordinatesFromWKTLiteral( binding.value );
 					if ( value.valid === true ) {
 						rowExport += 'lon="' + value.lon + '" lat="' + value.lat + '">';
 						hasCoordinates = true;
 					}
 				} else {
-					var contentValue = self._escapeValuesForXML( binding.value );
+					const contentValue = self._escapeValuesForXML( binding.value );
 					if ( nameTag === '' ) {
 						nameTag = '<name>' + contentValue + '</name>';
 					}
-					var rowVarEscaped = self._escapeValuesForXML( rowVar );
+					const rowVarEscaped = self._escapeValuesForXML( rowVar );
 					properties += '<rdf:Property rdf:about="' + rowVarEscaped + '"><rdf:value>' + contentValue + '</rdf:value></rdf:Property>';
 				}
 			}
@@ -628,34 +628,34 @@ export const Sparql = ( function ( $ ) {
 	 * @return {object}
 	 */
 	SELF.prototype.getResultAsKML = function () {
-		var output = [],
-			data = this._rawData;
+		let output = [];
+		const data = this._rawData;
 
-		var self = this;
+		const self = this;
 		output = this._processData( data, function ( row, out ) {
 			// add a new row but missing geometry.coordinates
-			var placemark = '<Placemark>';
-			var description = '';
-			var nameTag = '';
-			var hasCoordinates = false;
-			for ( var rowVar in row ) {
+			let placemark = '<Placemark>';
+			let description = '';
+			let nameTag = '';
+			let hasCoordinates = false;
+			for ( const rowVar in row ) {
 				if ( !row[rowVar] ) {
 					continue;
 				}
-				var binding = row[rowVar];
+				const binding = row[rowVar];
 				if ( binding.type === 'literal' && binding.datatype === 'http://www.opengis.net/ont/geosparql#wktLiteral' && !hasCoordinates ) {
 					// extract coordinates from WKT literal
-					var value = self._extractCoordinatesFromWKTLiteral( binding.value );
+					const value = self._extractCoordinatesFromWKTLiteral( binding.value );
 					if ( value.valid === true ) {
 						placemark += '<Point><coordinates>' + value.lon + ',' + value.lat + '</coordinates></Point>';
 						hasCoordinates = true;
 					}
 				} else {
-					var contentValue = self._escapeValuesForXML( binding.value );
+					const contentValue = self._escapeValuesForXML( binding.value );
 					if ( nameTag === '' ) {
 						nameTag = '<name>' + contentValue + '</name>';
 					}
-					var rowVarEscaped = self._escapeValuesForXML( rowVar );
+					const rowVarEscaped = self._escapeValuesForXML( rowVar );
 					description += '<html:dt>' + rowVarEscaped + '</html:dt><html:dd>' + contentValue + '</html:dd>';
 				}
 			}
@@ -695,12 +695,12 @@ export const Sparql = ( function ( $ ) {
 	 * @private
 	 */
 	SELF.prototype._extractCoordinatesFromWKTLiteral = function ( value ) {
-		var match = value.match( /Point\(([^)]+)\)/ );
+		const match = value.match( /Point\(([^)]+)\)/ );
 		if ( match && match[1] ) {
-			var coords = match[1].split( ' ' );
+			const coords = match[1].split( ' ' );
 			if ( coords.length === 2 ) {
-				var lon = parseFloat( coords[0] );
-				var lat = parseFloat( coords[1] );
+				const lon = parseFloat( coords[0] );
+				const lat = parseFloat( coords[1] );
 				if ( !isNaN( lon ) && !isNaN( lat ) ) {
 					return { valid: true, lat: lat, lon: lon };
 				}
@@ -720,7 +720,7 @@ export const Sparql = ( function ( $ ) {
 	 * @private
 	 */
 	SELF.prototype._replaceAutoCoordinates = function ( query ) {
-		var $deferred = $.Deferred();
+		const $deferred = $.Deferred();
 
 		if ( !navigator || !navigator.geolocation ||
 			!query.match( /\"\[AUTO_COORDINATES\]\"/g ) ) {
@@ -728,11 +728,11 @@ export const Sparql = ( function ( $ ) {
 		}
 
 		navigator.geolocation.getCurrentPosition( function ( position ) {
-			var point = '"Point(' + position.coords.longitude + ' ' + position.coords.latitude + ')"^^geo:wktLiteral';
+			const point = '"Point(' + position.coords.longitude + ' ' + position.coords.latitude + ')"^^geo:wktLiteral';
 			query = query.replace( /\"\[AUTO_COORDINATES\]\"/g, point );
 			$deferred.resolve( query );
 		}, function () { // error
-			var point = '"Point(13.381138 52.498243)"^^geo:wktLiteral';
+			const point = '"Point(13.381138 52.498243)"^^geo:wktLiteral';
 			query = query.replace( /\"\[AUTO_COORDINATES\]\"/g, point );
 			$deferred.resolve( query );
 		}, {

@@ -14,7 +14,7 @@ export const Rdf = ( function ( $ ) {
 	 * @param {wikibase.queryService.RdfNamespaces} rdfNamespaces
 	 * @constructor
 	 */
-	var SELF = function ( api, rdfNamespaces ) {
+	const SELF = function ( api, rdfNamespaces ) {
 		this._api = api;
 		this._rdfNamespaces = rdfNamespaces;
 
@@ -45,21 +45,18 @@ export const Rdf = ( function ( $ ) {
 	 * @return {jQuery.Promise} Returns the completion as promise ({list:[], from:, to:})
 	 */
 	SELF.prototype.getHint = function ( editorContent, lineContent, lineNum, cursorPos ) {
-		var deferred = new $.Deferred(),
-			currentWord = this._getCurrentWord( lineContent, cursorPos ),
-			list,
-			prefix,
-			term,
-			entityPrefixes,
-			self = this;
+		const deferred = new $.Deferred();
+		const currentWord = this._getCurrentWord( lineContent, cursorPos );
+		let list;
+		const self = this;
 
 		if ( !currentWord.word.match( /\S+:\S*/ ) ) {
 			return deferred.reject().promise();
 		}
 
-		prefix = this._getPrefixFromWord( currentWord.word.trim() );
-		term = this._getTermFromWord( currentWord.word.trim() );
-		entityPrefixes = this._extractPrefixes( editorContent );
+		const prefix = this._getPrefixFromWord( currentWord.word.trim() );
+		const term = this._getTermFromWord( currentWord.word.trim() );
+		const entityPrefixes = this._extractPrefixes( editorContent );
 
 		if ( !entityPrefixes[prefix] ) { // unknown prefix
 			if ( this._rdfNamespaces.ALL_PREFIXES && this._rdfNamespaces.ALL_PREFIXES[prefix] ) {
@@ -104,7 +101,7 @@ export const Rdf = ( function ( $ ) {
 	};
 
 	SELF.prototype._getHintCompletion = function ( lineNum, currentWord, prefix, list ) {
-		var completion = {
+		const completion = {
 			list: []
 		};
 		completion.from = {
@@ -121,8 +118,8 @@ export const Rdf = ( function ( $ ) {
 	};
 
 	SELF.prototype._searchEntities = function ( term, type ) {
-		var entityList = [],
-			deferred = $.Deferred();
+		const entityList = [];
+		const deferred = $.Deferred();
 
 		this._api.searchEntities( term, type ).done( function ( data ) {
 			$.each( data.search, function ( key, value ) {
@@ -130,7 +127,7 @@ export const Rdf = ( function ( $ ) {
 					className: 'wikibase-rdf-hint',
 					text: value.id,
 					render: function ( element, self, data ) {
-						var bdi = document.createElement( 'bdi' );
+						const bdi = document.createElement( 'bdi' );
 						element.appendChild( document.createTextNode( value.label ) );
 						element.appendChild( document.createTextNode( ' (' ) );
 						bdi.textContent = value.id;
@@ -149,9 +146,9 @@ export const Rdf = ( function ( $ ) {
 	};
 
 	SELF.prototype._getCurrentWord = function ( line, position ) {
-		var pos = position - 1,
-			colon = false,
-			wordSeparator = [ '/', '*', '+', ' ', ';', '.', '\n', '\t', '(', ')', '{', '}', '[', ']' ];
+		let pos = position - 1;
+		let colon = false;
+		const wordSeparator = [ '/', '*', '+', ' ', ';', '.', '\n', '\t', '(', ')', '{', '}', '[', ']' ];
 
 		if ( pos < 0 ) {
 			pos = 0;
@@ -169,7 +166,7 @@ export const Rdf = ( function ( $ ) {
 				break;
 			}
 		}
-		var left = pos + 1;
+		const left = pos + 1;
 
 		pos = position;
 		while ( wordSeparator.indexOf( line.charAt( pos ) ) === -1 ) {
@@ -178,9 +175,9 @@ export const Rdf = ( function ( $ ) {
 				break;
 			}
 		}
-		var right = pos;
+		const right = pos;
 
-		var word = line.substring( left, right );
+		const word = line.substring( left, right );
 		return {
 			word: word,
 			start: left,
@@ -189,10 +186,10 @@ export const Rdf = ( function ( $ ) {
 	};
 
 	SELF.prototype._extractPrefixes = function ( text ) {
-		var prefixes = this._rdfNamespaces.getPrefixMap( this._rdfNamespaces.ENTITY_TYPES ),
-			types = this._rdfNamespaces.ENTITY_TYPES,
-			lines = text.split( '\n' ),
-			matches;
+		const prefixes = this._rdfNamespaces.getPrefixMap( this._rdfNamespaces.ENTITY_TYPES );
+		const types = this._rdfNamespaces.ENTITY_TYPES;
+		const lines = text.split( '\n' );
+		let matches;
 
 		$.each( lines, function ( index, line ) {
 			// PREFIX wd: <http://www.wikidata.org/entity/>

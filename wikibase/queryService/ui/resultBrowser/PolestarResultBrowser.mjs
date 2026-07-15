@@ -3,8 +3,8 @@ import { AbstractResultBrowser } from './AbstractResultBrowser.mjs';
 export const PolestarResultBrowser = ( function ( $, window, _ ) {
 	'use strict';
 
-	var POLESTAR = 'polestar/embed.html';
-	var GRAPH_QUERY_PREFIX = 'wikidatasparql://query.wikidata.org/?query=';
+	const POLESTAR = 'polestar/embed.html';
+	const GRAPH_QUERY_PREFIX = 'wikidatasparql://query.wikidata.org/?query=';
 
 	/**
 	 * A polestar graph maker.
@@ -26,12 +26,12 @@ export const PolestarResultBrowser = ( function ( $, window, _ ) {
 	 * @param {jQuery} $element target element
 	 */
 	SELF.prototype.draw = function ( $element ) {
-		var polestarData = {
+		const polestarData = {
 			url: GRAPH_QUERY_PREFIX + location.hash.substr( 1 ),
 			name: 'Imported from Wikidata Query Service',
 			_directEmbed: true
 		};
-		var $container = $( '<iframe>' ).attr( {
+		const $container = $( '<iframe>' ).attr( {
 			'src': POLESTAR + '#' + encodeURIComponent( JSON.stringify( polestarData ) ),
 			'class': 'graph-iframe'
 		} ).height( '98vh' );

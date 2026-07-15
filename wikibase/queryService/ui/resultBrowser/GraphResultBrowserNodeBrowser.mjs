@@ -1,33 +1,33 @@
 export const GraphResultBrowserNodeBrowser = ( function ( $, vis, window, _ ) {
 	'use strict';
 
-	var SPARQL_PROPERTIES = 'SELECT ?p (SAMPLE(?pl) AS ?pl_) (COUNT(?o) AS ?count ) (group_concat(?ol;separator=", ") AS ?ol_)  WHERE {'
+	const SPARQL_PROPERTIES = 'SELECT ?p (SAMPLE(?pl) AS ?pl_) (COUNT(?o) AS ?count ) (group_concat(?ol;separator=", ") AS ?ol_)  WHERE {'
 			+ '<{entityUri}> ?p ?o .'
 			+ '   ?o <http://www.w3.org/2000/01/rdf-schema#label> ?ol .'
 			+ '    FILTER ( LANG(?ol) = "[AUTO_LANGUAGE]" )'
 			+ '    ?s <http://wikiba.se/ontology#directClaim> ?p .' + '    ?s rdfs:label ?pl .'
 			+ '    FILTER ( LANG(?pl) = "[AUTO_LANGUAGE]" )' + '} group by ?p';
 
-	var SPARQL_ENTITES = 'SELECT ?o ?ol WHERE {'
+	const SPARQL_ENTITES = 'SELECT ?o ?ol WHERE {'
 			+ '<{entityUri}> <{propertyUri}> ?o .'
 			+ '?o <http://www.w3.org/2000/01/rdf-schema#label> ?ol .'
 			+ 'FILTER ( LANG(?ol) = "[AUTO_LANGUAGE]" )' + '} LIMIT 50';
 
-	var SPARQL_PROPERTIES_INCOMING = 'SELECT ?p (SAMPLE(?pl) AS ?pl_) (COUNT(?o) AS ?count ) (group_concat(?ol;separator=", ") AS ?ol_)  WHERE {'
+	const SPARQL_PROPERTIES_INCOMING = 'SELECT ?p (SAMPLE(?pl) AS ?pl_) (COUNT(?o) AS ?count ) (group_concat(?ol;separator=", ") AS ?ol_)  WHERE {'
 			+ '?o ?p <{entityUri}> .'
 			+ '   ?o <http://www.w3.org/2000/01/rdf-schema#label> ?ol .'
 			+ '    FILTER ( LANG(?ol) = "[AUTO_LANGUAGE]" )'
 			+ '    ?s <http://wikiba.se/ontology#directClaim> ?p .' + '    ?s rdfs:label ?pl .'
 			+ '    FILTER ( LANG(?pl) = "[AUTO_LANGUAGE]" )' + '} group by ?p';
 
-	var SPARQL_ENTITES_INCOMING = 'SELECT ?o ?ol WHERE {'
+	const SPARQL_ENTITES_INCOMING = 'SELECT ?o ?ol WHERE {'
 			+ '?o <{propertyUri}> <{entityUri}> .'
 			+ '?o <http://www.w3.org/2000/01/rdf-schema#label> ?ol .'
 			+ 'FILTER ( LANG(?ol) = "[AUTO_LANGUAGE]" )' + '} LIMIT 50';
 
-	var EXPAND_TYPE_INCOMING = 'incoming';
+	const EXPAND_TYPE_INCOMING = 'incoming';
 
-	var EXPAND_TYPE_OUTGOING = 'outgoing';
+	const EXPAND_TYPE_OUTGOING = 'outgoing';
 	/**
 	 * A browser for network nodes
 	 *
@@ -96,15 +96,15 @@ export const GraphResultBrowserNodeBrowser = ( function ( $, vis, window, _ ) {
 	 * @private
 	 */
 	SELF.prototype._getEntites = function ( entityUri, propertyUri ) {
-		var self = this;
+		const self = this;
 
 		return this._sparql.query(
 			SPARQL_ENTITES
 				.replace( '{entityUri}', entityUri )
 				.replace( '{propertyUri}', propertyUri )
 		).then( function () {
-			var data = self._sparql.getResultRawData();
-			var result = [];
+			const data = self._sparql.getResultRawData();
+			const result = [];
 
 			$.each( data.results.bindings, function ( i, row ) {
 				result.push( {
@@ -121,15 +121,15 @@ export const GraphResultBrowserNodeBrowser = ( function ( $, vis, window, _ ) {
 	 * @private
 	 */
 	SELF.prototype._getIncomingEntites = function ( entityUri, propertyUri ) {
-		var self = this;
+		const self = this;
 
 		return this._sparql.query(
 			SPARQL_ENTITES_INCOMING
 				.replace( '{entityUri}', entityUri )
 				.replace( '{propertyUri}', propertyUri )
 		).then( function () {
-			var data = self._sparql.getResultRawData();
-			var result = [];
+			const data = self._sparql.getResultRawData();
+			const result = [];
 
 			$.each( data.results.bindings, function ( i, row ) {
 				result.push( {
@@ -146,12 +146,12 @@ export const GraphResultBrowserNodeBrowser = ( function ( $, vis, window, _ ) {
 	 * @private
 	 */
 	SELF.prototype._getProperties = function ( entityUri ) {
-		var self = this;
+		const self = this;
 
 		return this._sparql.query( SPARQL_PROPERTIES.replace( '{entityUri}', entityUri ) ).then(
 			function () {
-				var data = self._sparql.getResultRawData();
-				var result = [];
+				const data = self._sparql.getResultRawData();
+				const result = [];
 
 				$.each( data.results.bindings, function ( i, row ) {
 					result.push( {
@@ -170,12 +170,12 @@ export const GraphResultBrowserNodeBrowser = ( function ( $, vis, window, _ ) {
 	 * @private
 	 */
 	SELF.prototype._getIncomingProperties = function ( entityUri ) {
-		var self = this;
+		const self = this;
 
 		return this._sparql.query( SPARQL_PROPERTIES_INCOMING.replace( '{entityUri}', entityUri ) ).then(
 			function () {
-				var data = self._sparql.getResultRawData();
-				var result = [];
+				const data = self._sparql.getResultRawData();
+				const result = [];
 
 				$.each( data.results.bindings, function ( i, row ) {
 					result.push( {
@@ -194,7 +194,7 @@ export const GraphResultBrowserNodeBrowser = ( function ( $, vis, window, _ ) {
 	 * @private
 	 */
 	SELF.prototype._removeTemporaryNodes = function ( entityUri ) {
-		var self = this;
+		const self = this;
 
 		$.each( this._temporaryNodes, function ( i, n ) {
 			self._nodes.remove( n.id );
@@ -211,7 +211,7 @@ export const GraphResultBrowserNodeBrowser = ( function ( $, vis, window, _ ) {
 	 * @private
 	 */
 	SELF.prototype._removeIncomingTemporaryNodes = function ( entityUri ) {
-		var self = this;
+		const self = this;
 
 		$.each( this._incomingTemporaryNodes, function ( i, n ) {
 			self._incomingNodes.remove( n.id );
@@ -228,9 +228,9 @@ export const GraphResultBrowserNodeBrowser = ( function ( $, vis, window, _ ) {
 	 * @private
 	 */
 	SELF.prototype._expandPropertyNode = function ( nodeId ) {
-		var self = this,
-			node = this._temporaryNodes[nodeId];
-		var expandedNode = self._nodes.get( nodeId );
+		const self = this;
+		const node = this._temporaryNodes[nodeId];
+		const expandedNode = self._nodes.get( nodeId );
 
 		this._getEntites( node.entityId, node.id ).then( function ( entites ) {
 
@@ -262,8 +262,8 @@ export const GraphResultBrowserNodeBrowser = ( function ( $, vis, window, _ ) {
 	 * @private
 	 */
 	SELF.prototype._getRemainingOutgoingNodes = function ( node, expandedNode ) {
-		var self = this;
-		var remainingResults = expandedNode.label - 50;
+		const self = this;
+		const remainingResults = expandedNode.label - 50;
 		self._incomingNodes.add( {
 			id: 'remaining',
 			label: '+' + remainingResults + ' results ',
@@ -283,9 +283,9 @@ export const GraphResultBrowserNodeBrowser = ( function ( $, vis, window, _ ) {
 	 * @private
 	 */
 	SELF.prototype._expandIncomingPropertyNode = function ( nodeId ) {
-		var self = this,
-			node = this._incomingTemporaryNodes[nodeId];
-		var expandedNode = self._incomingNodes.get( nodeId );
+		const self = this;
+		const node = this._incomingTemporaryNodes[nodeId];
+		const expandedNode = self._incomingNodes.get( nodeId );
 
 		this._getIncomingEntites( node.entityId, node.id ).then( function ( entites ) {
 			$.each( entites, function ( i, e ) {
@@ -316,8 +316,8 @@ export const GraphResultBrowserNodeBrowser = ( function ( $, vis, window, _ ) {
 	 * @private
 	 */
 	SELF.prototype._getRemainingIncomingNodes = function ( node, expandedNode ) {
-		var self = this;
-		var remainingResults = expandedNode.label - 50;
+		const self = this;
+		const remainingResults = expandedNode.label - 50;
 		self._incomingNodes.add( {
 			id: 'remaining',
 			label: '+' + remainingResults + ' results ',
@@ -337,7 +337,7 @@ export const GraphResultBrowserNodeBrowser = ( function ( $, vis, window, _ ) {
 	 * @private
 	 */
 	SELF.prototype._expandEntityNode = function ( nodeId ) {
-		var self = this;
+		const self = this;
 
 		this._getProperties( nodeId ).then( function ( properties ) {
 			$.each( properties, function ( i, p ) {
@@ -350,7 +350,7 @@ export const GraphResultBrowserNodeBrowser = ( function ( $, vis, window, _ ) {
 					return;
 				}
 
-				var node = {
+				const node = {
 					id: p.id,
 					label: p.count === '1' ? p.items : p.count,
 					title: p.items,
@@ -359,7 +359,7 @@ export const GraphResultBrowserNodeBrowser = ( function ( $, vis, window, _ ) {
 					color: '#abc9f2',
 					type: EXPAND_TYPE_OUTGOING
 				};
-				var edge = {
+				const edge = {
 					id: p.id,
 					dashes: true,
 					label: p.label,
@@ -380,7 +380,7 @@ export const GraphResultBrowserNodeBrowser = ( function ( $, vis, window, _ ) {
 	 * @private
 	 */
 	SELF.prototype._expandIncomingEntityNode = function ( nodeId ) {
-		var self = this;
+		const self = this;
 
 		this._getIncomingProperties( nodeId ).then( function ( properties ) {
 			$.each( properties, function ( i, p ) {
@@ -393,7 +393,7 @@ export const GraphResultBrowserNodeBrowser = ( function ( $, vis, window, _ ) {
 					return;
 				}
 
-				var node = {
+				const node = {
 					id: p.id,
 					label: p.count === '1' ? p.items : p.count,
 					title: p.items,
@@ -402,7 +402,7 @@ export const GraphResultBrowserNodeBrowser = ( function ( $, vis, window, _ ) {
 					color: '#abc9f2',
 					type: EXPAND_TYPE_INCOMING
 				};
-				var edge = {
+				const edge = {
 					id: p.id,
 					dashes: true,
 					label: p.label,

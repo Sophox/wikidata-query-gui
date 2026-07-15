@@ -11,9 +11,9 @@ import { Options } from '../ui/resultBrowser/helper/Options.mjs';
 export const ResultView = ( function ( $, download, window ) {
 	'use strict';
 
-	var PREVIEW_TIMEOUT = 1000,
-		RAWGRAPHS_BASE_URL = 'http://wikidata.rawgraphs.io/?url=',
-		PREVIEW_LIMIT = 20;
+	const PREVIEW_TIMEOUT = 1000;
+	const RAWGRAPHS_BASE_URL = 'http://wikidata.rawgraphs.io/?url=';
+	const PREVIEW_LIMIT = 20;
 
 	/**
 	 * A result view for sparql queries
@@ -281,8 +281,8 @@ export const ResultView = ( function ( $, download, window ) {
 	 */
 	SELF.prototype._internationalizeCharts = function () {
 		$.each( this._resultBrowsers, function ( key, chart ) {
-			var i18nKey = chart.label[0],
-				fallback = chart.label[1];
+			const i18nKey = chart.label[0];
+			const fallback = chart.label[1];
 
 			chart.label = i18n.getMessage( i18nKey, fallback );
 		} );
@@ -293,7 +293,7 @@ export const ResultView = ( function ( $, download, window ) {
 	 */
 	SELF.prototype._initResultBrowserMenu = function () {
 		$.each( this._resultBrowsers, function ( key, b ) {
-			var $element = $( '<li class="result-browser-item"><a class="result-browser" href="#">' +
+			const $element = $( '<li class="result-browser-item"><a class="result-browser" href="#">' +
 					'<span class="toolbar-label">' + b.label + ' ' + '</span>' + '<span class="toolbar-icon ' + b.icon.split( '-', 1 )[0] + ' ' + b.icon + '"></span>' +
 					'</a></li>' );
 			$element.appendTo( $( '#result-browser-menu' ) );
@@ -308,8 +308,8 @@ export const ResultView = ( function ( $, download, window ) {
 	 * @return {JQuery.Promise}
 	 */
 	SELF.prototype.draw = function ( query ) {
-		var self = this,
-			deferred = $.Deferred();
+		const self = this;
+		const deferred = $.Deferred();
 
 		this._query = query;
 
@@ -325,7 +325,7 @@ export const ResultView = ( function ( $, download, window ) {
 				deferred.resolve();
 			} )
 			.fail( function () {
-				var error = self._handleQueryError();
+				const error = self._handleQueryError();
 				deferred.reject( error );
 			} );
 
@@ -336,7 +336,7 @@ export const ResultView = ( function ( $, download, window ) {
 	 * Render a given SPARQL query
 	 */
 	SELF.prototype.cancel = function () {
-		var request = this._sparqlApi.getRequest();
+		const request = this._sparqlApi.getRequest();
 		request.abort();
 
 		this._actionBar.show( 'wdqs-action-stop-query', '', 'default', false );
@@ -353,10 +353,10 @@ export const ResultView = ( function ( $, download, window ) {
 	 * @return {JQuery.Promise}
 	 */
 	SELF.prototype.drawPreview = function ( query ) {
-		var self = this,
-			deferred = $.Deferred(),
-			prefixes = RdfNamespaces.ALL_PREFIXES,
-			previousQueryString = this._sparqlQuery.getQueryString();
+		const self = this;
+		const deferred = $.Deferred();
+		const prefixes = RdfNamespaces.ALL_PREFIXES;
+		const previousQueryString = this._sparqlQuery.getQueryString();
 
 		this._query = query;
 		this._sparqlQuery.parse( query, prefixes );
@@ -392,9 +392,9 @@ export const ResultView = ( function ( $, download, window ) {
 	SELF.prototype._handleQueryError = function () {
 		$( '#execute-button' ).prop( 'disabled', false );
 
-		var error = this._sparqlApi.getError(),
-			errorMessageKey = null,
-			codes = this._sparqlApi.ERROR_CODES;
+		const error = this._sparqlApi.getError();
+		let errorMessageKey = null;
+		const codes = this._sparqlApi.ERROR_CODES;
 
 		switch ( error.code ) {
 			case codes.TIMEOUT:
@@ -425,7 +425,7 @@ export const ResultView = ( function ( $, download, window ) {
 	 * @private
 	 */
 	SELF.prototype._handleQueryResult = function () {
-		var api = this._sparqlApi;
+		const api = this._sparqlApi;
 
 		$( '#response-summary' ).text(
 			i18n.getMessage(
@@ -437,11 +437,11 @@ export const ResultView = ( function ( $, download, window ) {
 		$( '.result' ).show();
 
 		$( '#execute-button' ).prop( 'disabled', false );
-		var uri = api.getQueryUri();
+		const uri = api.getQueryUri();
 		$( '.queryUri' ).attr( 'href', uri );
 		$( '.rawGraphsUri' ).attr( 'href', RAWGRAPHS_BASE_URL + uri );
 
-		var defaultBrowser = this._createResultBrowsers( api.getResultRawData() );
+		const defaultBrowser = this._createResultBrowsers( api.getResultRawData() );
 		this._drawResult( defaultBrowser );
 		this._selectedResultBrowser = null;
 
@@ -460,10 +460,10 @@ export const ResultView = ( function ( $, download, window ) {
 	 * @return {Object} default result browser
 	 */
 	SELF.prototype._createResultBrowsers = function ( resultData ) {
-		var self = this;
+		const self = this;
 
-		var browserOptions = this._getBrowserOptions();
-		var defaultBrowser = null;
+		const browserOptions = this._getBrowserOptions();
+		let defaultBrowser = null;
 
 		if ( browserOptions.defaultName !== null ) {
 			this._track( 'result.browser.' + browserOptions.defaultName );
@@ -475,7 +475,7 @@ export const ResultView = ( function ( $, download, window ) {
 
 		// instantiate
 		$.each( this._resultBrowsers, function ( key, b ) {
-			var instance = new ResultBrowser[b.class]();
+			const instance = new ResultBrowser[b.class]();
 			instance.setSparqlApi( self._sparqlApi );
 
 			if ( browserOptions.defaultName === key ) {
@@ -485,7 +485,7 @@ export const ResultView = ( function ( $, download, window ) {
 			}
 
 			if ( browserOptions.optionsMap.has( key ) ) {
-				var options = new Options(
+				const options = new Options(
 					browserOptions.optionsMap.get( key )
 				);
 				instance.setOptions( options );
@@ -494,7 +494,7 @@ export const ResultView = ( function ( $, download, window ) {
 			b.object = instance;
 		} );
 		if ( defaultBrowser === null ) {
-			var b = this._resultBrowsers.Table;
+			const b = this._resultBrowsers.Table;
 			this._setSelectedDisplayType( b );
 			this._setSvgDownloadVisibility( b );
 			defaultBrowser = b.object;
@@ -516,13 +516,13 @@ export const ResultView = ( function ( $, download, window ) {
 	 * @return {{defaultName: string?, optionsMap: Map.<string, Object>}}
 	 */
 	SELF.prototype._getBrowserOptions = function () {
-		var defaultName = null,
-			optionsMap = new Map(),
-			regex = /#(defaultView|view):(\w+)(\{.*\})?/g,
-			match;
+		let defaultName = null;
+		const optionsMap = new Map();
+		const regex = /#(defaultView|view):(\w+)(\{.*\})?/g;
+		let match;
 
 		while ( ( match = regex.exec( this._query ) ) !== null ) {
-			var name = match[2];
+			const name = match[2];
 			if ( !Object.prototype.hasOwnProperty.call( this._resultBrowsers, name ) ) {
 				continue;
 			}
@@ -530,7 +530,7 @@ export const ResultView = ( function ( $, download, window ) {
 				defaultName = name;
 			}
 			if ( match[3] ) {
-				var options = optionsMap.has( name ) ? optionsMap.get( name ) : {};
+				const options = optionsMap.has( name ) ? optionsMap.get( name ) : {};
 				try {
 					optionsMap.set(
 						name,
@@ -549,7 +549,7 @@ export const ResultView = ( function ( $, download, window ) {
 	 * @private
 	 */
 	SELF.prototype._initExamples = function () {
-		var self = this;
+		const self = this;
 		this._queryExampleDialog = new QueryExampleDialog(
 			$( '#QueryExamples' ),
 			this._querySamplesApi,
@@ -578,7 +578,7 @@ export const ResultView = ( function ( $, download, window ) {
 	 * @private
 	 */
 	SELF.prototype._initCodeExamples = function () {
-		var self = this;
+		const self = this;
 		if ( !self._codeSamplesApi ) {
 			return;
 		}
@@ -594,8 +594,8 @@ export const ResultView = ( function ( $, download, window ) {
 	 * @private
 	 */
 	SELF.prototype._initQueryLinkPopover = function () {
-		var self = this;
-		var queryLinkPopoverOptions = {
+		const self = this;
+		const queryLinkPopoverOptions = {
 			placement: 'left',
 			'global_close': true,
 			'html': true,
@@ -603,13 +603,13 @@ export const ResultView = ( function ( $, download, window ) {
 		};
 		$( '.shortUrlTrigger.result' ).clickover( $.extend( {
 			'content': function () {
-				var queryUrl;
+				let queryUrl;
 				if ( self._editor ) {
 					queryUrl = '#' + encodeURIComponent( self._editor.getValue() );
 				} else {
 					queryUrl = window.location.hash;
 				}
-				var $link = $( '<a>' ).attr( 'href', 'embed.html' + queryUrl );
+				const $link = $( '<a>' ).attr( 'href', 'embed.html' + queryUrl );
 				return self._shorten.shorten( $link[0].href );
 			}
 		}, queryLinkPopoverOptions ) ).click( function () {
@@ -619,8 +619,8 @@ export const ResultView = ( function ( $, download, window ) {
 
 		$( '#shortUrlTrigger-result-query' ).clickover( $.extend( {
 			'content': function () {
-				var queryUrl = '#' + encodeURIComponent( self._query );
-				var $link = $( '<a>' ).attr( 'href', 'index.html' + queryUrl );
+				const queryUrl = '#' + encodeURIComponent( self._query );
+				const $link = $( '<a>' ).attr( 'href', 'index.html' + queryUrl );
 				return self._shorten.shorten( $link[0].href );
 			}
 		}, queryLinkPopoverOptions ) ).click( function () {
@@ -633,8 +633,8 @@ export const ResultView = ( function ( $, download, window ) {
 	 * @private
 	 */
 	SELF.prototype._initHandlersDownloads = function () {
-		var api = this._sparqlApi;
-		var DOWNLOAD_FORMATS = {
+		const api = this._sparqlApi;
+		const DOWNLOAD_FORMATS = {
 			'CSV': {
 				handler: $.proxy( api.getResultAsCsv, api ),
 				mimetype: 'text/csv;charset=utf-8'
@@ -679,7 +679,7 @@ export const ResultView = ( function ( $, download, window ) {
 			},
 			'SVG': {
 				handler: function () {
-					var $svg = $( '#query-result svg' );
+					const $svg = $( '#query-result svg' );
 
 					if ( !$svg.length ) {
 						return null;
@@ -704,13 +704,13 @@ export const ResultView = ( function ( $, download, window ) {
 			}
 		};
 
-		var self = this;
-		var downloadHandler = function ( filename, handler, mimetype ) {
+		const self = this;
+		const downloadHandler = function ( filename, handler, mimetype ) {
 			return function ( e ) {
 				e.preventDefault();
 
 				self._track( 'buttonClick.download.' + filename );
-				var data = handler();
+				const data = handler();
 
 				if ( data ) {
 					self._trackStats( 'buttonClick_total', 1, 'c', { name: 'download', filename: filename, status: 'success' } );
@@ -723,9 +723,9 @@ export const ResultView = ( function ( $, download, window ) {
 			};
 		};
 
-		for ( var format in DOWNLOAD_FORMATS ) {
-			var extension = DOWNLOAD_FORMATS[format].ext || format.toLowerCase();
-			var formatName = format.replace( /\s/g, '-' );
+		for ( const format in DOWNLOAD_FORMATS ) {
+			const extension = DOWNLOAD_FORMATS[format].ext || format.toLowerCase();
+			const formatName = format.replace( /\s/g, '-' );
 			$( '#download' + formatName ).click( downloadHandler(
 				'query.' + extension,
 				DOWNLOAD_FORMATS[format].handler,
@@ -738,7 +738,7 @@ export const ResultView = ( function ( $, download, window ) {
 	 * @private
 	 */
 	SELF.prototype._handleQueryResultBrowsers = function () {
-		var self = this;
+		const self = this;
 
 		$.each( this._resultBrowsers, function ( key, b ) {
 			b.$element.off( 'click' );
@@ -769,7 +769,7 @@ export const ResultView = ( function ( $, download, window ) {
 	 * @private
 	 */
 	SELF.prototype._drawErrorResult = function ( resultBrowser ) {
-		var data = _.find( this._resultBrowsers, function ( browser ) {
+		const data = _.find( this._resultBrowsers, function ( browser ) {
 			if ( browser.object === resultBrowser ) {
 				return browser;
 			}
@@ -783,7 +783,7 @@ export const ResultView = ( function ( $, download, window ) {
 	 * @private
 	 */
 	SELF.prototype._drawResult = function ( resultBrowser ) {
-		var self = this;
+		const self = this;
 
 		$( window ).off( 'scroll.resultBrowser' );
 		$( window ).off( 'resize.resultBrowser' );
@@ -796,7 +796,7 @@ export const ResultView = ( function ( $, download, window ) {
 				$( '#MJX-CHTML-styles' ).replaceWith( MathJax.chtmlStylesheet() );
 				self._actionBar.hide();
 
-				var title = self._query.match( /#title:(.*)/ );
+				const title = self._query.match( /#title:(.*)/ );
 
 				if ( title && title[ 1 ] ) {
 					self._actionBar.show( title[ 1 ], '' );
@@ -823,7 +823,7 @@ export const ResultView = ( function ( $, download, window ) {
 	 * @private
 	 */
 	SELF.prototype._setSvgDownloadVisibility = function ( browser ) {
-		var elements = $( '#downloadSVG' ).parent( 'li' );
+		let elements = $( '#downloadSVG' ).parent( 'li' );
 		elements = elements.add( elements.prev( 'li.divider' ) );
 		elements.toggle( !!browser.supportsSvgDownload );
 	};
@@ -832,7 +832,7 @@ export const ResultView = ( function ( $, download, window ) {
 	 * @private
 	 */
 	SELF.prototype._track = function ( metricName, value, valueType ) {
-		var referrerType = this._getReferrerType();
+		const referrerType = this._getReferrerType();
 		this._trackingApi.track( this.trackingNamespace + 'app.' + metricName, value, valueType );
 		this._trackingApi.track(
 			this.trackingNamespace + 'referrer.' + referrerType + '.app.' + metricName,
@@ -845,7 +845,7 @@ export const ResultView = ( function ( $, download, window ) {
 	 * @private
 	 */
 	SELF.prototype._trackStats = function ( metricName, value, valueType, labels ) {
-		var referrerType = this._getReferrerType();
+		const referrerType = this._getReferrerType();
 		if ( !value ) {
 			value = 1;
 		}

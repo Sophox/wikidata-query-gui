@@ -32,7 +32,7 @@ export const QuerySamples = ( function ( $ ) {
 	 * @return {jQuery.Promise} Object taking list of example queries { title:, query: }
 	 */
 	SELF.prototype.getExamples = function () {
-		var self = this;
+		const self = this;
 
 		return this._parsePage(
 			this._pageTitle + '/' + this._language
@@ -95,7 +95,7 @@ export const QuerySamples = ( function ( $ ) {
 	 * @private
 	 */
 	SELF.prototype._findPrevHeader = function ( element ) {
-		var tag = element.children( ':first' ).prop( 'tagName' );
+		const tag = element.children( ':first' ).prop( 'tagName' );
 		if ( tag[0] !== 'H' && tag[0] !== 'h' ) {
 			return null;
 		}
@@ -111,7 +111,7 @@ export const QuerySamples = ( function ( $ ) {
 	 * @private
 	 */
 	SELF.prototype._findPrev = function ( element, selector ) {
-		var prev = element.prev().filter( selector );
+		let prev = element.prev().filter( selector );
 		if ( prev.length > 0 ) {
 			return prev;
 		}
@@ -128,27 +128,27 @@ export const QuerySamples = ( function ( $ ) {
 	};
 
 	SELF.prototype._extractTagsFromSPARQL = function ( sparql ) {
-		var tags = sparql.match( /\b[QP]\d+\b/g );
+		const tags = sparql.match( /\b[QP]\d+\b/g );
 		return tags || [];
 	};
 
 	SELF.prototype._parseHTML = function ( html ) {
-		var div = document.createElement( 'div' ),
-			self = this;
+		const div = document.createElement( 'div' );
+		const self = this;
 		div.innerHTML = html;
 		// Find all SPARQL Templates
-		var examples = $( div ).find( '.mw-highlight' ).map( function () {
-			var $this = $( this );
+		const examples = $( div ).find( '.mw-highlight' ).map( function () {
+			const $this = $( this );
 
 			$this.find( '.lineno' ).remove();
 
-			var query = $this.text().trim();
+			const query = $this.text().trim();
 			// Find preceding title element
-			var titleEl = self._findPrev( $this, '.mw-heading2,.mw-heading3,.mw-heading4,.mw-heading5,.mw-heading6,.mw-heading7' );
+			const titleEl = self._findPrev( $this, '.mw-heading2,.mw-heading3,.mw-heading4,.mw-heading5,.mw-heading6,.mw-heading7' );
 			if ( !titleEl || !titleEl.length ) {
 				return null;
 			}
-			var title = titleEl.children( ':first' ).text().trim();
+			const title = titleEl.children( ':first' ).text().trim();
 			return {
 				title: title,
 				query: query,

@@ -3,42 +3,42 @@ import { EntityInLanguageCache } from './EntityInLanguageCache.mjs';
 export const Wikibase = ( function ( $ ) {
 	'use strict';
 
-	var API_ENDPOINT = 'https://www.wikidata.org/w/api.php';
-	var LANGUAGE = 'en';
+	const API_ENDPOINT = 'https://www.wikidata.org/w/api.php';
+	const LANGUAGE = 'en';
 
-	var SEARCH_ENTITES = {
-			action: 'wbsearchentities',
-			format: 'json',
-			limit: 50,
-			continue: 0,
-			language: LANGUAGE,
-			uselang: LANGUAGE
-		},
-		QUERY_LANGUGES = {
-			action: 'query',
-			meta: 'siteinfo',
-			format: 'json',
-			siprop: 'languages'
-		},
-		QUERY_ENTITIES_DATA = {
-			action: 'wbgetentities',
-			props: 'labels|descriptions',
-			format: 'json',
-			languages: LANGUAGE,
-			languagefallback: '1'
-		},
-		QUERY_LABELS = {
-			action: 'wbgetentities',
-			props: 'labels',
-			format: 'json',
-			languages: LANGUAGE,
-			languagefallback: '1'
-		},
-		QUERY_DATATYPE = {
-			action: 'wbgetentities',
-			props: 'datatype',
-			format: 'json'
-		};
+	const SEARCH_ENTITES = {
+		action: 'wbsearchentities',
+		format: 'json',
+		limit: 50,
+		continue: 0,
+		language: LANGUAGE,
+		uselang: LANGUAGE
+	};
+	const QUERY_LANGUGES = {
+		action: 'query',
+		meta: 'siteinfo',
+		format: 'json',
+		siprop: 'languages'
+	};
+	const QUERY_ENTITIES_DATA = {
+		action: 'wbgetentities',
+		props: 'labels|descriptions',
+		format: 'json',
+		languages: LANGUAGE,
+		languagefallback: '1'
+	};
+	const QUERY_LABELS = {
+		action: 'wbgetentities',
+		props: 'labels',
+		format: 'json',
+		languages: LANGUAGE,
+		languagefallback: '1'
+	};
+	const QUERY_DATATYPE = {
+		action: 'wbgetentities',
+		props: 'datatype',
+		format: 'json'
+	};
 
 	/**
 	 * API for the Wikibase API
@@ -92,7 +92,7 @@ export const Wikibase = ( function ( $ ) {
 	 * @return {jQuery.Promise}
 	 */
 	SELF.prototype.searchEntities = function ( term, type, language ) {
-		var query = SEARCH_ENTITES;
+		const query = SEARCH_ENTITES;
 		query.search = term;
 
 		if ( type ) {
@@ -118,15 +118,15 @@ export const Wikibase = ( function ( $ ) {
 	 * @return {jQuery.Promise<Map>} Map with id as key and the api response as value
 	 */
 	SELF.prototype.getEntitiesData = function ( ids, language ) {
-		var self = this;
-		var lang = language || this._language;
-		var uncachedIds = ids.filter( function ( id ) {
+		const self = this;
+		const lang = language || this._language;
+		const uncachedIds = ids.filter( function ( id ) {
 			return !self._entitiesDataCache.hasKeyInLanguage( id, lang );
 		} );
-		var deferred = $.Deferred();
+		const deferred = $.Deferred();
 
 		if ( uncachedIds.length !== 0 ) {
-			var query = QUERY_ENTITIES_DATA;
+			const query = QUERY_ENTITIES_DATA;
 			query.ids = uncachedIds.join( '|' );
 			query.languages = lang;
 
@@ -169,7 +169,7 @@ export const Wikibase = ( function ( $ ) {
 			ids = [ ids ];
 		}
 
-		var query = QUERY_LABELS;
+		const query = QUERY_LABELS;
 		query.ids = ids.join( '|' );
 
 		if ( this._language ) {
@@ -186,8 +186,8 @@ export const Wikibase = ( function ( $ ) {
 	 * @return {jQuery.Promise}
 	 */
 	SELF.prototype.getDataType = function ( id ) {
-		var query = QUERY_DATATYPE,
-			deferred = $.Deferred();
+		const query = QUERY_DATATYPE;
+		const deferred = $.Deferred();
 
 		query.ids = id;
 

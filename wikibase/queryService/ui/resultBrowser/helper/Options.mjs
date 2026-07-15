@@ -68,7 +68,7 @@ export const Options = ( function ( $ ) {
 	SELF.prototype.getArray = function ( name, defaultValue ) {
 		this._requireTwoArguments( arguments );
 
-		var option = this.get( name, defaultValue );
+		const option = this.get( name, defaultValue );
 		if ( Array.isArray( option ) ) {
 			return option;
 		} else {

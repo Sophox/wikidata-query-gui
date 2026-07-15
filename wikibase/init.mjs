@@ -14,9 +14,9 @@ import { QueryHelper } from './queryService/ui/queryHelper/QueryHelper.mjs';
 	'use strict';
 
 	$.when( CONFIG.getConfig(), $.ready ).then( function ( config ) {
-		var lang = Cookies.get( 'lang' ) ? Cookies.get( 'lang' ) : config.language,
-			banner = config.banners[config.bannerName] || null,
-			app;
+		const lang = Cookies.get( 'lang' ) ? Cookies.get( 'lang' ) : config.language;
+		const banner = config.banners[config.bannerName] || null;
+		let app;
 
 		function setExamplesHelpLink( url ) {
 			$( 'a#examples-link' ).attr( 'href', url );
@@ -35,8 +35,8 @@ import { QueryHelper } from './queryService/ui/queryHelper/QueryHelper.mjs';
 
 		function setLogoutLink() {
 			if ( config.logout ) {
-				var $link = $( '<a id="logout" data-i18n="wdqs-app-logout">' ).attr( 'href', config.logout.url );
-				var $entry = $( '<li>' ).append( $link );
+				const $link = $( '<a id="logout" data-i18n="wdqs-app-logout">' ).attr( 'href', config.logout.url );
+				const $entry = $( '<li>' ).append( $link );
 				$( 'ul#right-navbar' ).append( $entry );
 			}
 		}
@@ -82,29 +82,29 @@ import { QueryHelper } from './queryService/ui/queryHelper/QueryHelper.mjs';
 		FormatterHelper.initMoment();
 
 		$( '#query-form' ).attr( 'action', config.api.sparql.uri );
-		var api = new wikibaseQueryServiceApi.Wikibase( config.api.wikibase.uri, lang ),
-			sparqlApi = new wikibaseQueryServiceApi.Sparql( config.api.sparql.uri, lang ),
-			sparqlApiHelper = new wikibaseQueryServiceApi.Sparql( config.api.sparql.uri, lang ),
-			querySamplesApi = new wikibaseQueryServiceApi.QuerySamples(
-				lang,
-				config.api.examples
-			),
-			codeSamplesApi = new wikibaseQueryServiceApi.CodeSamples(
-				config.api.sparql.uri,
-				config.location.root,
-				config.location.index
-			),
-			shortenApi = new wikibaseQueryServiceApi.UrlShortener( config.api.urlShortener ),
-			languageSelector = new i18n.LanguageSelector( $( '.uls-trigger' ), api, lang );
+		const api = new wikibaseQueryServiceApi.Wikibase( config.api.wikibase.uri, lang );
+		const sparqlApi = new wikibaseQueryServiceApi.Sparql( config.api.sparql.uri, lang );
+		const sparqlApiHelper = new wikibaseQueryServiceApi.Sparql( config.api.sparql.uri, lang );
+		const querySamplesApi = new wikibaseQueryServiceApi.QuerySamples(
+			lang,
+			config.api.examples
+		);
+		const codeSamplesApi = new wikibaseQueryServiceApi.CodeSamples(
+			config.api.sparql.uri,
+			config.location.root,
+			config.location.index
+		);
+		const shortenApi = new wikibaseQueryServiceApi.UrlShortener( config.api.urlShortener );
+		const languageSelector = new i18n.LanguageSelector( $( '.uls-trigger' ), api, lang );
 
 		setExamplesHelpLink( querySamplesApi.getExamplesPageUrl() );
 
-		var isTopWindow = window.top === window;
+		const isTopWindow = window.top === window;
 
-		var tooltipRepository = TooltipRepository( api, lang, $ );
-		var rdfHint = new RdfHint( api ),
-			rdfTooltip = new TooltipRdf( tooltipRepository ),
-			editor = new Editor( rdfHint, null, rdfTooltip, { focus: isTopWindow } );
+		const tooltipRepository = TooltipRepository( api, lang, $ );
+		const rdfHint = new RdfHint( api );
+		const rdfTooltip = new TooltipRdf( tooltipRepository );
+		const editor = new Editor( rdfHint, null, rdfTooltip, { focus: isTopWindow } );
 
 		if ( config.prefixes ) {
 			RdfNamespaces.addPrefixes( config.prefixes );

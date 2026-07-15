@@ -1,7 +1,7 @@
 export const EntityInLanguageCache = function () {
 	'use strict';
 
-	var cache = new Map();
+	const cache = new Map();
 
 	function getCacheKey( key, language ) {
 		return key + '_' + language;

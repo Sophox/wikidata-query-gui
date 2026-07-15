@@ -3,7 +3,7 @@ import { AbstractChartResultBrowser } from './AbstractChartResultBrowser.mjs';
 export const TreeResultBrowser = ( function ( $, _, window ) {
 	'use strict';
 
-	var SPARQL_ITEM_PROPERTIES = 'SELECT ?property ?propertyLabel ?value ?valueItemLabel ?valueImage WHERE {  ' +
+	const SPARQL_ITEM_PROPERTIES = 'SELECT ?property ?propertyLabel ?value ?valueItemLabel ?valueImage WHERE {  ' +
 		'     {  ' +
 		'       SELECT ?property ?value ?valueImage ?valueItem WHERE {  ' +
 		'         BIND(<{ENTITY_URI}> AS ?item)  ' +
@@ -58,10 +58,10 @@ export const TreeResultBrowser = ( function ( $, _, window ) {
 	 */
 	SELF.prototype.draw = function ( $element ) {
 
-		var self = this;
+		const self = this;
 		this._nodes = this._extractNodes( $.proxy( this._iterateResult, this ) );
 
-		var $container = $( '<div>' ).jstree( {
+		const $container = $( '<div>' ).jstree( {
 			core: {
 				data: _.compact( self._nodes ),
 				'check_callback': true
@@ -105,11 +105,11 @@ export const TreeResultBrowser = ( function ( $, _, window ) {
 	 * @private
 	 */
 	SELF.prototype._extractNodes = function ( iterator, parentNode ) {
-		var prevRow = null,
-			node = {},
-			currentNode = null,
-			nodes = {},
-			format = this._getFormatter();
+		let prevRow = null;
+		let node = {};
+		let currentNode = null;
+		const nodes = {};
+		const format = this._getFormatter();
 
 		iterator( function ( field, key, row ) {
 			if ( row !== prevRow ) {
@@ -145,20 +145,20 @@ export const TreeResultBrowser = ( function ( $, _, window ) {
 	};
 
 	SELF.prototype._expandTree = function ( node ) {
-		var self = this;
+		const self = this;
 
 		this.getSparqlApi().query( SPARQL_ITEM_PROPERTIES.replace( '{ENTITY_URI}', node.url ) ).done(
 			function () {
-				var data = self.getSparqlApi().getResultRawData(),
-					iterator = function ( cb ) {
-						$.each( data.results.bindings, function ( rowNum, row ) {
-							$.each( data.head.vars, function ( rowNum1, key ) {
-								var field = row[key] || null;
-								cb( field, key, row, rowNum );
-							} );
+				const data = self.getSparqlApi().getResultRawData();
+				const iterator = function ( cb ) {
+					$.each( data.results.bindings, function ( rowNum, row ) {
+						$.each( data.head.vars, function ( rowNum1, key ) {
+							const field = row[key] || null;
+							cb( field, key, row, rowNum );
 						} );
-					},
-					nodes = self._extractNodes( iterator, node.id );
+					} );
+				};
+				const nodes = self._extractNodes( iterator, node.id );
 
 				$.extend( self._nodes, nodes );
 				$.each( nodes, function ( key, node ) {

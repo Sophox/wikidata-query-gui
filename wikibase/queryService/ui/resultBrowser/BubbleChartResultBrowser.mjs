@@ -36,16 +36,16 @@ export const BubbleChartResultBrowser = ( function ( $, d3, window ) {
 	 * @param {jQuery} $element to draw at
 	 */
 	SELF.prototype.draw = function ( $element ) {
-		var self = this,
-			data = { 'name': 'bubblechart', 'children': [] },
-			labelKey = this._getLabelColumns()[0],
-			numberKey = this._getNumberColumns()[0],
-			prevRow = null;
+		const self = this;
+		const data = { 'name': 'bubblechart', 'children': [] };
+		const labelKey = this._getLabelColumns()[0];
+		const numberKey = this._getNumberColumns()[0];
+		let prevRow = null;
 
 		this._iterateResult( function ( field, key, row ) {
 
 			if ( row !== prevRow ) {
-				var item = {
+				const item = {
 					url: null
 				};
 				prevRow = row;
@@ -62,24 +62,24 @@ export const BubbleChartResultBrowser = ( function ( $, d3, window ) {
 			}
 
 			if ( field && field.value && self._getFormatter().isEntityUri( field.value ) ) {
-				var createdItem = data.children[data.children.length - 1];
+				const createdItem = data.children[data.children.length - 1];
 				if ( createdItem && createdItem.url === null ) {
 					createdItem.url = field.value;
 				}
 			}
 		} );
 
-		var $wrapper = $( '<center>' );
+		const $wrapper = $( '<center>' );
 		$element.html( $wrapper );
 
 		this._drawBubbleChart( $wrapper, data );
 	};
 
 	SELF.prototype._drawBubbleChart = function ( $element, root ) {
-		var self = this;
+		const self = this;
 
 		function classes( root ) {
-			var classes = [];
+			const classes = [];
 			function recurse( name, node ) {
 				if ( node.children ) {
 					for ( const child of node.children ) {
@@ -101,17 +101,17 @@ export const BubbleChartResultBrowser = ( function ( $, d3, window ) {
 			};
 		}
 
-		var diameter = Math.min( $( window ).height() * 0.98, $( window ).width() ),
-			color = d3.scale.category20c(),
-			bubble = d3.layout.pack().sort( null ).size( [ diameter, diameter ] ).padding( 1.5 );
+		const diameter = Math.min( $( window ).height() * 0.98, $( window ).width() );
+		const color = d3.scale.category20c();
+		const bubble = d3.layout.pack().sort( null ).size( [ diameter, diameter ] ).padding( 1.5 );
 
-		var svg = d3.select( $element[0] ).append( 'svg' ).attr( {
+		const svg = d3.select( $element[0] ).append( 'svg' ).attr( {
 			'class': 'bubble',
 			width: diameter,
 			height: diameter
 		} );
 
-		var node = svg.selectAll( '.node' ).data(
+		const node = svg.selectAll( '.node' ).data(
 			bubble.nodes( classes( root ) ).filter( function ( d ) {
 				return !d.children;
 			} ) ).enter().append( 'g' ).attr( 'class', 'node' ).attr( 'transform',

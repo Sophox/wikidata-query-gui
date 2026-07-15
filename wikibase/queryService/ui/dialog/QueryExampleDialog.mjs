@@ -4,8 +4,8 @@ import { i18n } from '../i18n/i18n.mjs';
 export const QueryExampleDialog = ( function ( $ ) {
 	'use strict';
 
-	var TRACKING_NAMESPACE = 'wikibase.queryService.ui.examples.';
-	var STATS_TRACKING_NAMESPACE = 'wikibase_queryService_ui_examples_';
+	const TRACKING_NAMESPACE = 'wikibase.queryService.ui.examples.';
+	const STATS_TRACKING_NAMESPACE = 'wikibase_queryService_ui_examples_';
 
 	/**
 	 * A ui dialog for selecting a query example
@@ -88,7 +88,7 @@ export const QueryExampleDialog = ( function ( $ ) {
 		this._initFilter();
 		this._initExamples();
 
-		var self = this;
+		const self = this;
 		this._$element.focus( function () {
 			self._$element.find( '.tableFilter' ).focus();
 		} );
@@ -98,7 +98,7 @@ export const QueryExampleDialog = ( function ( $ ) {
 	 * @private
 	 */
 	SELF.prototype._initFilter = function () {
-		var self = this;
+		const self = this;
 
 		this._$element.find( '.tableFilter' ).keyup( $.proxy( this._filterTable, this ) );
 
@@ -116,8 +116,8 @@ export const QueryExampleDialog = ( function ( $ ) {
 	 * @private
 	 */
 	SELF.prototype._initExamples = function () {
-		var self = this,
-			category = null;
+		const self = this;
+		let category = null;
 
 		this._querySamplesApi.getExamples().then( function ( examples ) {
 			self._examples = examples;
@@ -139,9 +139,9 @@ export const QueryExampleDialog = ( function ( $ ) {
 	 * @private
 	 */
 	SELF.prototype._initTagCloud = function () {
-		var self = this;
+		const self = this;
 
-		var interval = window.setInterval( function () {
+		const interval = window.setInterval( function () {
 			if ( self._$element.is( ':visible' ) ) {
 				self._drawTagCloud();
 				clearInterval( interval );
@@ -153,14 +153,14 @@ export const QueryExampleDialog = ( function ( $ ) {
 	 * @private
 	 */
 	SELF.prototype._drawTagCloud = function ( redraw ) {
-		var self = this,
-			jQCloudTags = [];
+		const self = this;
+		const jQCloudTags = [];
 
 		this._getCloudTags().then( function ( tags ) {
-			var tagCloud = $( '.tagCloud' );
+			const tagCloud = $( '.tagCloud' );
 
 			$.each( tags, function ( i, tag ) {
-				var label = tag.label + ' (' + tag.id + ')';
+				const label = tag.label + ' (' + tag.id + ')';
 
 				jQCloudTags.push( {
 					text: label,
@@ -202,19 +202,19 @@ export const QueryExampleDialog = ( function ( $ ) {
 	 * @private
 	 */
 	SELF.prototype._getCloudTags = function () {
-		var self = this,
-			filterTags = self._$element.find( '.tagFilter' ).tags().getTags();
+		const self = this;
+		const filterTags = self._$element.find( '.tagFilter' ).tags().getTags();
 
 		// filter tags that don't effect the filter for examples
-		var tagsFilter = function ( tags ) {
+		const tagsFilter = function ( tags ) {
 			return filterTags.every( function ( selectedTag ) {
 				return tags.indexOf( selectedTag.match( /\((.*)\)/ )[1] ) !== -1;
 			} );
 		};
 
 		// filter selected tags from tag cloud
-		var tagFilter = function ( tag ) {
-			var selectedTags = filterTags.map(
+		const tagFilter = function ( tag ) {
+			const selectedTags = filterTags.map(
 				function ( v ) {
 					return v.match( /\((.*)\)/ )[1];
 				} );
@@ -222,7 +222,7 @@ export const QueryExampleDialog = ( function ( $ ) {
 			return selectedTags.indexOf( tag ) !== -1;
 		};
 
-		var tagCloud = {};
+		let tagCloud = {};
 		$.each( self._examples, function ( key, example ) {
 			if ( !tagsFilter( example.tags ) ) {
 				return;
@@ -259,64 +259,64 @@ export const QueryExampleDialog = ( function ( $ ) {
 	 * @private
 	 */
 	SELF.prototype._addExample = function ( title, query, editHref, tags, category ) {
-		var self = this,
-			queryHref = '#' + encodeURIComponent( query ),
+		const self = this;
+		const queryHref = '#' + encodeURIComponent( query );
 
-			$link = $( '<a title="Select">' ).text( title ).attr( 'href', queryHref )
-				.click( function ( e ) {
-					if ( e.ctrlKey || e.metaKey || e.shiftKey ) {
-						// if one of those keys is pressed, the link is opened in a new tab/window
-						// instead of being displayed in the current tab,
-						// so there is nothing more to do here
-						return;
-					} else {
-						// don’t open the link in the current tab, we’ll update it instead
-						// (without this, the query is reloaded from the URL
-						// instead of being updated by the callback)
-						e.preventDefault();
-					}
+		const $link = $( '<a title="Select">' ).text( title ).attr( 'href', queryHref )
+			.click( function ( e ) {
+				if ( e.ctrlKey || e.metaKey || e.shiftKey ) {
+					// if one of those keys is pressed, the link is opened in a new tab/window
+					// instead of being displayed in the current tab,
+					// so there is nothing more to do here
+					return;
+				} else {
+					// don’t open the link in the current tab, we’ll update it instead
+					// (without this, the query is reloaded from the URL
+					// instead of being updated by the callback)
+					e.preventDefault();
+				}
 
-					self._$element.modal( 'hide' );
-					self._callback( query, title );
-					self._track( 'select' );
-					self._track( 'select.category.' + category.replace( /[^a-zA-Z0-9]/g, '_' ) );
-					self._trackStats( 'select_total', 1, 'c', { category: category.replace( /[^a-zA-Z0-9]/g, '_' ) } );
-				} ),
-			$edit = $( '<a>' )
-				.attr( { title: 'Edit', href: editHref, target: '_blank' } )
-				.append( '<span>' ).addClass( 'glyphicon glyphicon-pencil' )
-				.click( function () {
-					self._track( 'edit' );
-					self._trackStats( 'edit_total' );
-				} ),
+				self._$element.modal( 'hide' );
+				self._callback( query, title );
+				self._track( 'select' );
+				self._track( 'select.category.' + category.replace( /[^a-zA-Z0-9]/g, '_' ) );
+				self._trackStats( 'select_total', 1, 'c', { category: category.replace( /[^a-zA-Z0-9]/g, '_' ) } );
+			} );
+		const $edit = $( '<a>' )
+			.attr( { title: 'Edit', href: editHref, target: '_blank' } )
+			.append( '<span>' ).addClass( 'glyphicon glyphicon-pencil' )
+			.click( function () {
+				self._track( 'edit' );
+				self._trackStats( 'edit_total' );
+			} );
 
-			$source = $( '<span>' ).addClass( 'glyphicon glyphicon-eye-open' ).popover(
-				{
-					placement: 'bottom',
-					trigger: 'hover',
-					container: 'body',
-					title: i18n.getMessage( 'wdqs-dialog-examples-preview-query', 'Preview query' ),
-					content: $( '<pre style="white-space:pre-line; word-break:normal;"/>' ).text( query ),
-					html: true,
-					sanitize: false
-				} ),
-			$preview = $( '<a href="#">' ).addClass( 'glyphicon glyphicon-camera' ).clickover(
-				{
-					placement: 'left',
-					'global_close': true,
-					'esc_close': true,
-					trigger: 'click',
-					container: 'body',
-					title: i18n.getMessage( 'wdqs-dialog-examples-preview-result', 'Preview result' ),
-					content: $( '<iframe width="400" height="350" frameBorder="0" src="' +
+		const $source = $( '<span>' ).addClass( 'glyphicon glyphicon-eye-open' ).popover(
+			{
+				placement: 'bottom',
+				trigger: 'hover',
+				container: 'body',
+				title: i18n.getMessage( 'wdqs-dialog-examples-preview-query', 'Preview query' ),
+				content: $( '<pre style="white-space:pre-line; word-break:normal;"/>' ).text( query ),
+				html: true,
+				sanitize: false
+			} );
+		const $preview = $( '<a href="#">' ).addClass( 'glyphicon glyphicon-camera' ).clickover(
+			{
+				placement: 'left',
+				'global_close': true,
+				'esc_close': true,
+				trigger: 'click',
+				container: 'body',
+				title: i18n.getMessage( 'wdqs-dialog-examples-preview-result', 'Preview result' ),
+				content: $( '<iframe width="400" height="350" frameBorder="0" src="' +
 							self._previewUrl +	encodeURIComponent( query ) + '">' ),
-					html: true,
-					sanitize: false
-				} )
-				.click( function () {
-					self._track( 'preview' );
-					self._trackStats( 'preview_total' );
-				} );
+				html: true,
+				sanitize: false
+			} )
+			.click( function () {
+				self._track( 'preview' );
+				self._trackStats( 'preview_total' );
+			} );
 
 		$( '.exampleTable' ).scroll( function () {
 			if ( $preview.clickover ) {
@@ -324,7 +324,7 @@ export const QueryExampleDialog = ( function ( $ ) {
 			}
 		} );
 
-		var example = $( '<tr>' );
+		const example = $( '<tr>' );
 		example.append( $( '<td>' ).append( $link ).append( ' ', $edit ) );
 		example.append( $( '<td>' ).addClass( 'exampleIcons' ).append( $preview ) );
 		example.append( $( '<td>' ).addClass( 'exampleIcons' ).append( $source ) );
@@ -338,14 +338,14 @@ export const QueryExampleDialog = ( function ( $ ) {
 	 * @private
 	 */
 	SELF.prototype._filterTable = function () {
-		var filter = this._$element.find( '.tableFilter' ),
-			// FIXME: This crashs when the user enters an invalid regex. e.g. ".**".
-			filterRegex = new RegExp( filter.val(), 'i' );
+		const filter = this._$element.find( '.tableFilter' );
+		// FIXME: This crashs when the user enters an invalid regex. e.g. ".**".
+		const filterRegex = new RegExp( filter.val(), 'i' );
 
-		var tags = this._$element.find( '.tagFilter' ).tags().getTags();
+		const tags = this._$element.find( '.tagFilter' ).tags().getTags();
 
-		var tagFilter = function ( text ) {
-			var matches = true;
+		const tagFilter = function ( text ) {
+			let matches = true;
 			text = text.toLowerCase();
 
 			$.each( tags, function ( key, tag ) {
@@ -358,7 +358,7 @@ export const QueryExampleDialog = ( function ( $ ) {
 		};
 
 		this._$element.find( '.searchable tr' ).hide();
-		var $matchingElements = this._$element.find( '.searchable tr' ).filter( function () {
+		const $matchingElements = this._$element.find( '.searchable tr' ).filter( function () {
 			return filterRegex.test( $( this ).text() ) && tagFilter( $( this ).text() );
 		} );
 

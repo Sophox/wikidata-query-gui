@@ -92,7 +92,7 @@ export const RdfNamespaces = ( function ( $ ) {
 			$.extend( ALL_PREFIXES, prefixes );
 		},
 		getPrefixMap: function ( entityTypes ) {
-			var prefixes = {};
+			const prefixes = {};
 			$.each( RdfNamespaces.ALL_PREFIXES, function ( prefix, url ) {
 				if ( entityTypes[url] ) {
 					prefixes[prefix] = entityTypes[url];

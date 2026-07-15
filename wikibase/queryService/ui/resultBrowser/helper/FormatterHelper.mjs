@@ -5,14 +5,14 @@ import { i18n } from '../../i18n/i18n.mjs';
 export const FormatterHelper = ( function ( $, moment ) {
 	'use strict';
 
-	var COMMONS_FILE_PATH = 'http://commons.wikimedia.org/wiki/special:filepath/',
-		COMMONS_FILE_PATH_MEDIAVIEWER = 'https://commons.wikimedia.org/wiki/File:{FILENAME}',
-		DATATYPE_DATETIME = 'http://www.w3.org/2001/XMLSchema#dateTime',
-		TYPE_URI = 'uri',
-		DATATYPE_STRING = 'http://www.w3.org/2001/XMLSchema#string',
-		DATATYPE_MATHML = 'http://www.w3.org/1998/Math/MathML';
+	const COMMONS_FILE_PATH = 'http://commons.wikimedia.org/wiki/special:filepath/';
+	const COMMONS_FILE_PATH_MEDIAVIEWER = 'https://commons.wikimedia.org/wiki/File:{FILENAME}';
+	const DATATYPE_DATETIME = 'http://www.w3.org/2001/XMLSchema#dateTime';
+	const TYPE_URI = 'uri';
+	const DATATYPE_STRING = 'http://www.w3.org/2001/XMLSchema#string';
+	const DATATYPE_MATHML = 'http://www.w3.org/1998/Math/MathML';
 
-	var NUMBER_TYPES = [
+	const NUMBER_TYPES = [
 		'http://www.w3.org/2001/XMLSchema#double', 'http://www.w3.org/2001/XMLSchema#float',
 		'http://www.w3.org/2001/XMLSchema#decimal', 'http://www.w3.org/2001/XMLSchema#integer',
 		'http://www.w3.org/2001/XMLSchema#long', 'http://www.w3.org/2001/XMLSchema#int',
@@ -76,8 +76,8 @@ export const FormatterHelper = ( function ( $, moment ) {
 	 * @return {jQuery} element
 	 */
 	SELF.prototype.formatRow = function ( row, embed ) {
-		var self = this,
-			$result = $( '<div/>' );
+		const self = this;
+		const $result = $( '<div/>' );
 
 		$.each( row, function ( key, value ) {
 			if ( self._isLabelField( key, row ) || self._isHiddenField( key ) ) {
@@ -119,7 +119,7 @@ export const FormatterHelper = ( function ( $, moment ) {
 	 * @private
 	 */
 	SELF.prototype._getLabel = function ( row, key ) {
-		var field = row[key + 'Label'];
+		const field = row[key + 'Label'];
 		return field && field.value || null;
 	};
 
@@ -132,8 +132,8 @@ export const FormatterHelper = ( function ( $, moment ) {
 	 * @return {jQuery} element
 	 */
 	SELF.prototype.formatValue = function ( data, title, embed ) {
-		var value = data.value,
-			$html = $( '<span>' );
+		const value = data.value;
+		const $html = $( '<span>' );
 
 		if ( !title ) {
 			title = data.dataType || '';
@@ -151,7 +151,13 @@ export const FormatterHelper = ( function ( $, moment ) {
 					return this.formatValue( data, title, embed );
 				}
 
-				var $link = $( '<a>' ).attr( { title: title, href: value, target: '_blank', class: 'item-link', rel: 'noopener' } );
+				const $link = $( '<a>' ).attr( {
+					title: title,
+					href: value,
+					target: '_blank',
+					class: 'item-link',
+					rel: 'noopener'
+				} );
 				$html.append( $link );
 
 				if ( this.isCommonsResource( value ) ) {
@@ -182,7 +188,7 @@ export const FormatterHelper = ( function ( $, moment ) {
 				if ( !title ) {
 					title = i18n.getMessage( 'wdqs-app-result-formatter-title-datetime', 'Raw ISO timestamp' );
 				}
-				var $dateLabel = $( '<span>' ).text( this._formatDate( value ) );
+				const $dateLabel = $( '<span>' ).text( this._formatDate( value ) );
 				$dateLabel.attr( 'title', title + ': ' + value );
 				$html.append( $dateLabel );
 				break;
@@ -203,7 +209,7 @@ export const FormatterHelper = ( function ( $, moment ) {
 
 			// eslint-ignore-line no-fallthrough
 			default:
-				var $label = $( '<span>' ).text( value );
+				const $label = $( '<span>' ).text( value );
 				if ( data['xml:lang'] ) {
 					$label.attr( 'title', title + ': ' + value + '@' + data['xml:lang'] );
 				} else {
@@ -221,18 +227,18 @@ export const FormatterHelper = ( function ( $, moment ) {
 	 * @private
 	 */
 	SELF.prototype._formatDate = function ( dateTime ) {
-		var isBce = false,
-			positiveDate = dateTime.replace( /^(?:-\d+|\+?0+\b)/, function ( year ) {
-				isBce = true;
-				return Math.abs( year ) + 1;
-			} ),
-			moment = this.parseDate( positiveDate ),
-			formatted;
+		let isBce = false;
+		const positiveDate = dateTime.replace( /^(?:-\d+|\+?0+\b)/, function ( year ) {
+			isBce = true;
+			return Math.abs( year ) + 1;
+		} );
+		const moment = this.parseDate( positiveDate );
+		let formatted;
 
 		if ( moment.isValid() ) {
 			formatted = moment.format( 'LL' );
 		} else {
-			var year = positiveDate.replace( /^\+?(\d+).*/, '$1' );
+			const year = positiveDate.replace( /^\+?(\d+).*/, '$1' );
 			formatted = '0000'.slice( year.length ) + year;
 		}
 
@@ -281,7 +287,7 @@ export const FormatterHelper = ( function ( $, moment ) {
 	 * @return {jQuery}
 	 */
 	SELF.prototype.createExploreButton = function ( url ) {
-		var $button = $( '<a>' )
+		const $button = $( '<a>' )
 			.attr( {
 				href: url,
 				title: 'Explore item', // TODO i18n
@@ -312,7 +318,7 @@ export const FormatterHelper = ( function ( $, moment ) {
 	 */
 	SELF.prototype.getCommonsResourceFileName = function ( url ) {
 		// FIXME: Dots in the constant must be escaped before using it as a regex!
-		var regExp = new RegExp( COMMONS_FILE_PATH, 'ig' );
+		const regExp = new RegExp( COMMONS_FILE_PATH, 'ig' );
 
 		return decodeURIComponent( url.replace( regExp, '' ) );
 	};
@@ -354,10 +360,10 @@ export const FormatterHelper = ( function ( $, moment ) {
 	 * @return {jQuery}
 	 */
 	SELF.prototype.createGalleryButton = function ( url, galleryId ) {
-		var fileName = this.getCommonsResourceFileName( url ),
-			thumbnail = this.getCommonsResourceThumbnailUrl( url, 900 );
+		const fileName = this.getCommonsResourceFileName( url );
+		const thumbnail = this.getCommonsResourceThumbnailUrl( url, 900 );
 
-		var $button = $( '<a>' ).attr( {
+		const $button = $( '<a>' ).attr( {
 			title: 'Show Gallery',
 			href: thumbnail,
 			'aria-hidden': 'true',
@@ -378,10 +384,10 @@ export const FormatterHelper = ( function ( $, moment ) {
 	 * @return {string}
 	 */
 	SELF.prototype.abbreviateUri = function ( uri ) {
-		var prefixes = RdfNamespaces.ALL_PREFIXES,
-			ns,
-			length = 0,
-			longestNs;
+		const prefixes = RdfNamespaces.ALL_PREFIXES;
+		let ns;
+		let length = 0;
+		let longestNs;
 
 		for ( ns in prefixes ) {
 			if ( uri.indexOf( prefixes[ns] ) === 0 ) {
@@ -394,9 +400,9 @@ export const FormatterHelper = ( function ( $, moment ) {
 		if ( longestNs ) {
 			return longestNs + ':' + uri.substr( length );
 		} else {
-			var forDisplay;
+			let forDisplay;
 			try {
-				var decoded = decodeURI( uri );
+				const decoded = decodeURI( uri );
 				forDisplay = decoded.replace(
 					/* eslint-disable prefer-regex-literals, es-x/no-regexp-unicode-property-escapes */
 					/*
@@ -433,11 +439,11 @@ export const FormatterHelper = ( function ( $, moment ) {
 	/**
 	 * Handler for explore links
 	 */
-	var offsetCounter = 100;
+	let offsetCounter = 100;
 	SELF.prototype.handleExploreItem = function ( e ) {
-		var $currentDialog = $( '#explorer-dialogs .explorer-dialog' ).clone();
-		var url = $( e.target ).attr( 'href' );
-		var $dialog = $currentDialog.dialog( {
+		const $currentDialog = $( '#explorer-dialogs .explorer-dialog' ).clone();
+		const url = $( e.target ).attr( 'href' );
+		const $dialog = $currentDialog.dialog( {
 			uiLibrary: 'bootstrap',
 			autoOpen: false,
 			maxWidth: window.innerWidth,
@@ -470,10 +476,10 @@ export const FormatterHelper = ( function ( $, moment ) {
 			}
 		} );
 		e.preventDefault();
-		var lang = $.i18n && $.i18n().locale || 'en',
-			query = 'SELECT ?item ?itemLabel WHERE { BIND( <' + url + '> as ?item ).	SERVICE wikibase:label { bd:serviceParam wikibase:language "' + lang + '" } }',
-			embedUrl = 'embed.html#' + encodeURIComponent( '#defaultView:Graph\n' + query );
-		var top = $( window ).scrollTop() + 200;
+		const lang = $.i18n && $.i18n().locale || 'en';
+		const query = 'SELECT ?item ?itemLabel WHERE { BIND( <' + url + '> as ?item ).	SERVICE wikibase:label { bd:serviceParam wikibase:language "' + lang + '" } }';
+		const embedUrl = 'embed.html#' + encodeURIComponent( '#defaultView:Graph\n' + query );
+		const top = $( window ).scrollTop() + 200;
 		$dialog.children( 'div.explorer-body' ).html( $( '<iframe frameBorder="0" scrolling="no"></iframe>' ).attr( 'src', embedUrl ) );
 		$dialog.css( 'left', offsetCounter );
 		$dialog.css( 'top', top );
@@ -578,9 +584,9 @@ export const FormatterHelper = ( function ( $, moment ) {
 	 * @return {Number} luminance of the color, or NaN if the color string is invalid
 	 */
 	SELF.prototype.calculateLuminance = function ( color ) {
-		var r = parseInt( color.substr( 1, 2 ), 16 ) / 255,
-			g = parseInt( color.substr( 3, 2 ), 16 ) / 255,
-			b = parseInt( color.substr( 5, 2 ), 16 ) / 255;
+		let r = parseInt( color.substr( 1, 2 ), 16 ) / 255;
+		let g = parseInt( color.substr( 3, 2 ), 16 ) / 255;
+		let b = parseInt( color.substr( 5, 2 ), 16 ) / 255;
 
 		if ( isFinite( r ) && isFinite( g ) && isFinite( b ) ) {
 			// linearize gamma-corrected sRGB values
@@ -588,7 +594,7 @@ export const FormatterHelper = ( function ( $, moment ) {
 			g = g <= 0.04045 ? g / 12.92 : Math.pow( ( g + 0.055 ) / 1.055, 2.4 );
 			b = b <= 0.04045 ? b / 12.92 : Math.pow( ( b + 0.055 ) / 1.055, 2.4 );
 			// calculate luminance using Rec. 709 coefficients
-			var luminance = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+			const luminance = 0.2126 * r + 0.7152 * g + 0.0722 * b;
 			return luminance;
 		} else {
 			return NaN;

@@ -8,11 +8,11 @@ import { RdfNamespaces } from '../RdfNamespaces.mjs';
 export const App = ( function ( $, window, _, Cookies, moment ) {
 	'use strict';
 
-	var TRACKING_NAMESPACE = 'wikibase.queryService.ui.app.',
-		STATS_TRACKING_NAMESPACE = 'wikibase_queryService_ui_app_',
-		DEFAULT_QUERY = 'SELECT * WHERE {  SERVICE wikibase:label { bd:serviceParam wikibase:language "[AUTO_LANGUAGE],mul,en". } } LIMIT 100';
+	const TRACKING_NAMESPACE = 'wikibase.queryService.ui.app.';
+	const STATS_TRACKING_NAMESPACE = 'wikibase_queryService_ui_app_';
+	const DEFAULT_QUERY = 'SELECT * WHERE {  SERVICE wikibase:label { bd:serviceParam wikibase:language "[AUTO_LANGUAGE],mul,en". } } LIMIT 100';
 
-	var COOKIE_SHOW_QUERY_HELPER = 'query-helper-show';
+	const COOKIE_SHOW_QUERY_HELPER = 'query-helper-show';
 
 	/**
 	 * A ui application for the Wikibase query service
@@ -225,7 +225,7 @@ export const App = ( function ( $, window, _, Cookies, moment ) {
 	 * @private
 	 */
 	SELF.prototype._initApp = function () {
-		var self = this;
+		const self = this;
 
 		$( window ).keydown( function ( e ) {
 			return self._keyboardShortcut( e );
@@ -247,7 +247,7 @@ export const App = ( function ( $, window, _, Cookies, moment ) {
 
 		// render the banner
 		if ( this._banner ) {
-			var bannerContent = $( '<span>' )
+			const bannerContent = $( '<span>' )
 				.attr( 'data-i18n', '[html]' + this._banner.i18nKey )
 				.addClass( this._banner.i18nKey )
 				.html( this._banner.default );
@@ -292,7 +292,7 @@ export const App = ( function ( $, window, _, Cookies, moment ) {
 	 * @private
 	 */
 	SELF.prototype._calculateNavBarWidth = function () {
-		var totalLeftNavBarWidth = 0;
+		let totalLeftNavBarWidth = 0;
 		$( '#left-navbar li' ).each( function () {
 			totalLeftNavBarWidth += $( this ).width();
 		} );
@@ -321,11 +321,11 @@ export const App = ( function ( $, window, _, Cookies, moment ) {
 		}
 
 		// This is to find a fix value, to prevent the following code run repeatingly during resizing because of #right-navbar's left and width's change
-		var languageLeft = $( '#right-navbar' ).position().left + $( '#right-navbar' ).width() - this._languageSelectorDefaultWidth;
+		const languageLeft = $( '#right-navbar' ).position().left + $( '#right-navbar' ).width() - this._languageSelectorDefaultWidth;
 
 		if ( languageLeft < this._maximumWidthBeforeLineBroke ) {
 			for ( const label of this._navbarLabelIDs ) {
-				var targetText = '';
+				let targetText = '';
 				if ( label === '#language-toggle' ) {
 					targetText = '&nbsp;';
 				}
@@ -390,7 +390,7 @@ export const App = ( function ( $, window, _, Cookies, moment ) {
 		}
 
 		/* eslint-disable max-statements-per-line */
-		var keys = {
+		const keys = {
 			'?': function () { $( '#keyboardShortcutHelpModal' ).modal( 'toggle' ); },
 			i: function () { $( '.CodeMirror textarea' ).focus(); },
 			r: function () { $( '#query-result' ).find( 'a.item-link' ).first().focus(); },
@@ -415,13 +415,13 @@ export const App = ( function ( $, window, _, Cookies, moment ) {
 	 * @private
 	 */
 	SELF.prototype._initEditor = function () {
-		var self = this;
+		const self = this;
 
 		this._editor.fromTextArea( this._$element.find( '.queryEditor' )[0] );
 
 		this._editor.registerCallback( 'change', function ( editor, changeObj ) {
 			if ( changeObj.text[0] === ':' ) {
-				var $help = $( '<a target="_blank" rel="noopener" href="https://www.wikidata.org/wiki/Special:MyLanguage/Wikidata:SPARQL_query_service/Wikidata_Query_Help/SPARQL_Editor#Code_Completion">' )
+				const $help = $( '<a target="_blank" rel="noopener" href="https://www.wikidata.org/wiki/Special:MyLanguage/Wikidata:SPARQL_query_service/Wikidata_Query_Help/SPARQL_Editor#Code_Completion">' )
 					.append( $.i18n( 'wdqs-app-footer-help' ) );
 				self._toast( $help, 'wdqs-app-footer-help' );
 			}
@@ -448,7 +448,7 @@ export const App = ( function ( $, window, _, Cookies, moment ) {
 	};
 
 	SELF.prototype._initQueryHelper = function () {
-		var self = this;
+		const self = this;
 
 		if ( !this._queryHelper ) {
 			this._queryHelper = new QueryHelper();
@@ -489,7 +489,7 @@ export const App = ( function ( $, window, _, Cookies, moment ) {
 		} );
 
 		$( '.query-helper-trigger' ).click( function () {
-			var visible = $( '.query-helper' ).is( ':visible' );
+			const visible = $( '.query-helper' ).is( ':visible' );
 			$( '.query-helper' ).toggleClass( 'query-helper-hidden', visible );
 			Cookies.set( COOKIE_SHOW_QUERY_HELPER, !visible );
 			self._updateQueryEditorSize();
@@ -529,8 +529,8 @@ export const App = ( function ( $, window, _, Cookies, moment ) {
 			this._setUnparsable( true );
 			window.console.error( e );
 		}
-		var storedValue = this._editor.getStoredValue();
-		var currentValue = this._editor.getValue();
+		const storedValue = this._editor.getStoredValue();
+		const currentValue = this._editor.getValue();
 		if ( !storedValue || storedValue.toString() === currentValue.toString() ) {
 			// nothing to restore
 			$( '#restore-button' ).addClass( 'disabled' );
@@ -543,14 +543,14 @@ export const App = ( function ( $, window, _, Cookies, moment ) {
 	 * @private
 	 */
 	SELF.prototype._updateQueryHelperMinWidth = function () {
-		var $queryHelper = $( '.query-helper' ),
-			$tables = $queryHelper.find( 'table' ),
-			tableWidth = _.max( _.map(
-				$tables,
-				function ( e ) {
-					return $( e ).width();
-				}
-			) );
+		const $queryHelper = $( '.query-helper' );
+		const $tables = $queryHelper.find( 'table' );
+		const tableWidth = _.max( _.map(
+			$tables,
+			function ( e ) {
+				return $( e ).width();
+			}
+		) );
 		if ( tableWidth > $queryHelper.width() ) {
 			$queryHelper.css(
 				'min-width',
@@ -577,11 +577,11 @@ export const App = ( function ( $, window, _, Cookies, moment ) {
 	 * @private
 	 */
 	SELF.prototype._initRdfNamespaces = function () {
-		var category,
-			select,
-			ns,
-			container = $( '.namespace-shortcuts' ),
-			namespaces = RdfNamespaces.NAMESPACE_SHORTCUTS;
+		let category;
+		let select;
+		let ns;
+		const container = $( '.namespace-shortcuts' );
+		const namespaces = RdfNamespaces.NAMESPACE_SHORTCUTS;
 
 		container.click( function ( e ) {
 			e.stopPropagation();
@@ -620,12 +620,12 @@ export const App = ( function ( $, window, _, Cookies, moment ) {
 	 * @private
 	 */
 	SELF.prototype._initDataUpdated = function () {
-		var self = this,
-			$label = $( '.dataUpdated' );
+		const self = this;
+		const $label = $( '.dataUpdated' );
 
-		var updateDataStatus = function () {
+		const updateDataStatus = function () {
 			self._sparqlApi.queryDataUpdatedTime().done( function ( time, difference ) {
-				var labelClass = 'list-group-item-danger';
+				let labelClass = 'list-group-item-danger';
 				if ( difference <= 60 * 2 ) {
 					labelClass = 'list-group-item-success';
 				} else if ( difference <= 60 * 15 ) {
@@ -643,11 +643,11 @@ export const App = ( function ( $, window, _, Cookies, moment ) {
 		$label.hover( function () {
 			updateDataStatus();
 
-			var e = $( this );
+			const e = $( this );
 			self._sparqlApi.queryDataUpdatedTime().done( function ( time, difference ) {
-				var text = moment.duration( -difference, 'seconds' ).humanize( true ),
-					title = time,
-					badge = '<span class="badge">' + text + '</span>';
+				const text = moment.duration( -difference, 'seconds' ).humanize( true );
+				const title = time;
+				const badge = '<span class="badge">' + text + '</span>';
 
 				$label.attr( 'title', title );
 				e.popover( {
@@ -662,7 +662,7 @@ export const App = ( function ( $, window, _, Cookies, moment ) {
 				} );
 			} );
 		}, function () {
-			var e = $( this );
+			const e = $( this );
 			e.popover( 'destroy' );
 		} );
 	};
@@ -680,17 +680,17 @@ export const App = ( function ( $, window, _, Cookies, moment ) {
 	 * @private
 	 */
 	SELF.prototype._initHandlers = function () {
-		var self = this;
+		const self = this;
 		$( '#query-form' ).submit( $.proxy( this._handleQuerySubmit, this ) );
 		$( '#cancel-button' ).on( 'click', $.proxy( this._handleQueryCancel, this ) );
 		$( '.namespace-shortcuts' ).on( 'change', 'select',
 			$.proxy( this._handleNamespaceSelected, this ) );
 
 		$( '.addPrefixes' ).click( function () {
-			var standardPrefixes = RdfNamespaces.STANDARD_PREFIXES,
-				prefixes = Object.keys( standardPrefixes ).map( function ( x ) {
-					return standardPrefixes[x];
-				} ).join( '\n' );
+			const standardPrefixes = RdfNamespaces.STANDARD_PREFIXES;
+			const prefixes = Object.keys( standardPrefixes ).map( function ( x ) {
+				return standardPrefixes[x];
+			} ).join( '\n' );
 
 			self._editor.prepandValue( prefixes + '\n\n' );
 			self._track( 'buttonClick.addPrefixes' );
@@ -754,7 +754,7 @@ export const App = ( function ( $, window, _, Cookies, moment ) {
 				document.webkitExitFullscreen();
 			}
 		} else {
-			var el = document.documentElement;
+			let el = document.documentElement;
 
 			if ( el.requestFullscreen ) {
 				el.requestFullscreen();
@@ -773,7 +773,7 @@ export const App = ( function ( $, window, _, Cookies, moment ) {
 	 * @private
 	 */
 	SELF.prototype._initPopovers = function () {
-		var self = this;
+		const self = this;
 
 		$( '.shortUrlTrigger.query' ).clickover( {
 			'placement': 'right',
@@ -796,14 +796,14 @@ export const App = ( function ( $, window, _, Cookies, moment ) {
 			'content': function () {
 				self._updateQueryUrl();
 
-				var b = '';
+				let b = '';
 				if ( self._selectedResultBrowser ) {
 					b = '#defaultView:' + self._selectedResultBrowser + '\n';
 					b = encodeURIComponent( b );
 				}
-				var $link = $( '<a>' )
+				const $link = $( '<a>' )
 					.attr( 'href', 'embed.html#' + b + window.location.hash.substring( 1 ) );
-				var $html = $( '<textarea>' ).text(
+				const $html = $( '<textarea>' ).text(
 					'<iframe ' +
 						'style="width: 80vw; height: 50vh; border: none;" ' +
 						'src="' + $link[0].href + '" ' +
@@ -852,7 +852,7 @@ export const App = ( function ( $, window, _, Cookies, moment ) {
 	 * @private
 	 */
 	SELF.prototype._runQuery = function () {
-		var self = this;
+		const self = this;
 
 		$( '#execute-button' ).prop( 'disabled', true );
 		$( '#empty-query-error' ).hide();
@@ -895,9 +895,9 @@ export const App = ( function ( $, window, _, Cookies, moment ) {
 	 * @private
 	 */
 	SELF.prototype._handleNamespaceSelected = function ( e ) {
-		var ns,
-			uri = e.target.value,
-			current = this._editor.getValue();
+		let ns;
+		const uri = e.target.value;
+		const current = this._editor.getValue();
 
 		if ( current.indexOf( '<' + uri + '>' ) === -1 ) {
 			ns = $( e.target ).find( ':selected' ).text();
@@ -916,7 +916,7 @@ export const App = ( function ( $, window, _, Cookies, moment ) {
 			return;
 		}
 
-		var hash = encodeURIComponent( this._editor.getValue() );
+		let hash = encodeURIComponent( this._editor.getValue() );
 		hash = hash.replace( /[!'()*]/g, function ( c ) {
 			return '%' + c.charCodeAt( 0 ).toString( 16 );
 		} );
@@ -934,7 +934,7 @@ export const App = ( function ( $, window, _, Cookies, moment ) {
 	 * @private
 	 */
 	SELF.prototype._updateTitle = function () {
-		var title = this._editor.getValue().match( /#title:(.*)/ );
+		const title = this._editor.getValue().match( /#title:(.*)/ );
 
 		if ( title && title[ 1 ] ) {
 			document.title = title[ 1 ] + ' - ' + this._originalDocumentTitle;
@@ -947,7 +947,7 @@ export const App = ( function ( $, window, _, Cookies, moment ) {
 	 * @private
 	 */
 	SELF.prototype._toast = function ( $el, id ) {
-		var cookie = 'hide-toast-' + id;
+		const cookie = 'hide-toast-' + id;
 		if ( Cookies.get( cookie ) ) {
 			return;
 		}

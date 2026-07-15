@@ -3,7 +3,7 @@ import { AbstractChartResultBrowser } from './AbstractChartResultBrowser.mjs';
 export const MultiDimensionResultBrowser = ( function ( $, d3, window ) {
 	'use strict';
 
-	var TIME_DATATYPE = 'http://www.w3.org/2001/XMLSchema#dateTime';
+	const TIME_DATATYPE = 'http://www.w3.org/2001/XMLSchema#dateTime';
 	/**
 	 * A result browser for multi dimensional data
 	 *
@@ -25,9 +25,9 @@ export const MultiDimensionResultBrowser = ( function ( $, d3, window ) {
 	 * @param {jQuery} $element to draw at
 	 */
 	SELF.prototype.draw = function ( $element ) {
-		var dimensions = {},
-			data = [],
-			f = this._getFormatter();
+		const dimensions = {};
+		const data = [];
+		const f = this._getFormatter();
 
 		this._iterateResult( function ( field, key, row, rowNum ) {
 			if ( !data[rowNum] ) {
@@ -40,7 +40,7 @@ export const MultiDimensionResultBrowser = ( function ( $, d3, window ) {
 			}
 
 			if ( !dimensions[key] ) {
-				var d = {
+				const d = {
 					key: key,
 					description: key,
 					type: 'STRING'
@@ -65,16 +65,16 @@ export const MultiDimensionResultBrowser = ( function ( $, d3, window ) {
 	SELF.prototype._draw = function ( $graph, data, dimensions ) {
 		// source: http://bl.ocks.org/syntagmatic/94be812f8b410ae29ee2
 
-		var margin = {
-				top: 50,
-				right: 80,
-				bottom: 10,
-				left: 100
-			},
-			width = $( window ).width() - ( margin.left + margin.right ),
-			height = $( window ).height() - ( margin.top + margin.bottom );
+		const margin = {
+			top: 50,
+			right: 80,
+			bottom: 10,
+			left: 100
+		};
+		const width = $( window ).width() - ( margin.left + margin.right );
+		const height = $( window ).height() - ( margin.top + margin.bottom );
 
-		var types = {
+		const types = {
 			'NUMBER': {
 				key: 'Number',
 				coerce: function ( d ) {
@@ -114,26 +114,26 @@ export const MultiDimensionResultBrowser = ( function ( $, d3, window ) {
 			this.type = types[this.type];
 		} );
 
-		var x = d3.scale.ordinal().domain( dimensions.map( function ( dim ) {
+		const x = d3.scale.ordinal().domain( dimensions.map( function ( dim ) {
 			return dim.key;
 		} ) ).rangePoints( [ 0, width ] );
 
-		var line = d3.svg.line().defined( function ( d ) {
+		const line = d3.svg.line().defined( function ( d ) {
 			return !isNaN( d[1] );
 		} );
 
-		var yAxis = d3.svg.axis().orient( 'left' );
+		const yAxis = d3.svg.axis().orient( 'left' );
 
-		var svg = d3.select( $graph[0] )
+		const svg = d3.select( $graph[0] )
 			.append( 'svg' ).attr( {
 				width: width + margin.left + margin.right,
 				height: height + margin.top + margin.bottom
 			} )
 			.append( 'g' ).attr( 'transform', 'translate(' + margin.left + ',' + margin.top + ')' );
 
-		var foreground = svg.append( 'g' ).attr( 'class', 'foreground' );
+		const foreground = svg.append( 'g' ).attr( 'class', 'foreground' );
 
-		var axes = svg.selectAll( '.axis' ).data( dimensions ).enter().append( 'g' ).attr( 'class',
+		const axes = svg.selectAll( '.axis' ).data( dimensions ).enter().append( 'g' ).attr( 'class',
 			'axis' ).attr( 'transform', function ( d ) {
 			return 'translate(' + x( d.key ) + ')';
 		} );
@@ -158,12 +158,12 @@ export const MultiDimensionResultBrowser = ( function ( $, d3, window ) {
 
 		// Handles a brush event, toggling the display of foreground lines.
 		function brush() {
-			var actives = dimensions.filter( function ( p ) {
-					return !p.brush.empty();
-				} ),
-				extents = actives.map( function ( p ) {
-					return p.brush.extent();
-				} );
+			const actives = dimensions.filter( function ( p ) {
+				return !p.brush.empty();
+			} );
+			const extents = actives.map( function ( p ) {
+				return p.brush.extent();
+			} );
 
 			d3.selectAll( '.foreground path' ).style( 'display', function ( d ) {
 				if ( actives.every( function ( dim, i ) {
@@ -203,7 +203,7 @@ export const MultiDimensionResultBrowser = ( function ( $, d3, window ) {
 			} );
 
 		axes.append( 'g' ).attr( 'class', 'axis' ).each( function ( d ) {
-			var renderAxis = ( d.axis && d.axis.scale( d.scale ) ) // custom axis
+			const renderAxis = ( d.axis && d.axis.scale( d.scale ) ) // custom axis
 				|| yAxis.scale( d.scale ); // default axis
 			d3.select( this ).call( renderAxis );
 		} ).append( 'text' ).attr( 'class', 'title' ).attr( 'text-anchor', 'start' ).text(

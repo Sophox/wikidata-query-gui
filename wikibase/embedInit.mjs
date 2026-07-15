@@ -31,7 +31,7 @@ import { CONFIG } from './config.mjs';
 			document.title = config.brand.title;
 		}
 
-		var toolbarVisibilityTimer;
+		let toolbarVisibilityTimer;
 
 		function initToolbarVisibilityHandler() {
 			$( 'body' ).mousemove( function ( event ) {
@@ -46,27 +46,27 @@ import { CONFIG } from './config.mjs';
 			} );
 		}
 
-		var lang = Cookies.get( 'lang' ) ? Cookies.get( 'lang' ) : config.language,
-			api = new wikibaseQueryServiceApi.Wikibase( config.api.wikibase.uri, lang ),
-			sparqlApi = new wikibaseQueryServiceApi.Sparql( config.api.sparql.uri, lang ),
-			querySamplesApi = new wikibaseQueryServiceApi.QuerySamples(
-				lang,
-				config.api.examples
-			),
-			codeSamplesApi = null,
-			shortenApi = new wikibaseQueryServiceApi.UrlShortener( config.api.urlShortener ),
-			resultView = new ResultView(
-				sparqlApi,
-				querySamplesApi,
-				api,
-				codeSamplesApi,
-				shortenApi,
-				null,
-				config.api['query-builder'].server
-			),
-			query = decodeURIComponent( window.location.hash.substr( 1 ) ),
-			qh = new QueryHelper( api, sparqlApi ),
-			$editor = $( '<div>' );
+		const lang = Cookies.get( 'lang' ) ? Cookies.get( 'lang' ) : config.language;
+		const api = new wikibaseQueryServiceApi.Wikibase( config.api.wikibase.uri, lang );
+		const sparqlApi = new wikibaseQueryServiceApi.Sparql( config.api.sparql.uri, lang );
+		const querySamplesApi = new wikibaseQueryServiceApi.QuerySamples(
+			lang,
+			config.api.examples
+		);
+		const codeSamplesApi = null;
+		const shortenApi = new wikibaseQueryServiceApi.UrlShortener( config.api.urlShortener );
+		const resultView = new ResultView(
+			sparqlApi,
+			querySamplesApi,
+			api,
+			codeSamplesApi,
+			shortenApi,
+			null,
+			config.api['query-builder'].server
+		);
+		let query = decodeURIComponent( window.location.hash.substr( 1 ) );
+		const qh = new QueryHelper( api, sparqlApi );
+		const $editor = $( '<div>' );
 
 		resultView.trackingNamespace = 'wikibase.queryService.ui.embed.';
 		resultView.statsTrackingNamespace = 'wikibase_queryService_ui_embed_';

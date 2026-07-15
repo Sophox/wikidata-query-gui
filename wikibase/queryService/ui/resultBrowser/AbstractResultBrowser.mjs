@@ -108,11 +108,11 @@ export const AbstractResultBrowser = ( function ( $ ) {
 	 * @param {AbstractResultBrowser~resultCallback} cb - called for every column of the resultset
 	 */
 	SELF.prototype._iterateResult = function ( cb ) {
-		var self = this;
+		const self = this;
 
 		$.each( this._result.results.bindings, function ( rowNum, row ) {
 			$.each( self._result.head.vars, function ( rowNum1, key ) {
-				var field = row[key] || null;
+				const field = row[key] || null;
 				self.processVisitors( field, key );
 				cb( field, key, row, rowNum );
 			} );
@@ -168,8 +168,8 @@ export const AbstractResultBrowser = ( function ( $ ) {
 	 * @param {string} columnKey
 	 */
 	SELF.prototype.processVisitors = function ( data, columnKey ) {
-		var self = this,
-			removeVisitors = {};
+		const self = this;
+		const removeVisitors = {};
 
 		if ( this._visitors.length === 0 ) {
 			return;

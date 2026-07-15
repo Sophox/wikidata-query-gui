@@ -3,7 +3,7 @@ import { VariableNames } from '../../../VariableNames.mjs';
 export const Sparql = ( function ( $ ) {
 	'use strict';
 
-	var SPARQL_KEYWORDS = [
+	const SPARQL_KEYWORDS = [
 		'SELECT', 'SELECT * WHERE {\n\n}', 'SELECT (COUNT(*) AS ?count) WHERE {\n\n}',
 		'SELECT ?item ?itemLabel WHERE {\n  SERVICE wikibase:label { bd:serviceParam wikibase:language "[AUTO_LANGUAGE],mul,en". }\n}', 'OPTIONAL', 'OPTIONAL {\n\n}', 'WHERE',
 		'WHERE {\n\n}', 'ORDER', 'ORDER BY', 'DISTINCT', 'SERVICE',
@@ -20,7 +20,7 @@ export const Sparql = ( function ( $ ) {
 		'#TEMPLATE={ "template": { "en": "Textual description of template, referencing ?var" }, "variables": { "?var": { "query": "SELECT ?id WHERE { ?id wdt:P31 wd:Q146. }" } } }'
 	];
 
-	var SPARQL_PREDICATES = [
+	const SPARQL_PREDICATES = [
 		// wikibase:
 		// property predicates
 		'wikibase:rank', 'wikibase:badge', 'wikibase:propertyType', 'wikibase:directClaim',
@@ -75,24 +75,24 @@ export const Sparql = ( function ( $ ) {
 		'dct:language'
 	];
 
-	var SPARQL_CUSTOM_FUNCTIONS = [
+	const SPARQL_CUSTOM_FUNCTIONS = [
 		// wikibase:
 		'wikibase:isSomeValue',
 		'wikibase:decodeUri'
 	];
 
 	// This regex matches all variables, including the ? at the start.
-	var VARNAME = new RegExp( VariableNames.VariablePattern, 'g' );
+	const VARNAME = new RegExp( VariableNames.VariablePattern, 'g' );
 
 	// This regex is used to move back to the beginning of a word.
 	// It matches all characters which are valid in a variable name
 	// plus ?, #, and :, because those are also relevant for autocompletion.
-	var WORD_BEGIN = new RegExp( '[' + VariableNames.ValidCharacters + '?#:]' );
+	const WORD_BEGIN = new RegExp( '[' + VariableNames.ValidCharacters + '?#:]' );
 
 	// This regex is used to move forward to the end of a word.
 	// It matches all characters which are valid in a variable name
 	// plus : because that is also relevant for autocompletion.
-	var WORD_END = new RegExp( '[' + VariableNames.ValidCharacters + ':]' );
+	const WORD_END = new RegExp( '[' + VariableNames.ValidCharacters + ':]' );
 
 	/**
 	 * Code completion for Wikibase entities RDF prefixes in SPARQL completes SPARQL keywords and ?variables
@@ -102,7 +102,7 @@ export const Sparql = ( function ( $ ) {
 	 * @author Jonas Kress
 	 * @constructor
 	 */
-	var SELF = function Sparql() {
+	const SELF = function Sparql() {
 	};
 
 	/**
@@ -111,9 +111,9 @@ export const Sparql = ( function ( $ ) {
 	 * @return {jQuery.Promise} Returns the completion as promise ({list:[], from:, to:})
 	 */
 	SELF.prototype.getHint = function ( editorContent, lineContent, lineNum, cursorPos ) {
-		var currentWord = this._getCurrentWord( lineContent, cursorPos ),
-			hintList = [],
-			deferred = new $.Deferred();
+		const currentWord = this._getCurrentWord( lineContent, cursorPos );
+		let hintList = [];
+		const deferred = new $.Deferred();
 
 		if ( currentWord.word.indexOf( '?' ) === 0 ) {
 			hintList = hintList.concat( this._getVariableHints( currentWord.word, this
@@ -123,7 +123,7 @@ export const Sparql = ( function ( $ ) {
 		hintList = hintList.concat( this._getSPARQLHints( currentWord.word ) );
 
 		if ( hintList.length > 0 ) {
-			var hint = this._getHintCompletion( currentWord, hintList, lineNum );
+			const hint = this._getHintCompletion( currentWord, hintList, lineNum );
 			return deferred.resolve( hint ).promise();
 		}
 
@@ -131,7 +131,7 @@ export const Sparql = ( function ( $ ) {
 	};
 
 	SELF.prototype._getSPARQLHints = function ( term ) {
-		var list = [];
+		const list = [];
 
 		$.each( SPARQL_KEYWORDS, function ( key, keyword ) {
 			if ( keyword.toLowerCase().indexOf( term.toLowerCase() ) >= 0 ) {
@@ -155,7 +155,7 @@ export const Sparql = ( function ( $ ) {
 	};
 
 	SELF.prototype._getDefinedVariables = function ( text ) {
-		var variables = {};
+		const variables = {};
 
 		$.each( text.match( VARNAME ), function ( key, word ) {
 			variables[ word ] = true;
@@ -165,7 +165,7 @@ export const Sparql = ( function ( $ ) {
 	};
 
 	SELF.prototype._getVariableHints = function ( term, variables ) {
-		var list = [];
+		const list = [];
 
 		if ( !term || term === '?' ) {
 			return variables;
@@ -181,7 +181,7 @@ export const Sparql = ( function ( $ ) {
 	};
 
 	SELF.prototype._getHintCompletion = function ( currentWord, list, lineNumber ) {
-		var completion = {
+		const completion = {
 			list: []
 		};
 		completion.from = {
@@ -198,7 +198,7 @@ export const Sparql = ( function ( $ ) {
 	};
 
 	SELF.prototype._getCurrentWord = function ( line, position ) {
-		var pos = position - 1;
+		let pos = position - 1;
 
 		if ( pos < 0 ) {
 			pos = 0;
@@ -210,7 +210,7 @@ export const Sparql = ( function ( $ ) {
 				break;
 			}
 		}
-		var left = pos + 1;
+		const left = pos + 1;
 
 		pos = position;
 		while ( WORD_END.test( line.charAt( pos ) ) ) {
@@ -219,8 +219,8 @@ export const Sparql = ( function ( $ ) {
 				break;
 			}
 		}
-		var right = pos;
-		var word = line.substring( left, right );
+		const right = pos;
+		const word = line.substring( left, right );
 		return {
 			word: word,
 			start: left,

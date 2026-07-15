@@ -8,29 +8,29 @@ export const CoordinateResultBrowser = ( function ( $, L, d3, _, wellknown, wind
 	 * A list of datatypes that contain geo:wktLiteral values conforming with GeoSPARQL.
 	 * @private
 	 */
-	var MAP_DATATYPES = [
+	const MAP_DATATYPES = [
 		'http://www.opengis.net/ont/geosparql#wktLiteral', // used by Wikidata
 		'http://www.openlinksw.com/schemas/virtrdf#Geometry' // used by LinkedGeoData.org
 	];
-	var GLOBE_EARTH = 'http://www.wikidata.org/entity/Q2';
-	var CRS84 = 'http://www.opengis.net/def/crs/OGC/1.3/CRS84';
+	const GLOBE_EARTH = 'http://www.wikidata.org/entity/Q2';
+	const CRS84 = 'http://www.opengis.net/def/crs/OGC/1.3/CRS84';
 	/**
 	 * A list of coordinate reference systems / spatial reference systems
 	 * that refer to Earth and use longitude-latitude axis order.
 	 * @private
 	 */
-	var EARTH_LONGLAT_SYSTEMS = [
+	const EARTH_LONGLAT_SYSTEMS = [
 		GLOBE_EARTH,
 		CRS84
 	];
 
-	var PREFIX_COMMONS_DATA = 'http://commons.wikimedia.org/data/main/';
-	var SUFFIX_COMMONS_MAP = '.map';
+	const PREFIX_COMMONS_DATA = 'http://commons.wikimedia.org/data/main/';
+	const SUFFIX_COMMONS_MAP = '.map';
 
-	var DEFAULT_LAYER_VARIABLES = [ '?layerLabel', '?layer' ];
-	var LAYER_DEFAULT_GROUP = '_LAYER_DEFAULT_GROUP';
+	const DEFAULT_LAYER_VARIABLES = [ '?layerLabel', '?layer' ];
+	const LAYER_DEFAULT_GROUP = '_LAYER_DEFAULT_GROUP';
 
-	var TILE_LAYER = {
+	const TILE_LAYER = {
 		wikimedia: {
 			url: 'https://maps.wikimedia.org/osm-intl/{z}/{x}/{y}{r}.png',
 			options: {
@@ -46,7 +46,7 @@ export const CoordinateResultBrowser = ( function ( $, L, d3, _, wellknown, wind
 		}
 	};
 
-	var ScrollToTopButton = null;
+	let ScrollToTopButton = null;
 
 	/**
 	 * A result browser for long lat coordinates
@@ -61,7 +61,7 @@ export const CoordinateResultBrowser = ( function ( $, L, d3, _, wellknown, wind
 	 */
 	function SELF() {
 		this._markerGroupColors = {};
-		var _getDefaultMarkerGroupColor = d3.scale.category10();
+		const _getDefaultMarkerGroupColor = d3.scale.category10();
 		this._getMarkerGroupColor = function ( group ) {
 			if ( group in this._markerGroupColors ) {
 				return this._markerGroupColors[ group ];
@@ -75,7 +75,7 @@ export const CoordinateResultBrowser = ( function ( $, L, d3, _, wellknown, wind
 			},
 
 			onAdd: function ( map ) {
-				var container = L.DomUtil.create( 'button' );
+				const container = L.DomUtil.create( 'button' );
 				$( container ).addClass( 'btn btn-default wdqs-control-scroll-top' );
 				$( container ).append( $( ' <span class="glyphicon glyphicon-chevron-up"/> ' ) );
 
@@ -135,9 +135,9 @@ export const CoordinateResultBrowser = ( function ( $, L, d3, _, wellknown, wind
 	 * @param {jQuery} $element target element
 	 */
 	SELF.prototype.draw = function ( $element ) {
-		var self = this,
-			container = $( '<div>' ).attr( 'id', 'map' ).height( '100vh' ),
-			interval;
+		const self = this;
+		const container = $( '<div>' ).attr( 'id', 'map' ).height( '100vh' );
+		let interval;
 
 		$element.html( container );
 
@@ -147,11 +147,11 @@ export const CoordinateResultBrowser = ( function ( $, L, d3, _, wellknown, wind
 		}
 		function updateProgress() {
 			if ( self._markerGroupsProgress > 0 && self._markerGroupsProgress < 1 ) {
-				var percent = ( 100 * self._markerGroupsProgress ).toFixed( 2 ),
-					message = i18n.getMessage(
-						'wdqs-result-map-progress',
-						'Loading map data: $1%',
-						[ percent ] );
+				const percent = ( 100 * self._markerGroupsProgress ).toFixed( 2 );
+				const message = i18n.getMessage(
+					'wdqs-result-map-progress',
+					'Loading map data: $1%',
+					[ percent ] );
 				container.html(
 					$( '<div>' )
 						.attr( 'id', 'map-progress' )
@@ -171,10 +171,10 @@ export const CoordinateResultBrowser = ( function ( $, L, d3, _, wellknown, wind
 
 		function drawMap() {
 			clearProgress();
-			var layers = _.compact( self._markerGroups ); // convert object to array
-			var markerClusterOptions = self._getMarkerClusterOptions( layers.length );
+			let layers = _.compact( self._markerGroups ); // convert object to array
+			const markerClusterOptions = self._getMarkerClusterOptions( layers.length );
 			if ( markerClusterOptions ) {
-				var cluster = L.markerClusterGroup( markerClusterOptions );
+				const cluster = L.markerClusterGroup( markerClusterOptions );
 				cluster.addLayers( layers );
 				layers = [ cluster ];
 			}
@@ -204,7 +204,7 @@ export const CoordinateResultBrowser = ( function ( $, L, d3, _, wellknown, wind
 	 * @private
 	 */
 	SELF.prototype._createControls = function () {
-		var self = this;
+		const self = this;
 
 		// zoom control
 		this._map.addControl( L.control.zoomBox( {
@@ -214,9 +214,9 @@ export const CoordinateResultBrowser = ( function ( $, L, d3, _, wellknown, wind
 		this._map.addControl( new ScrollToTopButton() );
 
 		// layers control
-		var numberOfLayers = Object.keys( this._markerGroups ).length;
+		const numberOfLayers = Object.keys( this._markerGroups ).length;
 		if ( numberOfLayers > 1 ) {
-			var control = this._getLayerControl( this._markerGroups ).addTo( this._map );
+			const control = this._getLayerControl( this._markerGroups ).addTo( this._map );
 
 			// update layer control
 			this._map.on( 'overlayadd overlayremove', function ( event ) {
@@ -238,7 +238,7 @@ export const CoordinateResultBrowser = ( function ( $, L, d3, _, wellknown, wind
 		L.control.locate().addTo( this._map );
 
 		// mini map
-		var options = { zoomLevelOffset: -7, toggleDisplay: true };
+		const options = { zoomLevelOffset: -7, toggleDisplay: true };
 		new L.Control.MiniMap( new L.TileLayer( TILE_LAYER.wikimedia.url, TILE_LAYER.wikimedia.url.options ), options ).addTo( this._map );
 	};
 
@@ -246,13 +246,13 @@ export const CoordinateResultBrowser = ( function ( $, L, d3, _, wellknown, wind
 	 * @private
 	 */
 	SELF.prototype._createMarkerZoomResize = function () {
-		var self = this;
+		const self = this;
 
 		if ( this._markerGroups[LAYER_DEFAULT_GROUP].getLayers().length > 1000 ) {
 			return; // disable when to many markers (bad performance)
 		}
 
-		var resize = function () {
+		const resize = function () {
 			self._markerGroups[LAYER_DEFAULT_GROUP].setStyle( {
 				radius: self._getMarkerRadius()
 			} );
@@ -269,7 +269,7 @@ export const CoordinateResultBrowser = ( function ( $, L, d3, _, wellknown, wind
 			return 3;
 		}
 
-		var currentZoom = this._map.getZoom();
+		const currentZoom = this._map.getZoom();
 		return ( currentZoom * ( 1 / 2 ) );
 	};
 
@@ -277,15 +277,15 @@ export const CoordinateResultBrowser = ( function ( $, L, d3, _, wellknown, wind
 	 * @private
 	 */
 	SELF.prototype._getLayerControl = function () {
-		var self = this,
-			layerControls = {},
-			control = '';
+		const self = this;
+		const layerControls = {};
+		let control = '';
 
 		$.each( this._markerGroups, function ( name, markers ) {
 			if ( name === LAYER_DEFAULT_GROUP ) {
 				control = i18n.getMessage( 'wdqs-result-map-layers-all', 'All layers' );
 			} else {
-				var color = self._getMarkerGroupColor( name );
+				const color = self._getMarkerGroupColor( name );
 				control = '<span style="color:' + color + '">&#x2b24;</span> ' + name;
 			}
 
@@ -300,14 +300,14 @@ export const CoordinateResultBrowser = ( function ( $, L, d3, _, wellknown, wind
 	 * @return {$.Promise}
 	 */
 	SELF.prototype._createMarkerGroups = function () {
-		var self = this,
-			promises = [],
-			donePromises = 0,
-			markers = {};
+		const self = this;
+		const promises = [];
+		let donePromises = 0;
+		const markers = {};
 		markers[ LAYER_DEFAULT_GROUP ] = [];
 
 		this._iterateResult( function ( field, key, row ) {
-			var geoJson = self._extractGeoJson( field );
+			const geoJson = self._extractGeoJson( field );
 			if ( geoJson !== null ) {
 				promises.push( $.when( geoJson, row ) );
 			}
@@ -319,20 +319,20 @@ export const CoordinateResultBrowser = ( function ( $, L, d3, _, wellknown, wind
 				self._markerGroupsProgress = donePromises / promises.length;
 				// TODO can the above perhaps be done via deferred.notify / deferred.progress?
 
-				var layer = self._getMarkerGroupsLayer( row );
+				const layer = self._getMarkerGroupsLayer( row );
 				if ( !markers[ layer ] ) {
 					markers[ layer ] = [];
 				}
-				var marker = L.geoJson( geoJson, {
+				const marker = L.geoJson( geoJson, {
 					style: self._getMarkerStyle( layer, row ),
 					pointToLayer: function ( geoJsonPoint, latLon ) {
 						return L.circleMarker( latLon, self._getMarkerStyle( layer, row ) );
 					},
 					onEachFeature: function ( feature, layer ) {
-						var popup = L.popup();
+						const popup = L.popup();
 						layer.bindPopup( popup );
 						layer.on( 'click', function () {
-							var info = self._getItemDescription( row );
+							const info = self._getItemDescription( row );
 							popup.setContent( info[0] );
 						} );
 						// Prevent close button from clearing query - T311892
@@ -350,7 +350,7 @@ export const CoordinateResultBrowser = ( function ( $, L, d3, _, wellknown, wind
 
 		function createMarkers() {
 			if ( Object.keys( markers ).length === 0 ) {
-				var marker = L.marker( [ 0, 0 ] ).bindPopup( 'Nothing found!' ).openPopup();
+				const marker = L.marker( [ 0, 0 ] ).bindPopup( 'Nothing found!' ).openPopup();
 				return { null: L.featureGroup( [ marker ] ) };
 			}
 
@@ -367,11 +367,11 @@ export const CoordinateResultBrowser = ( function ( $, L, d3, _, wellknown, wind
 	 * @private
 	 */
 	SELF.prototype._getMarkerGroupsLayer = function ( row ) {
-		var options = this.getOptions(),
-			columns = options.getColumnNames( 'layer', DEFAULT_LAYER_VARIABLES ),
-			column = columns.find( function ( column ) {
-				return row[column];
-			} );
+		const options = this.getOptions();
+		const columns = options.getColumnNames( 'layer', DEFAULT_LAYER_VARIABLES );
+		const column = columns.find( function ( column ) {
+			return row[column];
+		} );
 
 		return column ? row[column].value : LAYER_DEFAULT_GROUP;
 	};
@@ -382,8 +382,8 @@ export const CoordinateResultBrowser = ( function ( $, L, d3, _, wellknown, wind
 	 * @param {Object} row
 	 */
 	SELF.prototype._getMarkerStyle = function ( group, row ) {
-		var color,
-			formatter = this._getFormatter();
+		let color;
+		const formatter = this._getFormatter();
 
 		if ( 'rgb' in row && formatter.isColor( row.rgb ) ) {
 			color = formatter.getColorForHtml( row.rgb );
@@ -410,9 +410,9 @@ export const CoordinateResultBrowser = ( function ( $, L, d3, _, wellknown, wind
 	 * @param {L.markerClusterGroup} cluster
 	 */
 	SELF.prototype._getMarkerIcon = function ( cluster ) {
-		var options = cluster.getAllChildMarkers()[0].options;
-		var diameter = 2 * ( 1 + options.radius );
-		var html = '<div style="' +
+		const options = cluster.getAllChildMarkers()[0].options;
+		const diameter = 2 * ( 1 + options.radius );
+		const html = '<div style="' +
 			'background-color: ' + options.color +
 			'; border-radius: 100%' +
 			'; width: ' + diameter + 'px' +
@@ -430,7 +430,7 @@ export const CoordinateResultBrowser = ( function ( $, L, d3, _, wellknown, wind
 	 * @param {number} numLayers
 	 */
 	SELF.prototype._getMarkerClusterOptions = function ( numLayers ) {
-		var markerClusterOptions = this.getOptions().get( 'markercluster', numLayers === 1 );
+		const markerClusterOptions = this.getOptions().get( 'markercluster', numLayers === 1 );
 		if ( !markerClusterOptions ) {
 			return false;
 		}
@@ -467,7 +467,7 @@ export const CoordinateResultBrowser = ( function ( $, L, d3, _, wellknown, wind
 	 * @return {?{ crs: string, wkt: string }}
 	 */
 	SELF.prototype._splitWktLiteral = function ( literal ) {
-		var match = literal.match( /(<([^>]*)> +)?(.*)/ ); // only U+0020 spaces as separator, not other whitespace, according to GeoSPARQL, Req 10
+		const match = literal.match( /(<([^>]*)> +)?(.*)/ ); // only U+0020 spaces as separator, not other whitespace, according to GeoSPARQL, Req 10
 
 		if ( match ) {
 			return { crs: match[2] || CRS84, wkt: match[3] };
@@ -528,7 +528,7 @@ export const CoordinateResultBrowser = ( function ( $, L, d3, _, wellknown, wind
 	 * @return {?$.Promise} GeoJSON
 	 */
 	SELF.prototype._extractGeoJsonWktLiteral = function ( literal ) {
-		var split = this._splitWktLiteral( literal );
+		const split = this._splitWktLiteral( literal );
 		if ( !split ) {
 			return null;
 		}
@@ -549,8 +549,8 @@ export const CoordinateResultBrowser = ( function ( $, L, d3, _, wellknown, wind
 	 */
 	SELF.prototype._extractGeoJsonCommonsMap = function ( url ) {
 		// rewrite data URL to API because the data URL doesn’t support CORS at all
-		var titleURI = url.match( /^http:\/\/commons.wikimedia.org\/data\/main\/(.*)$/ )[1],
-			title = decodeURIComponent( titleURI );
+		const titleURI = url.match( /^http:\/\/commons.wikimedia.org\/data\/main\/(.*)$/ )[1];
+		let title = decodeURIComponent( titleURI );
 		title = title.replace( /\+/g, ' ' ); // TODO workaround for T178184, remove when possible
 		return $.getJSON(
 			'https://commons.wikimedia.org/w/api.php',
@@ -564,7 +564,7 @@ export const CoordinateResultBrowser = ( function ( $, L, d3, _, wellknown, wind
 				maxage: 3600 // cache for one hour
 			}
 		).then( function ( response ) {
-			var pageId, content;
+			let pageId, content;
 			for ( pageId in response.query.pages ) {
 				content = response.query.pages[ pageId ].revisions[ 0 ][ '*' ];
 				return JSON.parse( content ).data;
@@ -576,7 +576,7 @@ export const CoordinateResultBrowser = ( function ( $, L, d3, _, wellknown, wind
 	 * @private
 	 */
 	SELF.prototype._getItemDescription = function ( row ) {
-		var $result = $( '<div/>' ).append( this._getFormatter().formatRow( row, true ) );
+		const $result = $( '<div/>' ).append( this._getFormatter().formatRow( row, true ) );
 
 		return $result;
 	};
@@ -585,7 +585,7 @@ export const CoordinateResultBrowser = ( function ( $, L, d3, _, wellknown, wind
 	 * @private
 	 */
 	SELF.prototype._setTileLayer = function () {
-		var layer = TILE_LAYER.osm;
+		let layer = TILE_LAYER.osm;
 
 		if ( window.location.host === 'query.wikidata.org' ||
 				window.location.host === 'localhost' ||

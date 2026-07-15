@@ -25,8 +25,8 @@ export const AbstractChartResultBrowser = ( function ( $, window ) {
 	 * @return {string[]}
 	 */
 	SELF.prototype._getLabelColumns = function () {
-		var self = this,
-			row = self._getRows()[0];
+		const self = this;
+		const row = self._getRows()[0];
 
 		return self._getColumns().filter( function ( column ) {
 			return self._getFormatter().isLabel( row[column] );
@@ -40,8 +40,8 @@ export const AbstractChartResultBrowser = ( function ( $, window ) {
 	 * @return {number[]}
 	 */
 	SELF.prototype._getNumberColumns = function () {
-		var self = this,
-			rows = self._getRows();
+		const self = this;
+		const rows = self._getRows();
 
 		return self._getColumns().filter( function ( column ) {
 			return rows.some( function ( row ) {

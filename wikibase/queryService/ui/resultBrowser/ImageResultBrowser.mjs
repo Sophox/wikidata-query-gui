@@ -73,7 +73,7 @@ export const ImageResultBrowser = ( function ( $, _ ) {
 	 * @param {jQuery} $element to draw at
 	 */
 	SELF.prototype.draw = function ( $element ) {
-		var self = this;
+		const self = this;
 		// Queue which must be cleared
 		this._queue.splice( 0, this._queue.length );
 		this._grid = ( $( '<div class="img-grid">' ).html( '<div class="item-row hidden-row">' ) );
@@ -95,9 +95,9 @@ export const ImageResultBrowser = ( function ( $, _ ) {
 	 * calculate the width of an elment without content
 	 */
 	SELF.prototype._calculateBaseWidth = function () {
-		var baseWidth = 0,
-			components = [ 'margin-left', 'margin-right', 'padding-left', 'padding-right' ],
-			$element = $( '<div class="item hidden">' );
+		let baseWidth = 0;
+		const components = [ 'margin-left', 'margin-right', 'padding-left', 'padding-right' ];
+		const $element = $( '<div class="item hidden">' );
 
 		this._grid.append( $element );
 		for ( const component of components ) {
@@ -112,7 +112,7 @@ export const ImageResultBrowser = ( function ( $, _ ) {
 	 * initiate lazy loading
 	 */
 	SELF.prototype._lazyLoad = function () {
-		var self = this;
+		const self = this;
 
 		$( window ).off( 'scroll.resultBrowser' );
 		$( window ).off( 'resize.resultBrowser' );
@@ -137,9 +137,9 @@ export const ImageResultBrowser = ( function ( $, _ ) {
 	 * show the last row even if it's not full
 	 */
 	SELF.prototype._showFinalRow = function ( hidden ) {
-		var $row = $( '.item-row' ).last(),
-			$items = $row.find( '.item' ),
-			calculatedDimensions = { height: 0, widths: [] };
+		const $row = $( '.item-row' ).last();
+		const $items = $row.find( '.item' );
+		const calculatedDimensions = { height: 0, widths: [] };
 
 		if ( $row.children().length ) {
 			calculatedDimensions.height = this._heightThreshold;
@@ -156,14 +156,14 @@ export const ImageResultBrowser = ( function ( $, _ ) {
 	 * load the next block of 8 images to allow for parallel loading
 	 */
 	SELF.prototype._loadNextChunk = function () {
-		var self = this,
-			preloadNum = 8,
-			items = this._queue.splice( 0, preloadNum ),
-			itemsLoaded = [ $.when() ];
+		const self = this;
+		const preloadNum = 8;
+		const items = this._queue.splice( 0, preloadNum );
+		const itemsLoaded = [ $.when() ];
 
 		items.forEach( function ( item, i ) {
-			var previousItem = itemsLoaded[i],
-				currentItem = $.when( self._preloadItem( item ), previousItem );
+			const previousItem = itemsLoaded[i];
+			const currentItem = $.when( self._preloadItem( item ), previousItem );
 
 			itemsLoaded.push( currentItem );
 			currentItem.done( function ( item ) {
@@ -178,7 +178,7 @@ export const ImageResultBrowser = ( function ( $, _ ) {
 	 * return the distance from the final row of loaded imaged to the bottom of the window
 	 */
 	SELF.prototype._getPosFromTop = function () {
-		var lastRow = $( '.item-row' ).last();
+		const lastRow = $( '.item-row' ).last();
 		return lastRow.offset().top - $( window ).scrollTop();
 	};
 
@@ -186,16 +186,16 @@ export const ImageResultBrowser = ( function ( $, _ ) {
 	 * calculate the dimensions of items wthin a row
 	 */
 	SELF.prototype._calculateDimensions = function ( $row ) {
-		var $items = $row.find( '.item' ),
-			fixedWidth = this._fixedItemWidth * $items.length,
-			totalWidth = this._gridWidth - fixedWidth - 0.1, // Detract 0.1px to fix Firefox's grid problems (T273198)
-			aspectRatioSum = 0,
-			productSum = 0,
-			calculatedDimensions = { height: 0, widths: [] };
+		const $items = $row.find( '.item' );
+		const fixedWidth = this._fixedItemWidth * $items.length;
+		const totalWidth = this._gridWidth - fixedWidth - 0.1; // Detract 0.1px to fix Firefox's grid problems (T273198)
+		let aspectRatioSum = 0;
+		let productSum = 0;
+		const calculatedDimensions = { height: 0, widths: [] };
 
 		$items.each( function () {
-			var aspectRatio = $( this ).data( 'aspectRatio' ),
-				fixedHeight = $( this ).data( 'fixedHeight' );
+			const aspectRatio = $( this ).data( 'aspectRatio' );
+			const fixedHeight = $( this ).data( 'fixedHeight' );
 
 			aspectRatioSum += aspectRatio;
 			productSum += aspectRatio * fixedHeight;
@@ -203,7 +203,7 @@ export const ImageResultBrowser = ( function ( $, _ ) {
 
 		calculatedDimensions.height = ( totalWidth + productSum ) / aspectRatioSum;
 		calculatedDimensions.widths = $items.map( function () {
-			var width = $( this ).data( 'aspectRatio' ) * ( calculatedDimensions.height - $( this ).data( 'fixedHeight' ) );
+			const width = $( this ).data( 'aspectRatio' ) * ( calculatedDimensions.height - $( this ).data( 'fixedHeight' ) );
 			return Math.trunc( width * 100 ) / 100;
 		} ).toArray();
 		return calculatedDimensions;
@@ -213,8 +213,8 @@ export const ImageResultBrowser = ( function ( $, _ ) {
 	 * lay out the page again
 	 */
 	SELF.prototype._layoutPage = function () {
-		var self = this,
-			$items = $( '.item' );
+		const self = this;
+		const $items = $( '.item' );
 
 		this._gridWidth = this._grid.width();
 		$( '.item' ).unwrap();
@@ -234,7 +234,7 @@ export const ImageResultBrowser = ( function ( $, _ ) {
 	 * append an item to the final row and calls a function to recalculate the dimensions of that row
 	 */
 	SELF.prototype._appendItem = function ( $item, hidden ) {
-		var $currentRow = $( '.item-row' ).last();
+		const $currentRow = $( '.item-row' ).last();
 		$currentRow.append( $item );
 		this._layOutRow( $currentRow, hidden );
 	};
@@ -243,19 +243,19 @@ export const ImageResultBrowser = ( function ( $, _ ) {
 	 * return a promise which resolves with the item when the image is loaded
 	 */
 	SELF.prototype._preloadItem = function ( itemData ) {
-		var self = this,
-			itemLoaded = $.Deferred(),
-			url = this._getThumbnail( itemData.url, 1024 ),
-			fileName = this._getFormatter().getCommonsResourceFileName( url ),
-			item = this._getItem( this._getThumbnail( url ), this._getThumbnail( url, 1024 ), fileName, itemData ),
-			fixedHeight = this._lineHeight * item.find( '.summary' )[ 0 ].childElementCount,
-			img = item.find( '.item-img' );
+		const self = this;
+		const itemLoaded = $.Deferred();
+		const url = this._getThumbnail( itemData.url, 1024 );
+		const fileName = this._getFormatter().getCommonsResourceFileName( url );
+		const item = this._getItem( this._getThumbnail( url ), this._getThumbnail( url, 1024 ), fileName, itemData );
+		const fixedHeight = this._lineHeight * item.find( '.summary' )[ 0 ].childElementCount;
+		const img = item.find( '.item-img' );
 
 		img[ 0 ].onerror = function () {
 			img.attr( 'src', 'https://upload.wikimedia.org/wikipedia/commons/a/ac/No_image_available.svg' );
 		};
 		img[ 0 ].onload = function () {
-			var aspectRatio = ( this.naturalWidth / this.naturalHeight );
+			const aspectRatio = ( this.naturalWidth / this.naturalHeight );
 			itemLoaded.resolveWith( self, item.data( 'aspectRatio', aspectRatio ) );
 		};
 		item.data( 'fixedHeight', fixedHeight );
@@ -268,7 +268,7 @@ export const ImageResultBrowser = ( function ( $, _ ) {
 	 * lay out the passed row
 	 */
 	SELF.prototype._layOutRow = function ( $currentRow, hidden ) {
-		var calculatedDimensions = this._calculateDimensions( $currentRow );
+		const calculatedDimensions = this._calculateDimensions( $currentRow );
 
 		if ( calculatedDimensions.height < this._heightThreshold || Math.min( calculatedDimensions.widths ) < this._widthThreshold ) {
 			this._setDimensions( $currentRow, calculatedDimensions, hidden );
@@ -280,7 +280,7 @@ export const ImageResultBrowser = ( function ( $, _ ) {
 	 * set the dimensions of items within a row
 	 */
 	SELF.prototype._setDimensions = function ( $currentRow, calculatedDimensions, hidden ) {
-		var $items = $currentRow.find( '.item' );
+		const $items = $currentRow.find( '.item' );
 
 		$items.width( function ( index ) {
 			return calculatedDimensions.widths[ index ];
@@ -294,11 +294,11 @@ export const ImageResultBrowser = ( function ( $, _ ) {
 	 * @private
 	 */
 	SELF.prototype._getItem = function ( thumbnailUrl, url, title, row ) {
-		var $image = $( '<a>' )
-				.click( this._getFormatter().handleCommonResourceItem )
-				.attr( { href: url, 'data-gallery': 'g', 'data-title': title } )
-				.append( $( '<img class="item-img" >' ) ),
-			$summary = this._getFormatter().formatRow( row ).addClass( 'summary' );
+		const $image = $( '<a>' )
+			.click( this._getFormatter().handleCommonResourceItem )
+			.attr( { href: url, 'data-gallery': 'g', 'data-title': title } )
+			.append( $( '<img class="item-img" >' ) );
+		const $summary = this._getFormatter().formatRow( row ).addClass( 'summary' );
 
 		return $( '<div class="item">' ).append( $image, $summary );
 	};

@@ -4,10 +4,10 @@ import { i18n } from '../../ui/i18n/i18n.mjs';
 export const SelectorBox = ( function ( $ ) {
 	'use strict';
 
-	var SPARQL_TIMEOUT = 4 * 1000;
+	const SPARQL_TIMEOUT = 4 * 1000;
 
 	/* jshint multistr: true */
-	var SPARQL_QUERY = {
+	const SPARQL_QUERY = {
 		item: {
 			suggest: // Find items that are used with a specifc property
 					'SELECT ?id ?label ?description WHERE {\
@@ -23,7 +23,7 @@ export const SelectorBox = ( function ( $ ) {
 					}\
 					LIMIT 100',
 			genericSuggest: function () { // Find items that are most often used with the first selected item of the current query
-				var popularItemsTemplate =// Find items that have topic's main template
+				const popularItemsTemplate =// Find items that have topic's main template
 						'SELECT ?id ?label ?description WHERE {\
 						hint:Query hint:optimizer "None".\
 							{\
@@ -40,7 +40,7 @@ export const SelectorBox = ( function ( $ ) {
 					return popularItemsTemplate;
 				}
 
-				var template = '{PREFIXES}\n\
+				const template = '{PREFIXES}\n\
 						SELECT ?id ?label ?description ?property (?count as ?rank) WITH {\n\
 							{QUERY}\n\
 						} AS %query WITH {\n\
@@ -66,13 +66,13 @@ export const SelectorBox = ( function ( $ ) {
 								?id rdfs:label ?label; schema:description ?description.\n\
 							}\n\
 						}\n\
-						ORDER BY DESC(?count)',
-					variable = this._query.getBoundVariables().shift() || this._query.getTripleVariables().shift(),
-					query = this._query.clone().setLimit( 1000 )
-						.removeService( 'http://wikiba.se/ontology#label' )
-						.addVariable( variable )
-						.getQueryString(),
-					prefixes = query.match( /.*\bPREFIX\b(.*)/gi ).join( '\n' );
+						ORDER BY DESC(?count)';
+				const variable = this._query.getBoundVariables().shift() || this._query.getTripleVariables().shift();
+				let query = this._query.clone().setLimit( 1000 )
+					.removeService( 'http://wikiba.se/ontology#label' )
+					.addVariable( variable )
+					.getQueryString();
+				const prefixes = query.match( /.*\bPREFIX\b(.*)/gi ).join( '\n' );
 
 				query = query.replace( /.*\bPREFIX\b.*/gi, '' );
 				return template.replace( '{QUERY}', query )
@@ -128,7 +128,7 @@ export const SelectorBox = ( function ( $ ) {
 				LIMIT 100',
 			genericSuggest: function () { // Find properties that are most often used with the first selected item of the current query
 
-				var genericTemplate = // Find properties that are most often used with all items
+				const genericTemplate = // Find properties that are most often used with all items
 				'SELECT ?id ?label ?description (?count as ?rank) WITH {\
 					SELECT ?pred (COUNT(?value) AS ?count) WHERE\
 					{\
@@ -149,7 +149,7 @@ export const SelectorBox = ( function ( $ ) {
 					return genericTemplate;
 				}
 
-				var template = '{PREFIXES}\n\
+				const template = '{PREFIXES}\n\
 					SELECT ?id ?label ?description (?count as ?rank) WITH {\n\
 						{QUERY}\n\
 					} AS %query WITH {\n\
@@ -173,14 +173,14 @@ export const SelectorBox = ( function ( $ ) {
 							?id rdfs:label ?label; schema:description ?description.\n\
 						}\n\
 					}\n\
-					ORDER BY DESC(?count)',
-					variable = this._query.getBoundVariables().shift() || this._query.getTripleVariables().shift(),
-					query = this._query.clone()
-						.setLimit( 500 )
-						.removeService( 'http://wikiba.se/ontology#label' )
-						.addVariable( variable )
-						.getQueryString(),
-					prefixes = query.match( /.*\bPREFIX\b(.*)/gi ).join( '\n' );
+					ORDER BY DESC(?count)';
+				const variable = this._query.getBoundVariables().shift() || this._query.getTripleVariables().shift();
+				let query = this._query.clone()
+					.setLimit( 500 )
+					.removeService( 'http://wikiba.se/ontology#label' )
+					.addVariable( variable )
+					.getQueryString();
+				const prefixes = query.match( /.*\bPREFIX\b(.*)/gi ).join( '\n' );
 
 				query = query.replace( /.*\bPREFIX\b.*/gi, '' );
 				return template.replace( '{QUERY}', query )
@@ -311,10 +311,10 @@ export const SelectorBox = ( function ( $ ) {
 	 * @private
 	 */
 	SELF.prototype._createInput = function ( $element, listener, toolbar ) {
-		var $input = $( '<input>' ).attr( 'type', $element.data( 'type' ) ),
-			$close = this._getCloseButton(),
-			$toolbar = this._getToolbar( toolbar, $element ),
-			$content = $( '<div>' ).append( $close, ' ', $input, ' ', $toolbar );
+		const $input = $( '<input>' ).attr( 'type', $element.data( 'type' ) );
+		const $close = this._getCloseButton();
+		const $toolbar = this._getToolbar( toolbar, $element );
+		const $content = $( '<div>' ).append( $close, ' ', $input, ' ', $toolbar );
 
 		$element.clickover( {
 			placement: 'bottom',
@@ -339,11 +339,11 @@ export const SelectorBox = ( function ( $ ) {
 	 * @private
 	 */
 	SELF.prototype._createSelect = function ( $element, triple, listener, toolbar ) {
-		var self = this,
-			$select = this._getSelectBox( $element ),
-			$close = this._getCloseButton(),
-			$toolbar = this._getToolbar( toolbar, $element ),
-			$content = $( '<div>' ).append( $close, ' ', $select, ' ', $toolbar );
+		const self = this;
+		const $select = this._getSelectBox( $element );
+		const $close = this._getCloseButton();
+		const $toolbar = this._getToolbar( toolbar, $element );
+		const $content = $( '<div>' ).append( $close, ' ', $select, ' ', $toolbar );
 
 		if ( $element.children().length === 0 ) {
 			this._createSelectInline( $element, triple, listener );
@@ -375,10 +375,10 @@ export const SelectorBox = ( function ( $ ) {
 
 		$select.change( function ( e ) {
 			if ( listener ) {
-				var id = $select.val(),
-					text = $select.find( 'option:selected' ).text(),
-					data = $element.data( 'items' ),
-					propertyId = data && data[id] && data[id].propertyId || null;
+				const id = $select.val();
+				const text = $select.find( 'option:selected' ).text();
+				const data = $element.data( 'items' );
+				const propertyId = data && data[id] && data[id].propertyId || null;
 
 				if ( propertyId ) {
 					listener( id, text, propertyId );
@@ -397,14 +397,14 @@ export const SelectorBox = ( function ( $ ) {
 	 * @private
 	 */
 	SELF.prototype._suggestPropertyId = function ( id ) {
-		var deferred = $.Deferred(),
-			query = 'SELECT ?id (COUNT(?id) AS ?count) WHERE { { SELECT ?id WHERE {\
+		const deferred = $.Deferred();
+		const query = 'SELECT ?id (COUNT(?id) AS ?count) WHERE { { SELECT ?id WHERE {\
 						?i ?prop wd:{ITEM_ID}.\
 						?id wikibase:directClaim ?prop.\
 						?id rdf:type wikibase:Property.\
 					}\
 					LIMIT 10000 } } GROUP BY ?id ORDER BY DESC(?count) LIMIT 1'
-				.replace( '{ITEM_ID}', id );
+			.replace( '{ITEM_ID}', id );
 
 		this._sparqlApi.query( query, ( SPARQL_TIMEOUT / 2 ) ).done( function ( data ) {
 
@@ -425,16 +425,16 @@ export const SelectorBox = ( function ( $ ) {
 	 * @private
 	 */
 	SELF.prototype._createSelectInline = function ( $element, triple, listener ) {
-		var $select = this._getSelectBox( $element );
+		const $select = this._getSelectBox( $element );
 
 		$element.replaceWith( $select );
 		this._renderSelect2( $select, $element, triple );
 
 		$select.change( function ( e ) {
 			if ( listener ) {
-				var id = $select.val(),
-					data = $element.data( 'items' ),
-					propertyId = data && data[id] && data[id].propertyId || null;
+				const id = $select.val();
+				const data = $element.data( 'items' );
+				const propertyId = data && data[id] && data[id].propertyId || null;
 
 				listener( id, $select.find( 'option:selected' ).text(), propertyId );
 			}
@@ -446,10 +446,10 @@ export const SelectorBox = ( function ( $ ) {
 	 * @private
 	 */
 	SELF.prototype._getSelectBox = function ( $element ) {
-		var id = $element.data( 'id' );
-		var label = $element.text();
+		const id = $element.data( 'id' );
+		const label = $element.text();
 
-		var $select = $( '<select>' );
+		const $select = $( '<select>' );
 		if ( id ) {
 			$select.append( $( '<option>' ).attr( 'value', id ).text( label ) );
 		}
@@ -469,10 +469,10 @@ export const SelectorBox = ( function ( $ ) {
 	 * @private
 	 */
 	SELF.prototype._getToolbar = function ( toolbar, $element ) {
-		var $toolbar = $( '<span>' );
+		const $toolbar = $( '<span>' );
 
 		$.each( toolbar, function ( icon, callback ) {
-			var $link = $( '<a>' ).attr( 'href', '#' );
+			const $link = $( '<a>' ).attr( 'href', '#' );
 			$link.prepend( '<span class="glyphicon glyphicon-' + icon +
 					'" aria-hidden="true"></span>', ' ' );
 
@@ -493,9 +493,9 @@ export const SelectorBox = ( function ( $ ) {
 	 * @private
 	 */
 	SELF.prototype._createLookupService = function ( $element, triple ) {
-		var self = this,
-			type = $element.data( 'type' ),
-			sparql = $element.data( 'sparql' );
+		const self = this;
+		const type = $element.data( 'type' );
+		const sparql = $element.data( 'sparql' );
 
 		return function ( params, success, failure ) {
 			$.when(
@@ -530,7 +530,7 @@ export const SelectorBox = ( function ( $ ) {
 	 * @private
 	 */
 	SELF.prototype._addItemMetaData = function ( $element, items ) {
-		var data = {};
+		const data = {};
 
 		for ( const item of items ) {
 			if ( !data[item.data.id] ) {
@@ -556,8 +556,8 @@ export const SelectorBox = ( function ( $ ) {
 	 * @return {string}
 	 */
 	SELF.prototype._getSparqlTemplate = function ( term, type, triple, sparql ) {
-		var definition = this._getSparqlTemplateDefinition( term, type, triple, sparql ),
-			template = typeof definition === 'function' ? definition.apply( this ) : definition;
+		const definition = this._getSparqlTemplateDefinition( term, type, triple, sparql );
+		let template = typeof definition === 'function' ? definition.apply( this ) : definition;
 
 		if ( sparql ) {
 			template = template.replace( '{SPARQL}', sparql );
@@ -579,7 +579,7 @@ export const SelectorBox = ( function ( $ ) {
 			return SPARQL_QUERY.sparql.suggest;
 		}
 
-		var query = SPARQL_QUERY[ type ];
+		const query = SPARQL_QUERY[ type ];
 		if ( term && term.trim() !== '' ) {
 			if ( !triple ) {
 				return null;
@@ -611,7 +611,7 @@ export const SelectorBox = ( function ( $ ) {
 	 */
 	SELF.prototype._searchEntitiesSparqlCreateQuery = function ( term, type, triple, sparql ) {
 
-		var query = this._getSparqlTemplate( term, type, triple, sparql );
+		let query = this._getSparqlTemplate( term, type, triple, sparql );
 
 		function findFirstStringProperty( predicate ) {
 			if ( typeof predicate === 'string' ) {
@@ -641,17 +641,17 @@ export const SelectorBox = ( function ( $ ) {
 	 * @private
 	 */
 	SELF.prototype._searchEntitiesSparql = function ( term, type, triple, sparql ) {
-		var deferred = $.Deferred();
+		const deferred = $.Deferred();
 
-		var query = this._searchEntitiesSparqlCreateQuery( term, type, triple, sparql );
+		const query = this._searchEntitiesSparqlCreateQuery( term, type, triple, sparql );
 		if ( !query ) {
 			return deferred.resolve( [] ).promise();
 		}
 
 		this._sparqlApi.query( query, SPARQL_TIMEOUT ).done( function ( data ) {
-			var r = data.results.bindings.map( function ( d ) {
-				var id = d.id.value.split( '/' ).pop(),
-					propertyId = d.property && d.property.value.split( '/' ).pop() || null;
+			const r = data.results.bindings.map( function ( d ) {
+				const id = d.id.value.split( '/' ).pop();
+				const propertyId = d.property && d.property.value.split( '/' ).pop() || null;
 				return {
 					id: id,
 					text: d.label.value,
@@ -676,14 +676,14 @@ export const SelectorBox = ( function ( $ ) {
 	 * @private
 	 */
 	SELF.prototype._searchEntities = function ( term, type ) {
-		var deferred = $.Deferred();
+		const deferred = $.Deferred();
 
 		if ( !term || term.trim() === '' ) {
 			return deferred.resolve( [] ).promise();
 		}
 
 		this._api.searchEntities( term, type ).done( function ( data ) {
-			var r = data.search.map( function ( d ) {
+			const r = data.search.map( function ( d ) {
 				return {
 					id: d.id,
 					text: d.label,
@@ -700,24 +700,24 @@ export const SelectorBox = ( function ( $ ) {
 	 * @private
 	 */
 	SELF.prototype._renderSelect2 = function ( $select, $element, triple ) {
-		var formatter = function ( item, li ) {
-				if ( !item.data ) {
-					return item.text;
-				}
+		const formatter = function ( item, li ) {
+			if ( !item.data ) {
+				return item.text;
+			}
 
-				return $( '<span>' )
-					.append(
-						$( '<b>' )
-							.text( item.text + ' (' + item.data.id + ')' ) // TODO parentheses should be i18n-ed
-					)
-					.add( $( '<br>' ) )
-					.add(
-						$( '<small>' )
-							.text( item.data.description )
-					);
+			return $( '<span>' )
+				.append(
+					$( '<b>' )
+						.text( item.text + ' (' + item.data.id + ')' ) // TODO parentheses should be i18n-ed
+				)
+				.add( $( '<br>' ) )
+				.add(
+					$( '<small>' )
+						.text( item.data.description )
+				);
 
-			},
-			transport = this._createLookupService( $element, triple );
+		};
+		const transport = this._createLookupService( $element, triple );
 
 		$select.select2( {
 			width: 'auto',

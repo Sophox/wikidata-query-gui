@@ -8,7 +8,7 @@ export const UrlShortener = ( function ( $ ) {
 	 * The callback should accept URL and return either HTML or a promise,
 	 * which should resolve to the shortened URL.
 	 */
-	var SERVICE_PROVIDERS = {
+	const SERVICE_PROVIDERS = {
 		'tinyurl': function ( url ) {
 			return this._getTinyUrl( url );
 		},
@@ -68,7 +68,7 @@ export const UrlShortener = ( function ( $ ) {
 	SELF.prototype.shorten = function ( url ) {
 		// FIXME: due to the way popover works, this gets called twice
 		// we may want to consider short-term caching maybe, or some kind of debouncing?
-		var urlDiv = 'url-shortener-id-' + $.now();
+		const urlDiv = 'url-shortener-id-' + $.now();
 		$.when( this._service( url ) ).then( function ( resolved ) {
 			$( '#' + urlDiv ).html( resolved );
 		} );
@@ -82,7 +82,7 @@ export const UrlShortener = ( function ( $ ) {
 
 	/** @return {string} HTML */
 	SELF.prototype._getTinyUrl = function ( url ) {
-		var TINYURL_API = '//tinyurl.com/api-create.php?url=';
+		const TINYURL_API = '//tinyurl.com/api-create.php?url=';
 
 		return '<iframe ' +
 			'class="shortUrl" ' +
@@ -94,7 +94,7 @@ export const UrlShortener = ( function ( $ ) {
 
 	/** @return {string} HTML */
 	SELF.prototype._getWikiShort = function ( url, server ) {
-		var deferred = $.Deferred();
+		const deferred = $.Deferred();
 		$.ajax( {
 			'url': 'https://' + server + '/w/api.php',
 			'data': {
@@ -106,14 +106,14 @@ export const UrlShortener = ( function ( $ ) {
 			'dataType': 'json',
 			'method': 'POST'
 		} ).done( function ( data ) {
-			var text, html, $element;
+			let text;
 			if ( data && !data.error && data.shortenurl && data.shortenurl.shorturl ) {
 				text = data.shortenurl.shorturl;
 			} else {
 				text = i18n.getMessage( 'wdqs-app-urlshortener-failed' );
 			}
-			html = '<!DOCTYPE html><meta charset="utf-8"><pre>' + htmlEscape( text ) + '</pre>';
-			$element = $( '<iframe>' ).attr( {
+			const html = '<!DOCTYPE html><meta charset="utf-8"><pre>' + htmlEscape( text ) + '</pre>';
+			const $element = $( '<iframe>' ).attr( {
 				'class': 'shortUrl',
 				'src': 'data:text/html;charset=utf-8,' + encodeURI( html ),
 				'sandbox': ''

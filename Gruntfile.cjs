@@ -3,11 +3,11 @@ module.exports = function ( grunt ) {
 	'use strict';
 	require( 'load-grunt-tasks' )( grunt );
 	grunt.loadNpmTasks( 'grunt-rollup' );
-	var crypto = require( 'crypto' );
-	var fs = require( 'node:fs' );
-	var terser = require( '@rollup/plugin-terser' );
-	var pkg = grunt.file.readJSON( 'package.json' );
-	var buildFolder = 'build';
+	const crypto = require( 'crypto' );
+	const fs = require( 'node:fs' );
+	const terser = require( '@rollup/plugin-terser' );
+	const pkg = grunt.file.readJSON( 'package.json' );
+	const buildFolder = 'build';
 
 	grunt.initConfig( {
 		pkg: pkg,
@@ -306,7 +306,7 @@ module.exports = function ( grunt ) {
 	} );
 
 	grunt.registerTask( 'configDeploy', 'Creates .git-review in build folder', function () {
-		var file = '[gerrit]\nhost=' + pkg.repository.deploy.gerrit + '\n' +
+		const file = '[gerrit]\nhost=' + pkg.repository.deploy.gerrit + '\n' +
 			'port=29418\n' +
 			'project=' + pkg.repository.deploy.repo + '.git\n' +
 			'defaultbranch=' + pkg.repository.deploy.branch + '\n' +
@@ -316,12 +316,12 @@ module.exports = function ( grunt ) {
 	} );
 
 	grunt.registerTask( 'wdio', function () {
-		var done = this.async();
-		var spawn = require( 'child_process' ).spawn;
-		var fs = require( 'node:fs' );
+		const done = this.async();
+		const spawn = require( 'child_process' ).spawn;
+		const fs = require( 'node:fs' );
 
-		var serverLog = fs.openSync( './browser-test-server.log', 'a' );
-		var serverProcess = spawn( 'node_modules/.bin/serve', {
+		const serverLog = fs.openSync( './browser-test-server.log', 'a' );
+		const serverProcess = spawn( 'node_modules/.bin/serve', {
 			stdio: [ process.stdin, serverLog, serverLog ],
 			env: Object.assign( { PORT: 8082 }, process.env )
 		} );
@@ -337,7 +337,7 @@ module.exports = function ( grunt ) {
 			fs.closeSync( serverLog );
 		} );
 
-		var wdioProcess = spawn( 'node_modules/.bin/wdio', [ 'run', 'tests/specs/wdio.conf.cjs' ], {
+		const wdioProcess = spawn( 'node_modules/.bin/wdio', [ 'run', 'tests/specs/wdio.conf.cjs' ], {
 			stdio: [ process.stdin, process.stdout, process.stderr ],
 			env: Object.assign( { MW_SERVER: 'http://localhost:8082', MW_SCRIPT_PATH: '/' }, process.env )
 		} );

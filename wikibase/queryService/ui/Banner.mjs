@@ -1,6 +1,6 @@
 export const Banner = ( function ( $, download, window ) {
 	'use strict';
-	var DISMISSED = 'dismissed';
+	const DISMISSED = 'dismissed';
 	/**
 	 * A banner for WDQS User Research Survey 2021
 	 *
@@ -53,13 +53,13 @@ export const Banner = ( function ( $, download, window ) {
 	 * @private
 	 */
 	SELF.prototype._init = function ( withHelpMessage ) {
-		var isDismissed = localStorage.getItem( this._storageKey ) === DISMISSED;
+		const isDismissed = localStorage.getItem( this._storageKey ) === DISMISSED;
 
 		if ( isDismissed ) {
 			return;
 		}
 
-		var closeButton = $( '<button>' )
+		const closeButton = $( '<button>' )
 			.attr( {
 				class: 'close',
 				type: 'button',
@@ -68,12 +68,12 @@ export const Banner = ( function ( $, download, window ) {
 				this.dismiss();
 			} ).bind( this ) );
 
-		var bannerContent = $( '<div>' ).attr( 'class', 'banner__text' );
-		var message = $( '<span>' ).html( this._content );
+		const bannerContent = $( '<div>' ).attr( 'class', 'banner__text' );
+		const message = $( '<span>' ).html( this._content );
 		bannerContent.prepend( message );
 
 		bannerContent.prepend( '<span class="glyphicon glyphicon-info-sign" aria-hidden="true"></span>' );
-		var banner = $( '<div>' ).attr( 'class', 'banner' ).attr( 'data-key', this._key );
+		const banner = $( '<div>' ).attr( 'class', 'banner' ).attr( 'data-key', this._key );
 		banner.append( bannerContent );
 		banner.append( closeButton );
 

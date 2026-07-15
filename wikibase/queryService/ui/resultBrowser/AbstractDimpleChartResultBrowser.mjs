@@ -78,7 +78,7 @@ export const AbstractDimpleChartResultBrowser = ( function ( $, _, d3, window, d
 	 * @param {jQuery} $element to draw at
 	 */
 	SELF.prototype.draw = function ( $element ) {
-		var self = this;
+		const self = this;
 
 		this._$element = $( '<div>' ).css( { width: '100%', height: '98vh' } );
 		$element.html( this._$element );
@@ -95,9 +95,9 @@ export const AbstractDimpleChartResultBrowser = ( function ( $, _, d3, window, d
 	};
 
 	SELF.prototype._createData = function () {
-		var data = [],
-			rowData = {},
-			prevRow = null;
+		const data = [];
+		let rowData = {};
+		let prevRow = null;
 
 		this._iterateResult( function ( field, key, row ) {
 			if ( prevRow === null ) {
@@ -132,7 +132,7 @@ export const AbstractDimpleChartResultBrowser = ( function ( $, _, d3, window, d
 
 		this._createChartAxis();
 
-		var series = this._chart.addSeries( this._chartSeriesKey, this._getPlotType() );
+		const series = this._chart.addSeries( this._chartSeriesKey, this._getPlotType() );
 		series.addOrderRule( this._chartSeriesKey );
 		series.lineMarkers = true;
 
@@ -148,12 +148,12 @@ export const AbstractDimpleChartResultBrowser = ( function ( $, _, d3, window, d
 	};
 
 	SELF.prototype._createChartAxis = function () {
-		var self = this,
-			row = this._getRows()[0],
-			formatter = this._getFormatter(),
-			chart = this._chart,
-			axis = [ 'y', 'x' ],
-			hasSeriesAxis = false;
+		const self = this;
+		const row = this._getRows()[0];
+		const formatter = this._getFormatter();
+		const chart = this._chart;
+		const axis = [ 'y', 'x' ];
+		let hasSeriesAxis = false;
 
 		$.each( this._getColumns(), function ( i, key ) {
 			if ( axis.length === 0 ) {
@@ -189,8 +189,8 @@ export const AbstractDimpleChartResultBrowser = ( function ( $, _, d3, window, d
 	};
 
 	SELF.prototype._createChartStory = function () {
-		var self = this,
-			story = this._chart.setStoryboard( this._chartStoryKey );
+		const self = this;
+		const story = this._chart.setStoryboard( this._chartStoryKey );
 
 		story.frameDuration = 5 * 1000;
 		this._$element.click( function () {
@@ -206,13 +206,13 @@ export const AbstractDimpleChartResultBrowser = ( function ( $, _, d3, window, d
 	};
 
 	SELF.prototype._createLegendFilter = function () {
-		var self = this,
-			filterValues = dimple.getUniqueValues( this._data, this._chartSeriesKey );
+		const self = this;
+		let filterValues = dimple.getUniqueValues( this._data, this._chartSeriesKey );
 		this._chart.legends = [];
 
 		this._chartLegend.shapes.selectAll( 'rect' ).on( 'click', function ( e ) {
-			var hide = false,
-				newFilters = [];
+			let hide = false;
+			const newFilters = [];
 
 			for ( const field of filterValues ) {
 				if ( field === e.aggField.slice( -1 )[0] ) {
@@ -234,7 +234,7 @@ export const AbstractDimpleChartResultBrowser = ( function ( $, _, d3, window, d
 	};
 
 	SELF.prototype._drawChart = function ( duration, noDataChange ) {
-		var self = this;
+		const self = this;
 
 		this._chart.draw( duration, noDataChange );
 

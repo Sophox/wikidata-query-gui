@@ -17,12 +17,12 @@ export const VariableNames = ( function ( $ ) {
 	// PrefixPattern matches a prefix as defined by PN_PREFIX.
 	// [1] https://www.w3.org/TR/sparql11-query/
 
-	var BASE_LETTERS = 'A-Za-z\u00C0-\u00D6\u00D8-\u00F6\u00F8-\u02FF\u0370-\u037D\u037F-\u1FFF\u200C\u200D\u2070-\u218F\u2C00-\u2FEF\u3001-\uD7FF\uF900-\uFDCF\uFDF0-\uFFFD';
-	var FIRST_LETTER = BASE_LETTERS + '0-9_';
-	var NEXT_LETTERS = FIRST_LETTER + '\u00B7\u0300-\u036F\u203F\u2040';
+	const BASE_LETTERS = 'A-Za-z\u00C0-\u00D6\u00D8-\u00F6\u00F8-\u02FF\u0370-\u037D\u037F-\u1FFF\u200C\u200D\u2070-\u218F\u2C00-\u2FEF\u3001-\uD7FF\uF900-\uFDCF\uFDF0-\uFFFD';
+	const FIRST_LETTER = BASE_LETTERS + '0-9_';
+	const NEXT_LETTERS = FIRST_LETTER + '\u00B7\u0300-\u036F\u203F\u2040';
 	// Regex to match invalid characters
 	// eslint-disable-next-line no-misleading-character-class
-	var InvalidCharactersRegex = new RegExp( '[^' + NEXT_LETTERS + ']', 'g' );
+	const InvalidCharactersRegex = new RegExp( '[^' + NEXT_LETTERS + ']', 'g' );
 
 	return {
 		// Regex pattern for matching a variable

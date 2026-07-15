@@ -5,7 +5,7 @@ import { i18n } from '../i18n/i18n.mjs';
 export const GraphResultBrowser = ( function ( $, vis, window, _ ) {
 	'use strict';
 
-	var GRAPH_OPTIONS = {
+	const GRAPH_OPTIONS = {
 		autoResize: true,
 		physics: {
 			stabilization: {
@@ -31,9 +31,9 @@ export const GraphResultBrowser = ( function ( $, vis, window, _ ) {
 		}
 	};
 
-	var EXPAND_TYPE_INCOMING = 'incoming';
+	const EXPAND_TYPE_INCOMING = 'incoming';
 
-	var EXPAND_TYPE_OUTGOING = 'outgoing';
+	const EXPAND_TYPE_OUTGOING = 'outgoing';
 
 	/**
 	 * A graph result browser
@@ -56,7 +56,7 @@ export const GraphResultBrowser = ( function ( $, vis, window, _ ) {
 	 * @param {jQuery} $element target element
 	 */
 	SELF.prototype.draw = function ( $element ) {
-		var $container = $( '<div>' ).height( '100vh' );
+		let $container = $( '<div>' ).height( '100vh' );
 		// only for embed.html
 		if ( $( '#expand-type-switch' ).length !== 0 ) {
 			$container = $( '<div>' ).height( '100vh' );
@@ -66,8 +66,8 @@ export const GraphResultBrowser = ( function ( $, vis, window, _ ) {
 				off: 'Outgoing'
 			} );
 		}
-		var data = this._getData();
-		var network = new vis.Network( $container[0], data, GRAPH_OPTIONS );
+		const data = this._getData();
+		const network = new vis.Network( $container[0], data, GRAPH_OPTIONS );
 
 		network.on( 'doubleClick', function ( properties ) {
 			if ( properties.nodes.length === 1 ) {
@@ -75,9 +75,9 @@ export const GraphResultBrowser = ( function ( $, vis, window, _ ) {
 			}
 		} );
 
-		var nodeBrowser = new GraphResultBrowserNodeBrowser( data.nodes, data.edges, this.getSparqlApi() );
+		const nodeBrowser = new GraphResultBrowserNodeBrowser( data.nodes, data.edges, this.getSparqlApi() );
 		network.on( 'click', function ( properties ) {
-			var nodeId = properties.nodes[0] || null;
+			const nodeId = properties.nodes[0] || null;
 			if ( $( '#expand-type-switch' ).is( ':checked' ) ) {
 				nodeBrowser.browse( nodeId, EXPAND_TYPE_INCOMING );
 			} else {
@@ -93,7 +93,7 @@ export const GraphResultBrowser = ( function ( $, vis, window, _ ) {
 	 * @private
 	 */
 	SELF.prototype._createToolbar = function ( network ) {
-		var $toolbar = $( '<div id="layout-options">' );
+		const $toolbar = $( '<div id="layout-options">' );
 
 		function setLayout( type ) {
 			if ( type === 'none' ) {
@@ -159,12 +159,12 @@ export const GraphResultBrowser = ( function ( $, vis, window, _ ) {
 	 * @private
 	 */
 	SELF.prototype._getData = function () {
-		var nodes = {},
-			edges = {},
-			rows = [],
-			format = this._getFormatter(),
-			node = {},
-			edge = {};
+		const nodes = {};
+		const edges = {};
+		const rows = [];
+		const format = this._getFormatter();
+		let node = {};
+		let edge = {};
 
 		this._iterateResult( function ( field, key, row, rowIndex ) {
 			if ( !field || !field.value ) {
@@ -172,8 +172,8 @@ export const GraphResultBrowser = ( function ( $, vis, window, _ ) {
 			}
 			if ( format.isEntity( field ) ) {
 				// create node
-				var label = row[key + 'Label'] && row[key + 'Label'].value || field.value,
-					nodeId = field.value;
+				const label = row[key + 'Label'] && row[key + 'Label'].value || field.value;
+				const nodeId = field.value;
 				node = {
 					id: nodeId,
 					label: label,
@@ -209,7 +209,7 @@ export const GraphResultBrowser = ( function ( $, vis, window, _ ) {
 			if ( key === 'rgb' && format.isColor( field ) ) {
 				node.color = format.getColorForHtml( field );
 				if ( node.shape !== 'dot' && node.shape !== 'image' ) {
-					var foreground = format.calculateLuminance( field.value ) <= 0.5 ? '#FFF' : '#000';
+					const foreground = format.calculateLuminance( field.value ) <= 0.5 ? '#FFF' : '#000';
 					node.font = { color: foreground };
 				}
 			}

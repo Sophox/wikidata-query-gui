@@ -50,7 +50,7 @@ export const TooltipRdf = ( function ( CodeMirror, $, _ ) {
 	};
 
 	SELF.prototype._registerHandler = function () {
-		var self = this;
+		const self = this;
 
 		CodeMirror.on( this._editor.getWrapperElement(), 'mouseover', _.debounce( function ( e ) {
 			self._triggerTooltip( e );
@@ -63,26 +63,26 @@ export const TooltipRdf = ( function ( CodeMirror, $, _ ) {
 	};
 
 	SELF.prototype._createTooltip = function ( e ) {
-		var posX = e.clientX,
-			posY = e.clientY + $( window ).scrollTop(),
-			token = this._editor.getTokenAt( this._editor.coordsChar( {
-				left: posX,
-				top: posY
-			} ) ).string;
+		const posX = e.clientX;
+		const posY = e.clientY + $( window ).scrollTop();
+		const token = this._editor.getTokenAt( this._editor.coordsChar( {
+			left: posX,
+			top: posY
+		} ) ).string;
 
 		if ( !token.match( /.+\:(Q|P|L)[0-9]+$/ ) ) {
 			return;
 		}
 
-		var prefixes = this._extractPrefixes( this._editor.doc.getValue() );
-		var prefix = token.split( ':', 1 )[0];
-		var entityId = token.split( ':' ).pop();
+		const prefixes = this._extractPrefixes( this._editor.doc.getValue() );
+		const prefix = token.split( ':', 1 )[0];
+		const entityId = token.split( ':' ).pop();
 
 		if ( !prefixes[prefix] ) {
 			return;
 		}
 
-		var self = this;
+		const self = this;
 		this._tooltipRepository.getTooltipContentForId( entityId ).then( function ( content ) {
 			self._showToolTip( content, {
 				x: posX,
@@ -110,11 +110,11 @@ export const TooltipRdf = ( function ( CodeMirror, $, _ ) {
 	};
 
 	SELF.prototype._extractPrefixes = function ( text ) {
-		var prefixes = this._rdfNamespaces.getPrefixMap( this._rdfNamespaces.ENTITY_TYPES ),
-			lines = text.split( '\n' ),
-			matches;
+		const prefixes = this._rdfNamespaces.getPrefixMap( this._rdfNamespaces.ENTITY_TYPES );
+		const lines = text.split( '\n' );
+		let matches;
 
-		var self = this;
+		const self = this;
 		$.each( lines, function ( index, line ) {
 			// PREFIX wd: <http://www.wikidata.org/entity/>
 			if ( ( matches = line.match( /(PREFIX) (\S+): <([^>]+)>/ ) ) ) {

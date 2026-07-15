@@ -9,16 +9,16 @@ import { VariableNames } from '../../VariableNames.mjs';
 export const QueryHelper = ( function ( $, _ ) {
 	'use strict';
 
-	var FILTER_PREDICATES = {
-			'http://www.w3.org/2000/01/rdf-schema#label': true,
-			'http://schema.org/description': true,
-			'http://www.bigdata.com/queryHints#optimizer': true,
-			'http://www.w3.org/1999/02/22-rdf-syntax-ns#type': true
-		},
-		TABLE_OPTIONS = {
-			formatNoMatches: function () {
-			}
-		};
+	const FILTER_PREDICATES = {
+		'http://www.w3.org/2000/01/rdf-schema#label': true,
+		'http://schema.org/description': true,
+		'http://www.bigdata.com/queryHints#optimizer': true,
+		'http://www.w3.org/1999/02/22-rdf-syntax-ns#type': true
+	};
+	const TABLE_OPTIONS = {
+		formatNoMatches: function () {
+		}
+	};
 
 	/**
 	 * A visual SPARQL editor for the Wikibase query service
@@ -81,7 +81,7 @@ export const QueryHelper = ( function ( $, _ ) {
 	 * @param {string} query SPARQL query string
 	 */
 	SELF.prototype.setQuery = function ( query ) {
-		var prefixes = RdfNamespaces.ALL_PREFIXES;
+		const prefixes = RdfNamespaces.ALL_PREFIXES;
 		this._query.parse( query, prefixes );
 
 		this._selectorBox.setQuery( this._query );
@@ -94,7 +94,7 @@ export const QueryHelper = ( function ( $, _ ) {
 	 */
 	SELF.prototype.getQuery = function () {
 		try {
-			var q = this._query.getQueryString();
+			let q = this._query.getQueryString();
 			q = this._cleanQueryPrefixes( q ).trim();
 			return q.trim();
 		} catch ( e ) {
@@ -108,16 +108,16 @@ export const QueryHelper = ( function ( $, _ ) {
 	 * @private
 	 */
 	SELF.prototype._cleanQueryPrefixes = function ( query ) {
-		var prefixRegex = new RegExp( 'PREFIX (' + VariableNames.PrefixPattern + '): <(.*)>', 'gi' ),
-			m,
-			prefixes = {},
-			cleanQuery = query.replace( prefixRegex, '' ).replace( /\n+/g, '\n' );
+		const prefixRegex = new RegExp( 'PREFIX (' + VariableNames.PrefixPattern + '): <(.*)>', 'gi' );
+		let m;
+		const prefixes = {};
+		let cleanQuery = query.replace( prefixRegex, '' ).replace( /\n+/g, '\n' );
 
 		while ( ( m = prefixRegex.exec( query ) ) ) {
-			var prefix = m[1];
-			var uri = m[2].replace( /[\-\[\]\/\{\}\(\)\*\+\?\.\\\^\$\|]/g, '\\$&' );
+			const prefix = m[1];
+			const uri = m[2].replace( /[\-\[\]\/\{\}\(\)\*\+\?\.\\\^\$\|]/g, '\\$&' );
 
-			var newQuery = cleanQuery.replace( new RegExp( '<' + uri + '([^/>#]+?)>', 'gi' ),
+			const newQuery = cleanQuery.replace( new RegExp( '<' + uri + '([^/>#]+?)>', 'gi' ),
 				prefix + ':$1' );
 
 			if ( cleanQuery !== newQuery ) {
@@ -138,9 +138,9 @@ export const QueryHelper = ( function ( $, _ ) {
 	 * @param {jQuery} $element
 	 */
 	SELF.prototype.draw = function ( $element ) {
-		var template = QueryTemplate.parse( this._query ),
-			self = this,
-			bindings = this._query.getBindings();
+		const template = QueryTemplate.parse( this._query );
+		const self = this;
+		const bindings = this._query.getBindings();
 
 		if ( template !== null ) {
 			try {
@@ -165,9 +165,9 @@ export const QueryHelper = ( function ( $, _ ) {
 
 		this._triples = this._query.getTriples();
 
-		var subqueries = this._query.getSubQueries();
+		const subqueries = this._query.getSubQueries();
 		while ( subqueries.length > 0 ) {
-			var q = subqueries.pop();
+			const q = subqueries.pop();
 			this._triples = this._triples.concat( q.getTriples() );
 			subqueries.concat( q.getSubQueries() );
 		}
@@ -198,15 +198,15 @@ export const QueryHelper = ( function ( $, _ ) {
 	 * @private
 	 */
 	SELF.prototype._getHtml = function () {
-		var self = this,
-			$html = $( '<div>' )
-				.attr( 'class', 'panel-body-sub' ),
-			$findTable = $( '<table>' )
-				.attr( 'class', 'query-helper-data' )
-				.bootstrapTable( TABLE_OPTIONS ),
-			$showTable = $( '<table>' )
-				.attr( 'class', 'query-helper-data' )
-				.bootstrapTable( TABLE_OPTIONS );
+		const self = this;
+		const $html = $( '<div>' )
+			.attr( 'class', 'panel-body-sub' );
+		const $findTable = $( '<table>' )
+			.attr( 'class', 'query-helper-data' )
+			.bootstrapTable( TABLE_OPTIONS );
+		const $showTable = $( '<table>' )
+			.attr( 'class', 'query-helper-data' )
+			.bootstrapTable( TABLE_OPTIONS );
 
 		$.each( this._triples, function ( k, triple ) {
 			if ( self._isNotRelevant( triple.triple ) ) {
@@ -232,17 +232,17 @@ export const QueryHelper = ( function ( $, _ ) {
 	 * @private
 	 */
 	SELF.prototype._getLimitSection = function () {
-		var $limitSection = $( '<div>' )
-				.attr( 'class', 'query-helper-limit-section' ),
-			$limit = $( '<a data-type="number">' )
-				.attr( 'href', '#' )
-				.attr( 'id', 'query-helper-limit' )
-				.data( 'value', this._query.getLimit() )
-				.append( this._i18nSpan( 'wdqs-ve-limit', 'Limit' ) ),
-			$value = $( '<span>' )
-				.text( this._query.getLimit() || '' );
+		const $limitSection = $( '<div>' )
+			.attr( 'class', 'query-helper-limit-section' );
+		const $limit = $( '<a data-type="number">' )
+			.attr( 'href', '#' )
+			.attr( 'id', 'query-helper-limit' )
+			.data( 'value', this._query.getLimit() )
+			.append( this._i18nSpan( 'wdqs-ve-limit', 'Limit' ) );
+		const $value = $( '<span>' )
+			.text( this._query.getLimit() || '' );
 
-		var self = this;
+		const self = this;
 		this._selectorBox.add( $limit, null, function ( value ) {
 			if ( value === '0' ) {
 				value = null;
@@ -285,7 +285,7 @@ export const QueryHelper = ( function ( $, _ ) {
 	 */
 	SELF.prototype._createFindButton = function ( $table ) {
 		// Show link
-		var $button = $( '<a class="btn">' )
+		const $button = $( '<a class="btn">' )
 			.append( this._i18nSpan( 'wdqs-ve-filter', 'Filter' ) )
 			.attr( 'href', '#' ).prepend(
 				'<span class="fa fa-plus" aria-hidden="true"></span>', ' ' )
@@ -295,17 +295,17 @@ export const QueryHelper = ( function ( $, _ ) {
 			.attr( 'data-type', 'item' ).attr( 'data-auto_open', true );
 
 		// SelectorBox
-		var self = this;
+		const self = this;
 		this._selectorBox.add( $button, null, function ( id, name, propertyId ) {
-			var entity = 'http://www.wikidata.org/entity/' + id;// FIXME technical debt
+			const entity = 'http://www.wikidata.org/entity/' + id;// FIXME technical debt
 
-			var variable = self._query.getBoundVariables().shift();
+			let variable = self._query.getBoundVariables().shift();
 			if ( !variable ) {
 				variable = VariableNames.makeVariableName( name );
 			}
 
-			var prop = 'http://www.wikidata.org/prop/direct/' + ( propertyId || 'P31' );// FIXME technical debt
-			var triple = self._query.addTriple( variable, prop, entity, false );
+			const prop = 'http://www.wikidata.org/prop/direct/' + ( propertyId || 'P31' );// FIXME technical debt
+			const triple = self._query.addTriple( variable, prop, entity, false );
 			if ( !self._query.hasVariable( variable ) ) {
 				self._query.addVariable( variable );
 			}
@@ -327,7 +327,7 @@ export const QueryHelper = ( function ( $, _ ) {
 	 */
 	SELF.prototype._createShowButton = function ( $table ) {
 		// Show link
-		var $button = $( '<a class="btn">' )
+		const $button = $( '<a class="btn">' )
 			.append( this._i18nSpan( 'wdqs-ve-show', 'Show' ) )
 			.attr( 'href', '#' ).prepend(
 				'<span class="fa fa-plus" aria-hidden="true"></span>', ' ' )
@@ -337,14 +337,14 @@ export const QueryHelper = ( function ( $, _ ) {
 			.attr( 'data-type', 'property' ).attr( 'data-auto_open', true );
 
 		// SelectorBox
-		var self = this;
+		const self = this;
 		this._selectorBox.add( $button, null, function ( id, name ) {
-			var prop = 'http://www.wikidata.org/prop/direct/' + id;// FIXME technical debt
+			const prop = 'http://www.wikidata.org/prop/direct/' + id;// FIXME technical debt
 
-			var subject = self._query.getBoundVariables().shift() || '?item';
-			var variable2 = VariableNames.makeVariableName( name );
+			const subject = self._query.getBoundVariables().shift() || '?item';
+			const variable2 = VariableNames.makeVariableName( name );
 
-			var triple = self._query.addTriple( subject, prop, variable2, true );
+			const triple = self._query.addTriple( subject, prop, variable2, true );
 			self._query.addVariable( variable2 );
 
 			self._addLabelVariableAfterItemColumn( prop.split( '/' ).pop(), triple );
@@ -363,7 +363,7 @@ export const QueryHelper = ( function ( $, _ ) {
 	 * @private
 	 */
 	SELF.prototype._addLabelVariableAfterItemColumn = function ( propertyId, triple ) {
-		var self = this;
+		const self = this;
 
 		this._api.getDataType( propertyId ).done( function ( type ) {
 			if ( type === 'wikibase-item' ) {
@@ -394,7 +394,7 @@ export const QueryHelper = ( function ( $, _ ) {
 	 * @private
 	 */
 	SELF.prototype._isInShowSection = function ( triple ) {
-		var bindings = this._query.getBindings();
+		const bindings = this._query.getBindings();
 
 		// Must match ?value wdt:Pxx ?item
 		if ( this._isVariable( triple.subject ) && this._isVariable( triple.object ) &&
@@ -409,9 +409,9 @@ export const QueryHelper = ( function ( $, _ ) {
 	 * @private
 	 */
 	SELF.prototype._getTripleHtml = function ( triple ) {
-		var self = this,
-			$triple = $( '<tr>' ),
-			bindings = this._query.getBindings();
+		const self = this;
+		const $triple = $( '<tr>' );
+		const bindings = this._query.getBindings();
 
 		$.each( triple.triple, function ( k, entity ) {
 			if ( self._isVariable( entity ) && bindings[entity] &&
@@ -442,15 +442,15 @@ export const QueryHelper = ( function ( $, _ ) {
 	 * @private
 	 */
 	SELF.prototype._getTripleHtmlToolbar = function ( $triple, triple ) {
-		var self = this;
+		const self = this;
 
-		var $delete = $( '<a href="#">' ).addClass( 'fa fa-trash-o' ).click( function () {
-			var variables = _.compact( triple.triple ).filter( function ( v ) {
-					return typeof v === 'string' && v.startsWith( '?' );
-				} ),
-				variablesLabels = variables.map( function ( v ) {
-					return v + 'Label';
-				} );
+		const $delete = $( '<a href="#">' ).addClass( 'fa fa-trash-o' ).click( function () {
+			const variables = _.compact( triple.triple ).filter( function ( v ) {
+				return typeof v === 'string' && v.startsWith( '?' );
+			} );
+			const variablesLabels = variables.map( function ( v ) {
+				return v + 'Label';
+			} );
 
 			triple.remove();
 			$triple.remove();
@@ -464,7 +464,7 @@ export const QueryHelper = ( function ( $, _ ) {
 			title: i18n.getMessage( 'wdqs-ve-remove-row-title' )
 		} );
 
-		var $label = $( '<a href="#">' ).addClass( 'fa fa-tag' ).click( function () {
+		const $label = $( '<a href="#">' ).addClass( 'fa fa-tag' ).click( function () {
 			self._addLabelVariable( triple );
 			if ( self._changeListener ) {
 				self._changeListener( self );
@@ -505,9 +505,9 @@ export const QueryHelper = ( function ( $, _ ) {
 	 * @private
 	 */
 	SELF.prototype._isSimpleQuery = function () {
-		var boundVariables = {};
+		const boundVariables = {};
 
-		var self = this;
+		const self = this;
 		$.each( this._triples, function ( k, t ) {
 			// Must match ?value wdt:Pxx ?item
 			if ( self._isVariable( t.triple.subject ) &&
@@ -523,8 +523,8 @@ export const QueryHelper = ( function ( $, _ ) {
 	 * @private
 	 */
 	SELF.prototype._getTripleEntityPathHtml = function ( path, triple ) {
-		var self = this,
-			$path = $( '<span>' );
+		const self = this;
+		const $path = $( '<span>' );
 		$.each( path.items, function ( k, v ) {
 			if ( v.type && v.type === 'path' ) {
 				$path.append( self._getTripleEntityPathHtml( v, triple ) );
@@ -532,17 +532,17 @@ export const QueryHelper = ( function ( $, _ ) {
 			}
 
 			if ( k > 0 && path.pathType === '/' ) {
-				var or = i18n.getMessage( 'wdqs-ve-or', 'or' ),
-					subtype = i18n.getMessage( 'wdqs-ve-subtype', 'subtype' );
+				const or = i18n.getMessage( 'wdqs-ve-or', 'or' );
+				const subtype = i18n.getMessage( 'wdqs-ve-subtype', 'subtype' );
 				$path.append( ' ' + or + ' ' + subtype + ' ' );
 			}
 			if ( path.pathType === '*' ) {
-				var any = i18n.getMessage( 'wdqs-ve-any', 'any' );
+				const any = i18n.getMessage( 'wdqs-ve-any', 'any' );
 				$path.append( ' ' + any + ' ' );
 			}
 
 			// FIXME: Do not fake triple here
-			var newTriple = path.items.reduce( function ( o, v, i ) {
+			let newTriple = path.items.reduce( function ( o, v, i ) {
 				o[i] = v;
 				return o;
 			}, {} );
@@ -560,11 +560,11 @@ export const QueryHelper = ( function ( $, _ ) {
 	 * @private
 	 */
 	SELF.prototype._getTripleEntityHtml = function ( entity, triple, key ) {
-		var self = this,
-			$label = $( '<span>' );
+		const self = this;
+		const $label = $( '<span>' );
 
 		this._getLabel( entity ).done( function ( label, id, description, type ) {
-			var $link = $( '<a>' )
+			const $link = $( '<a>' )
 				.text( label )
 				.attr( { 'data-id': id, 'data-type': type, href: '#' } )
 				.appendTo( $label );
@@ -580,7 +580,7 @@ export const QueryHelper = ( function ( $, _ ) {
 
 			// TODO: refactor method
 			self._selectorBox.add( $link, triple.triple, function ( selectedId ) {
-				var newEntity = entity.replace( new RegExp( id + '$' ), '' ) + selectedId;// TODO: technical debt
+				const newEntity = entity.replace( new RegExp( id + '$' ), '' ) + selectedId;// TODO: technical debt
 
 				$label.replaceWith( self._getTripleEntityHtml( newEntity, triple, key ) );
 
@@ -607,19 +607,19 @@ export const QueryHelper = ( function ( $, _ ) {
 	 * @private
 	 */
 	SELF.prototype._getLabel = function ( url ) {
-		var deferred = $.Deferred();
+		const deferred = $.Deferred();
 
-		var entity = url.match( /(Q|P)([0-9]+)/ );// TODO: make use of Rdf namespaces
+		const entity = url.match( /(Q|P)([0-9]+)/ );// TODO: make use of Rdf namespaces
 		if ( !entity ) {
 			return deferred.reject().promise();
 		}
 
-		var type = {
+		let type = {
 			P: 'property',
 			Q: 'item'
 		};
 		type = type[entity[1]];
-		var term = entity[0];
+		const term = entity[0];
 
 		this._api.searchEntities( term, type ).done( function ( data ) {
 			$.each( data.search, function ( key, value ) {

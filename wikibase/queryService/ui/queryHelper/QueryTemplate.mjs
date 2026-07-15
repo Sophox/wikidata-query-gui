@@ -38,9 +38,8 @@ export const QueryTemplate = ( function ( $ ) {
 	 * @return {?QueryTemplate}
 	 */
 	SELF.parse = function ( query ) {
-		var templateComment = query.getCommentContent( 'TEMPLATE=' ),
-			templateJson,
-			template;
+		const templateComment = query.getCommentContent( 'TEMPLATE=' );
+		let templateJson;
 
 		if ( !templateComment ) {
 			return null;
@@ -51,7 +50,7 @@ export const QueryTemplate = ( function ( $ ) {
 			return null;
 		}
 
-		template = new SELF();
+		const template = new SELF();
 		template._definition = templateJson;
 		template._fragments = SELF._getQueryTemplateFragments( templateJson );
 
@@ -68,7 +67,7 @@ export const QueryTemplate = ( function ( $ ) {
 	 * @return {string}
 	 */
 	SELF._getQueryTemplateText = function ( definition, languageCode, fallbacksPerLanguage, finalFallback ) {
-		var texts, fallbacks, index, fallback;
+		let index, fallback;
 
 		if ( [ 'string', 'object' ].indexOf( typeof definition.template ) === -1 ) {
 			throw new Error( 'unsupported template type, should be single string or map from language code to string' );
@@ -78,13 +77,13 @@ export const QueryTemplate = ( function ( $ ) {
 			return definition.template;
 		}
 
-		texts = definition.template;
+		const texts = definition.template;
 
 		if ( languageCode in texts ) {
 			return texts[languageCode];
 		}
 
-		fallbacks = fallbacksPerLanguage && fallbacksPerLanguage[languageCode] || {};
+		const fallbacks = fallbacksPerLanguage && fallbacksPerLanguage[languageCode] || {};
 		for ( index in fallbacks ) {
 			fallback = fallbacks[index];
 			if ( fallback in texts ) {
@@ -117,24 +116,24 @@ export const QueryTemplate = ( function ( $ ) {
 	SELF._getQueryTemplateFragments = function ( definition ) {
 		// TODO inject language and update it in the
 		// languageSelector.setChangeListener() callback from init.js
-		var languageCode = $.i18n && $.i18n().locale || 'en',
-			fallbacksPerLanguage = $.i18n && $.i18n.fallbacks,
-			finalFallback = $.i18n && $.i18n().options.fallbackLocale,
-			text = this._getQueryTemplateText( definition, languageCode, fallbacksPerLanguage, finalFallback ),
-			fragments = [ text ],
-			variable,
-			newFragments;
+		const languageCode = $.i18n && $.i18n().locale || 'en';
+		const fallbacksPerLanguage = $.i18n && $.i18n.fallbacks;
+		const finalFallback = $.i18n && $.i18n().options.fallbackLocale;
+		const text = this._getQueryTemplateText( definition, languageCode, fallbacksPerLanguage, finalFallback );
+		let fragments = [ text ];
+		let variable;
+		let newFragments;
 
 		if ( text.match( /\0/ ) ) {
 			throw new Error( 'query template must not contain null bytes' );
 		}
 
 		function splitFragment( fragment ) {
-			var textFragments = fragment
+			const textFragments = fragment
 				.replace( new RegExp( '\\' + variable, 'g' ), '\0' )
 				.split( '\0' );
 			newFragments.push( textFragments[0] );
-			for ( var i = 1; i < textFragments.length; i++ ) {
+			for ( let i = 1; i < textFragments.length; i++ ) {
 				newFragments.push( variable );
 				newFragments.push( textFragments[ i ] );
 			}
@@ -160,12 +159,12 @@ export const QueryTemplate = ( function ( $ ) {
 	 * @return {jQuery}
 	 */
 	SELF._buildTemplate = function ( fragments, variables ) {
-		var template = $( '<span>' );
+		const template = $( '<span>' );
 
 		template.append( document.createTextNode( fragments[ 0 ] ) );
-		for ( var i = 1; i < fragments.length; i += 2 ) {
-			var variable = fragments[ i ],
-				$variable = $( '<span>' ).text( variable );
+		for ( let i = 1; i < fragments.length; i += 2 ) {
+			const variable = fragments[ i ];
+			const $variable = $( '<span>' ).text( variable );
 			if ( !( variable in variables ) ) {
 				variables[variable] = [];
 			}
@@ -190,13 +189,13 @@ export const QueryTemplate = ( function ( $ ) {
 
 		this._template = SELF._buildTemplate( this._fragments, this._variables );
 
-		var self = this;
+		const self = this;
 
 		$.each( this._definition.variables, function ( variable, variableDefinition ) {
 			getLabel( variable ).done( function ( label, id, description, type ) {
 				$.each( self._variables[ variable ], function ( index, $variable ) {
 					$variable.text( '' );
-					var $link = $( '<a>' ).text( label ).attr( {
+					const $link = $( '<a>' ).text( label ).attr( {
 						'data-id': id,
 						'data-type': type,
 						href: '#'
@@ -207,8 +206,8 @@ export const QueryTemplate = ( function ( $ ) {
 					}
 
 					selectorBox.add( $link, null, function ( selectedId, name ) {
-						for ( var j in self._variables[ variable ] ) {
-							var $variable = self._variables[ variable ][ j ];
+						for ( const j in self._variables[ variable ] ) {
+							const $variable = self._variables[ variable ][ j ];
 							$variable.find( 'a[data-id="' + id + '"]' )
 								.attr( 'data-id', selectedId )
 								.text( name );

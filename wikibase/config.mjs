@@ -3,7 +3,7 @@ export const CONFIG = ( function ( window, $ ) {
 	'use strict';
 
 	function getUserLanguage() {
-		var lang = ( navigator.languages && navigator.languages[0] ) ||
+		const lang = ( navigator.languages && navigator.languages[0] ) ||
 			navigator.language ||
 			navigator.userLanguage;
 
@@ -14,10 +14,10 @@ export const CONFIG = ( function ( window, $ ) {
 		return null;
 	}
 
-	var presets = {
+	const presets = {
 		language: getUserLanguage() || 'en',
 		i18nLoad: function ( lang ) {
-			var loadFallbackLang = null;
+			let loadFallbackLang = null;
 			if ( lang !== this.language ) {
 				// load default language as fallback language
 				loadFallbackLang = $.i18n().load( 'i18n', this.language );
@@ -29,7 +29,7 @@ export const CONFIG = ( function ( window, $ ) {
 		}
 	};
 
-	var hostname = window.location.hostname.toLowerCase();
+	const hostname = window.location.hostname.toLowerCase();
 
 	if ( hostname === '' || hostname === 'localhost' || hostname === '127.0.0.1' ) {
 		// Override for local debugging
@@ -41,8 +41,9 @@ export const CONFIG = ( function ( window, $ ) {
 		};
 	}
 
-	var deferred = $.Deferred(),
-		defaultConfig, customConfig;
+	let deferred = $.Deferred();
+	let defaultConfig;
+	let customConfig;
 
 	function getEffectiveConfig() {
 		return $.extend( true, {}, presets, defaultConfig, customConfig );

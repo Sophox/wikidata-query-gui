@@ -12,9 +12,9 @@ export const CodeSamples = ( function ( $ ) {
 	 * @constructor
 	 */
 	function SELF( endpoint, root, index ) {
-		var self = this;
+		const self = this;
 		if ( endpoint.startsWith( '/' ) ) {
-			var origin;
+			let origin;
 			if ( window.location.origin ) {
 				origin = window.location.origin;
 			} else {
@@ -47,9 +47,9 @@ export const CodeSamples = ( function ( $ ) {
 			PHP: {
 				escape: function ( query ) {
 					// try nowdoc first
-					var identifiers = [ 'SPARQL', 'QUERY', 'EOF' ];
-					for ( var index in identifiers ) {
-						var identifier = identifiers[ index ];
+					const identifiers = [ 'SPARQL', 'QUERY', 'EOF' ];
+					for ( const index in identifiers ) {
+						const identifier = identifiers[ index ];
 						if ( !( new RegExp( '^' + identifier + '$', 'm' ).test( query ) ) ) {
 							return '<<< \'' + identifier + '\'\n'
 								+ query + '\n'
@@ -58,7 +58,7 @@ export const CodeSamples = ( function ( $ ) {
 					}
 
 					// fall back to double quoted
-					var escapedQuery = query
+					const escapedQuery = query
 						.replace( /\\/g, '\\\\' )
 						.replace( /"/g, '\\"' )
 						.replace( /\$/g, '\\$' )
@@ -68,11 +68,12 @@ export const CodeSamples = ( function ( $ ) {
 			},
 			'JavaScript (jQuery)': {
 				escape: function ( query ) {
-					var code = '';
-					var lines = query.split( '\n' );
-					for ( var index in lines ) {
-						var line = lines[ index ];
-						var escapedLine = line
+					let code = '';
+					const lines = query.split( '\n' );
+					let index;
+					for ( index in lines ) {
+						const line = lines[ index ];
+						const escapedLine = line
 							.replace( /\\/g, '\\\\' )
 							.replace( /"/g, '\\"' );
 						if ( index > 0 ) {
@@ -89,7 +90,7 @@ export const CodeSamples = ( function ( $ ) {
 			},
 			'JavaScript (modern)': {
 				escape: function ( query ) {
-					var escapedQuery = query
+					const escapedQuery = query
 						.replace( /\\/g, '\\\\' )
 						.replace( /`/g, '\\`' )
 						.replace( /\$/g, '\\$' );
@@ -99,11 +100,12 @@ export const CodeSamples = ( function ( $ ) {
 			},
 			Java: {
 				escape: function ( query ) {
-					var code = '';
-					var lines = query.split( '\n' );
-					for ( var index in lines ) {
-						var line = lines[ index ];
-						var escapedLine = line
+					let code = '';
+					const lines = query.split( '\n' );
+					let index;
+					for ( index in lines ) {
+						const line = lines[ index ];
+						const escapedLine = line
 							.replace( /\\/g, '\\\\' )
 							.replace( /"/g, '\\"' );
 						if ( index > 0 ) {
@@ -119,13 +121,13 @@ export const CodeSamples = ( function ( $ ) {
 			},
 			Perl: {
 				escape: function ( query ) {
-					var escapedQuery = query.replace( /#.*\n/g, '' );
+					const escapedQuery = query.replace( /#.*\n/g, '' );
 					return '<<\'_SPARQL_QUERY_\';\n' + escapedQuery + '\n_SPARQL_QUERY_';
 				}
 			},
 			Python: {
 				escape: function ( query ) {
-					var escapedQuery = query
+					const escapedQuery = query
 						.replace( /\\/g, '\\\\' )
 						.replace( /"""/g, '""\\"' );
 					return '"""' + escapedQuery + '"""';
@@ -139,9 +141,9 @@ export const CodeSamples = ( function ( $ ) {
 			Ruby: {
 				escape: function ( query ) {
 					// try heredoc first
-					var identifiers = [ 'SPARQL', 'QUERY', 'EOF' ];
-					for ( var index in identifiers ) {
-						var identifier = identifiers[ index ];
+					const identifiers = [ 'SPARQL', 'QUERY', 'EOF' ];
+					for ( const index in identifiers ) {
+						const identifier = identifiers[ index ];
 						if ( !( new RegExp( '^' + identifier + '$', 'm' ).test( query ) ) ) {
 							return '<<\'' + identifier + '\'.chop\n' // .chop removes the trailing newline
 								+ query + '\n'
@@ -150,7 +152,7 @@ export const CodeSamples = ( function ( $ ) {
 					}
 
 					// fall back to double quoted
-					var escapedQuery = query
+					const escapedQuery = query
 						.replace( /\\/g, '\\\\' )
 						.replace( /"/g, '\\"' )
 						.replace( /#/g, '\\#' )
@@ -160,7 +162,7 @@ export const CodeSamples = ( function ( $ ) {
 			},
 			R: {
 				escape: function ( query ) {
-					var escapedQuery = query
+					const escapedQuery = query
 						.replace( /\\/g, '\\\\' )
 						.replace( /'/g, '\\\'' )
 						.replace( /\n/g, '\\n' );
@@ -170,7 +172,7 @@ export const CodeSamples = ( function ( $ ) {
 			},
 			Matlab: {
 				escape: function ( query ) {
-					var escapedQuery = query
+					const escapedQuery = query
 						.replace( /\\/g, '\\\\' )
 						.replace( /'/g, '\'\'' )
 						.replace( /\n/g, '\\n' );
@@ -180,7 +182,7 @@ export const CodeSamples = ( function ( $ ) {
 			},
 			listeria: {
 				escape: function ( query ) {
-					var escapedQuery = query
+					const escapedQuery = query
 						.replace( /\|/g, '{{!}}' )
 						.replace( /}}/g, '} }' ); // TODO try to exactly preserve query
 					return escapedQuery;
@@ -203,10 +205,10 @@ export const CodeSamples = ( function ( $ ) {
 	 * ({ code: string, mimetype: string })
 	 */
 	SELF.prototype.getExamples = function ( currentQuery ) {
-		var self = this,
-			deferred = new $.Deferred(),
-			data = {},
-			loadFiles = [];
+		const self = this;
+		const deferred = new $.Deferred();
+		const data = {};
+		const loadFiles = [];
 
 		$.each( this._languages, function ( name, language ) {
 			data[name] = {
@@ -214,7 +216,7 @@ export const CodeSamples = ( function ( $ ) {
 					language.mimetype :
 					'text/x-' + name.toLowerCase()
 			};
-			var query = currentQuery;
+			let query = currentQuery;
 			if ( 'escape' in language ) {
 				query = language.escape( query );
 			}

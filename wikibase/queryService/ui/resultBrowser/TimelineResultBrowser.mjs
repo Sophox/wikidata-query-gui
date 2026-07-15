@@ -3,7 +3,7 @@ import { AbstractResultBrowser } from './AbstractResultBrowser.mjs';
 export const TimelineResultBrowser = ( function ( $, vis, window, _ ) {
 	'use strict';
 
-	var TIMELINE_OPTIONS = {
+	const TIMELINE_OPTIONS = {
 		minHeight: '400px',
 		orientation: {
 			axis: 'both',
@@ -34,9 +34,9 @@ export const TimelineResultBrowser = ( function ( $, vis, window, _ ) {
 	 * @param {jQuery} $element target element
 	 */
 	SELF.prototype.draw = function ( $element ) {
-		var $container = $( '<div>' );
+		const $container = $( '<div>' );
 
-		var timeline = new vis.Timeline( $container[0], this._getItems(), TIMELINE_OPTIONS );
+		const timeline = new vis.Timeline( $container[0], this._getItems(), TIMELINE_OPTIONS );
 		// copy width to min-width for T163984 hack
 		timeline.on(
 			'changed',
@@ -45,7 +45,7 @@ export const TimelineResultBrowser = ( function ( $, vis, window, _ ) {
 					.find( '.vis-item.vis-range' )
 					.each(
 						function () {
-							var $this = $( this );
+							const $this = $( this );
 							/*
 							 * First unset the min-width, so that $this.css( 'width' ) below returns the original width calculated by the timeline.
 							 * Otherwise, repeated calls of this function would only ever increase the min-width, but never decrease it:
@@ -70,8 +70,8 @@ export const TimelineResultBrowser = ( function ( $, vis, window, _ ) {
 	 * @private
 	 */
 	SELF.prototype._getItems = function () {
-		var self = this,
-			items = [];
+		const self = this;
+		const items = [];
 
 		this._iterateResult( function ( field, key, row, rowIndex ) {
 			if ( self._getFormatter().isDateTime( field ) ) {
@@ -82,7 +82,7 @@ export const TimelineResultBrowser = ( function ( $, vis, window, _ ) {
 						start: self._getFormatter().parseDate( field.value )
 					};
 				} else { // create time span with start and end date
-					var dates = [];
+					const dates = [];
 					dates.push( self._getFormatter().parseDate( field.value ) );
 					if ( items[rowIndex].start ) {
 						dates.push( items[rowIndex].start );
@@ -108,7 +108,7 @@ export const TimelineResultBrowser = ( function ( $, vis, window, _ ) {
 	 * @private
 	 */
 	SELF.prototype._getHtml = function ( row ) {
-		var $result = $( '<div/>' ).append( this._getFormatter().formatRow( row, true ) );
+		const $result = $( '<div/>' ).append( this._getFormatter().formatRow( row, true ) );
 
 		return $result;
 	};
@@ -117,7 +117,7 @@ export const TimelineResultBrowser = ( function ( $, vis, window, _ ) {
 	 * @private
 	 */
 	SELF.prototype._createToolbar = function ( timeline ) {
-		var $toolbar = $( '<div style="margin-top: -35px; text-align: center;">' );
+		const $toolbar = $( '<div style="margin-top: -35px; text-align: center;">' );
 
 		$( '<a class="btn btn-default">' ).click( $.proxy( timeline.redraw, timeline ) ).append(
 			'<span class="glyphicon glyphicon-resize-vertical" aria-hidden="true"></span>' )
@@ -127,8 +127,8 @@ export const TimelineResultBrowser = ( function ( $, vis, window, _ ) {
 			.appendTo( $toolbar );
 
 		function zoom( percentage ) {
-			var range = timeline.getWindow(),
-				interval = range.end - range.start;
+			const range = timeline.getWindow();
+			const interval = range.end - range.start;
 
 			timeline.setWindow( {
 				start: range.start.valueOf() - interval * percentage,
