@@ -54,7 +54,7 @@ export const UrlShortener = ( function ( $ ) {
 
 	/**
 	 * Service provider chosen by config.
-	 * @type {function}
+	 * @property {Function}
 	 * @private
 	 */
 	SELF.prototype._service = null;

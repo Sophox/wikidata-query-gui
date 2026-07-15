@@ -23,7 +23,7 @@ export const QuerySamples = ( function ( $ ) {
 	}
 
 	/**
-	 * @type {string}
+	 * @property {string}
 	 * @private
 	 */
 	SELF.prototype._language = null;

@@ -81,7 +81,6 @@ export const Editor = ( function ( $, CodeMirror ) {
 
 	/**
 	 * @property {CodeMirror}
-	 * @type CodeMirror
 	 * @private
 	 */
 	SELF.prototype._editor = null;
