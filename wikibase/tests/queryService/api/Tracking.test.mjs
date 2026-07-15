@@ -9,27 +9,27 @@ import { Tracking } from '../../../queryService/api/Tracking.mjs';
 		} );
 
 		QUnit.test( 'prepends metric name with mediawiki prefix to comply with Stats service requirements', function ( assert ) {
-			const ajaxSpy = sinon.spy( $, 'ajax' );
+			const ajaxStub = sinon.stub( $, 'ajax' );
 			const trackingApi = new Tracking();
 
 			try {
 				trackingApi.trackStats( 'wikibase_queryService_ui_app_init_total', 1, 'c', {} );
 			} finally {} // eslint-disable-line no-empty
 
-			assert.ok( ajaxSpy.called );
-			assert.ok( ajaxSpy.calledWith( { url: 'https://www.wikidata.org/beacon/stats?mediawiki_wikibase_queryService_ui_app_init_total:1|c' } ) );
+			assert.ok( ajaxStub.called );
+			assert.ok( ajaxStub.calledWith( { url: 'https://www.wikidata.org/beacon/stats?mediawiki_wikibase_queryService_ui_app_init_total:1|c' } ) );
 		} );
 
 		QUnit.test( 'given a metric name already has mediawiki prefix, does not add it double', function ( assert ) {
-			const ajaxSpy = sinon.spy( $, 'ajax' );
+			const ajaxStub = sinon.stub( $, 'ajax' );
 			const trackingApi = new Tracking();
 
 			try {
 				trackingApi.trackStats( 'mediawiki_wikibase_queryService_ui_app_init_total', 1, 'c', {} );
 			} finally {} // eslint-disable-line no-empty
 
-			assert.ok( ajaxSpy.called );
-			assert.ok( ajaxSpy.calledWith( { url: 'https://www.wikidata.org/beacon/stats?mediawiki_wikibase_queryService_ui_app_init_total:1|c' } ) );
+			assert.ok( ajaxStub.called );
+			assert.ok( ajaxStub.calledWith( { url: 'https://www.wikidata.org/beacon/stats?mediawiki_wikibase_queryService_ui_app_init_total:1|c' } ) );
 		} );
 	} );
 }( jQuery, QUnit, sinon ) );
