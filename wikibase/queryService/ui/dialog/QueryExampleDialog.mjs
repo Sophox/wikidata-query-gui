@@ -154,11 +154,9 @@ export const QueryExampleDialog = ( function ( $ ) {
 	 */
 	SELF.prototype._drawTagCloud = function ( redraw ) {
 		const self = this;
-		const jQCloudTags = [];
 
 		this._getCloudTags().then( function ( tags ) {
-			const tagCloud = $( '.tagCloud' );
-
+			const jQCloudTags = [];
 			$.each( tags, function ( i, tag ) {
 				const label = tag.label + ' (' + tag.id + ')';
 
@@ -180,6 +178,8 @@ export const QueryExampleDialog = ( function ( $ ) {
 				} );
 			} );
 
+			const tagCloud = $( '.tagCloud' );
+
 			// Manually trigger a resize event for the tag cloud. T405747
 			self._$element.on( 'shown.bs.modal', function () {
 				tagCloud.jQCloud( 'resize' );
@@ -187,14 +187,12 @@ export const QueryExampleDialog = ( function ( $ ) {
 
 			if ( redraw ) {
 				tagCloud.jQCloud( 'update', jQCloudTags );
-				return;
+			} else {
+				tagCloud.jQCloud( jQCloudTags, {
+					delayedMode: true,
+					autoResize: true
+				} );
 			}
-
-			tagCloud.jQCloud( jQCloudTags, {
-				delayedMode: true,
-				autoResize: true
-			} );
-
 		} );
 	};
 
@@ -389,13 +387,16 @@ export const QueryExampleDialog = ( function ( $ ) {
 
 	/** @param {string} language */
 	SELF.prototype.setLanguage = function ( language ) {
-		// Clear and refill example table with examples in the new language
-		this._$element.find( '.searchable' ).empty();
-		this._initExamples();
+		this._$element
+			// Remove event handler, otherwise it runs into an uninitialized tag cloud
+			.off( 'shown.bs.modal' )
+			// Clear examples table before adding new rows
+			.find( '.searchable' ).empty();
+		// Remove old tag cloud
+		$( '.tagCloud' ).jQCloud( 'destroy' );
 
-		// Clear previous tag cloud to avoid visual glitches
-		$( '.tagCloud' ).jQCloud( 'update', [] );
-		this._drawTagCloud( true );
+		// Redo parts of the initialization
+		this._initExamples();
 	};
 
 	return SELF;

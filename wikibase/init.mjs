@@ -46,7 +46,6 @@ import { QueryHelper } from './queryService/ui/queryHelper/QueryHelper.mjs';
 				Cookies.set( 'lang', lang );
 			}
 
-			$.i18n.debug = true;
 			$.i18n().locale = lang;
 			moment.locale( lang );
 
