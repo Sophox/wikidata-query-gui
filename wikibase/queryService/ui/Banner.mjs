@@ -13,16 +13,15 @@ export const Banner = ( function ( $, download, window ) {
 	 * @param {string} key A unique key to track if the banner has been dismissed
 	 * @param {Function} renderBanner A function that takes the banner element to render
 	 * @param {Function} onDismiss Callback function when banner is dismissed
-	 * @param {Boolean} withHelpMessage Show the help message with the hint
 	 * @param {string} content Content of the banner (HTML)
 	 * @param {string} [type] Either "warning" or "error" or nothing
 	 */
-	function SELF( key, renderBanner, onDismiss, withHelpMessage, content, type ) {
+	function SELF( key, renderBanner, onDismiss, content, type ) {
 		this._storageKey = this.trackingNamespace + key;
 		this._renderBanner = renderBanner;
 		this._onDismiss = onDismiss;
 		this._content = content;
-		this._init( withHelpMessage, type );
+		this._init( type );
 	}
 
 	/**
@@ -53,7 +52,7 @@ export const Banner = ( function ( $, download, window ) {
 	 *
 	 * @private
 	 */
-	SELF.prototype._init = function ( withHelpMessage, type ) {
+	SELF.prototype._init = function ( type ) {
 		const isDismissed = localStorage.getItem( this._storageKey ) === DISMISSED;
 
 		if ( isDismissed ) {
@@ -84,8 +83,7 @@ export const Banner = ( function ( $, download, window ) {
 			.attr( 'aria-hidden', 'true' ) );
 		const banner = $( '<div>' )
 			.addClass( 'banner' )
-			.addClass( type ? 'banner-' + type : null )
-			.attr( 'data-key', this._key );
+			.addClass( type ? 'banner-' + type : null );
 		banner.append( bannerContent );
 		banner.append( closeButton );
 

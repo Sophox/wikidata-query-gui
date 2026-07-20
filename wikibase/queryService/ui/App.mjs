@@ -257,7 +257,6 @@ export const App = ( function ( $, window, _, Cookies, moment ) {
 				this._banner.storageKey,
 				renderBanner,
 				onBannerDismiss,
-				true,
 				bannerContent,
 				this._banner.type || null
 			);
