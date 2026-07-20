@@ -239,6 +239,9 @@ export const App = ( function ( $, window, _, Cookies, moment ) {
 			$( '.navbar' ).css( 'border-top-width', '' );
 		}
 
+		/**
+		 * @param {jQuery} banner
+		 */
 		function renderBanner( banner ) {
 			$( 'body' ).prepend( banner );
 			$( '.navbar' ).css( 'border-top-width', '0' );
@@ -255,7 +258,8 @@ export const App = ( function ( $, window, _, Cookies, moment ) {
 				renderBanner,
 				onBannerDismiss,
 				true,
-				bannerContent
+				bannerContent,
+				this._banner.type || null
 			);
 		}
 

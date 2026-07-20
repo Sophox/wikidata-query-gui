@@ -15,13 +15,14 @@ export const Banner = ( function ( $, download, window ) {
 	 * @param {Function} onDismiss Callback function when banner is dismissed
 	 * @param {Boolean} withHelpMessage Show the help message with the hint
 	 * @param {string} content Content of the banner (HTML)
+	 * @param {string} [type] Either "warning" or "error" or nothing
 	 */
-	function SELF( key, renderBanner, onDismiss, withHelpMessage, content ) {
+	function SELF( key, renderBanner, onDismiss, withHelpMessage, content, type ) {
 		this._storageKey = this.trackingNamespace + key;
 		this._renderBanner = renderBanner;
 		this._onDismiss = onDismiss;
 		this._content = content;
-		this._init( withHelpMessage );
+		this._init( withHelpMessage, type );
 	}
 
 	/**
@@ -52,7 +53,7 @@ export const Banner = ( function ( $, download, window ) {
 	 *
 	 * @private
 	 */
-	SELF.prototype._init = function ( withHelpMessage ) {
+	SELF.prototype._init = function ( withHelpMessage, type ) {
 		const isDismissed = localStorage.getItem( this._storageKey ) === DISMISSED;
 
 		if ( isDismissed ) {
@@ -72,8 +73,19 @@ export const Banner = ( function ( $, download, window ) {
 		const message = $( '<span>' ).html( this._content );
 		bannerContent.prepend( message );
 
-		bannerContent.prepend( '<span class="glyphicon glyphicon-info-sign" aria-hidden="true"></span>' );
-		const banner = $( '<div>' ).attr( 'class', 'banner' ).attr( 'data-key', this._key );
+		// TODO: This should use Codex icons, but how?
+		const glyphiconSign = {
+			'warning': 'glyphicon-warning-sign',
+			'error': 'glyphicon-exclamation-sign'
+		}[ type ] || 'glyphicon-info-sign';
+		bannerContent.prepend( $( '<span>' )
+			.addClass( 'glyphicon' )
+			.addClass( glyphiconSign )
+			.attr( 'aria-hidden', 'true' ) );
+		const banner = $( '<div>' )
+			.addClass( 'banner' )
+			.addClass( type ? 'banner-' + type : null )
+			.attr( 'data-key', this._key );
 		banner.append( bannerContent );
 		banner.append( closeButton );
 

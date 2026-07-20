@@ -155,5 +155,7 @@
 	"wdqs-embed-button-edit-code-title": "Title for the Edit Code button in embed",
 	"wdqs-embed-explorer-button-incoming": "Title for button to show incoming links",
 	"wdqs-embed-explorer-button-outgoing": "Title for button to show outgoing links",
+	"wdqs-app-blazegraph-deprecation-banner-content": "Message in the top banner explaining the migration away from Blazegraph to QLever. Meant to be shown on the Blazegraph endpoint.",
+	"wdqs-app-qlever-migration-banner-content": "Message in the top banner explaining the migration to QLever. Meant to be shown on the QLever endpoint.",
 	"wdqs-app-graph-split-banner-content": "Message in a banner about the graph split, linking to the announcement."
 }

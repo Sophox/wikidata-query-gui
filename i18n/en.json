@@ -144,5 +144,7 @@
 	"wdqs-embed-button-edit-code-title": "Edit this query with the SPARQL editor",
 	"wdqs-embed-explorer-button-incoming": "Show incoming links",
 	"wdqs-embed-explorer-button-outgoing": "Show outgoing links",
+	"wdqs-app-blazegraph-deprecation-banner-content": "The Wikidata Query Service will be <a href=\"https://www.wikidata.org/wiki/Wikidata:SPARQL_query_service/WDQS_backend_update\">migrated away fromBlazegraph</a>. Help us test the new backend at <a href=\"https://query-next.wikidata.org/\">query-next.wikidata.org</a>.",
+	"wdqs-app-qlever-migration-banner-content": "Welcome to the <b>QLever</b> version of the Wikidata Query Service. QLever uses the same SPARQL language as Blazegraph. However, it does not automatically include prefixes or the <a href=\"https://wikitech.wikimedia.org/wiki/Wikidata_Query_Service/Migration/label_and_mwapi_service_replacement_evaluation\">label service</a>. You will need to update your queries accordingly.<br>Need the Blazegraph version? Visit <a href=\"https://query.wikidata.org/\">query.wikidata.org</a>.",
 	"wdqs-app-graph-split-banner-content": "Does your query include Items describing scientific articles? The graph split affects your queries. Please learn more about it on this <a href=\"https://www.wikidata.org/wiki/Wikidata:SPARQL_query_service/WDQS_graph_split\">help page</a>."
 }

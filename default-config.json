@@ -37,6 +37,18 @@
       "default": "Does your query include Items describing scientific articles? The graph split affects your queries. Please learn more about it on this <a href=\"https://www.wikidata.org/wiki/Wikidata:SPARQL_query_service/WDQS_graph_split\">help page</a>.",
       "storageKey": "graphSplitBanner",
       "i18nKey": "wdqs-app-graph-split-banner-content"
+    },
+    "blazegraph-deprecation": {
+      "type": "",
+      "default": "The Wikidata Query Service will be migrated away from Blazegraph.",
+      "storageKey": "blazegraphDeprecationBanner",
+      "i18nKey": "wdqs-app-blazegraph-deprecation-banner-content"
+    },
+    "qlever-migration": {
+      "type": "error",
+      "default": "Welcome to the QLever version of the Wikidata Query Service.",
+      "storageKey": "qleverMigrationBanner",
+      "i18nKey": "wdqs-app-qlever-migration-banner-content"
     }
   },
   "bannerName": "",
