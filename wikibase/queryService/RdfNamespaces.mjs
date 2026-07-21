@@ -88,9 +88,18 @@ export const RdfNamespaces = ( function ( $ ) {
 		ENTITY_TYPES,
 		ALL_PREFIXES,
 		STANDARD_PREFIXES,
+
+		/**
+		 * @param {Object.<string,string>} prefixes
+		 */
 		addPrefixes: function ( prefixes ) {
 			$.extend( ALL_PREFIXES, prefixes );
 		},
+
+		/**
+		 * @param {Object.<string,string>} entityTypes
+		 * @return {Object.<string,string>}
+		 */
 		getPrefixMap: function ( entityTypes ) {
 			const prefixes = {};
 			$.each( RdfNamespaces.ALL_PREFIXES, function ( prefix, url ) {

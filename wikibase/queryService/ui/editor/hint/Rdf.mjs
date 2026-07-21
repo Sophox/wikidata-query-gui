@@ -92,15 +92,33 @@ export const Rdf = ( function ( $ ) {
 		return deferred.promise();
 	};
 
+	/**
+	 * @private
+	 * @param {string} word
+	 * @return {string}
+	 */
 	SELF.prototype._getPrefixFromWord = function ( word ) {
 		return word.split( ':', 1 )[0];
 	};
 
+	/**
+	 * @private
+	 * @param {string} word
+	 * @return {string}
+	 */
 	SELF.prototype._getTermFromWord = function ( word ) {
 		// Do not use split here because the search string may contain ':'
 		return word.substring( word.indexOf( ':' ) + 1 );
 	};
 
+	/**
+	 * @private
+	 * @param {number} lineNum
+	 * @param {Object} currentWord
+	 * @param {string} prefix
+	 * @param {Object[]} list
+	 * @return {Object}
+	 */
 	SELF.prototype._getHintCompletion = function ( lineNum, currentWord, prefix, list ) {
 		const completion = {
 			list: []
@@ -118,6 +136,12 @@ export const Rdf = ( function ( $ ) {
 		return completion;
 	};
 
+	/**
+	 * @private
+	 * @param {string} term
+	 * @param {string} type
+	 * @return {jQuery.Promise}
+	 */
 	SELF.prototype._searchEntities = function ( term, type ) {
 		const entityList = [];
 		const deferred = $.Deferred();
@@ -146,6 +170,12 @@ export const Rdf = ( function ( $ ) {
 		return deferred.promise();
 	};
 
+	/**
+	 * @private
+	 * @param {string} line
+	 * @param {number} position
+	 * @return {Object}
+	 */
 	SELF.prototype._getCurrentWord = function ( line, position ) {
 		let pos = position - 1;
 		let colon = false;
@@ -186,6 +216,11 @@ export const Rdf = ( function ( $ ) {
 		};
 	};
 
+	/**
+	 * @private
+	 * @param {string} text
+	 * @return {Object.<string,string>}
+	 */
 	SELF.prototype._extractPrefixes = function ( text ) {
 		const prefixes = this._rdfNamespaces.getPrefixMap( this._rdfNamespaces.ENTITY_TYPES );
 		const types = this._rdfNamespaces.ENTITY_TYPES;

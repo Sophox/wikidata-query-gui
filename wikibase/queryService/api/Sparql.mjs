@@ -162,6 +162,12 @@ export const Sparql = ( function ( $ ) {
 		} );
 	};
 
+	/**
+	 * @private
+	 * @param {string} query
+	 * @param {number} [timeout]
+	 * @return {jQuery.Promise}
+	 */
 	SELF.prototype._query = function ( query, timeout ) {
 		let data = 'query=' + encodeURIComponent( query );
 		if ( timeout ) {

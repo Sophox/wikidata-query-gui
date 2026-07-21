@@ -83,8 +83,8 @@ export const Wikibase = ( function ( $ ) {
 	 * Search an entity with using wbsearchentities
 	 *
 	 * @param {string} term search string
-	 * @param {string} type entity type to search for
-	 * @param {string} language of search string default:en
+	 * @param {string} [type] entity type to search for
+	 * @param {string} [language] of search string default:en
 	 *
 	 * @return {jQuery.Promise}
 	 */
@@ -110,7 +110,7 @@ export const Wikibase = ( function ( $ ) {
 	 * Get some data of entities with using wbgetentities
 	 *
 	 * @param {string[]} ids ids to search for
-	 * @param {string} language of search string default:en
+	 * @param {string} [language] of search string default:en
 	 *
 	 * @return {jQuery.Promise<Map>} Map with id as key and the api response as value
 	 */
@@ -201,6 +201,8 @@ export const Wikibase = ( function ( $ ) {
 
 	/**
 	 * @private
+	 * @param {Object} query
+	 * @return {jQuery.Promise}
 	 */
 	SELF.prototype._query = function ( query ) {
 		return $.ajax( {

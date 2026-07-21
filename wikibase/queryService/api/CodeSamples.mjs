@@ -10,6 +10,9 @@ export const CodeSamples = ( function ( $ ) {
 	 * @author Lucas Werkmeister
 	 * @author Jonas Kress
 	 * @constructor
+	 * @param {string} endpoint URI to the SPARQL service endpoint
+	 * @param {string} root Relative path to the root directory
+	 * @param {string} index Relative link to the index.html file
 	 */
 	function SELF( endpoint, root, index ) {
 		const self = this;
@@ -201,6 +204,7 @@ export const CodeSamples = ( function ( $ ) {
 	SELF.prototype._endpoint = null;
 
 	/**
+	 * @param {string} currentQuery
 	 * @return {jQuery.Promise} yields a list of code examples for the current query
 	 * ({ code: string, mimetype: string })
 	 */

@@ -50,6 +50,7 @@ export const CodeExample = ( function ( $, CodeMirror ) {
 
 	/**
 	 * @private
+	 * @param {Object.<string,Object>} examples
 	 */
 	SELF.prototype._update = function ( examples ) {
 		const $tabs = this._$element.find( '.nav-tabs' ).empty();

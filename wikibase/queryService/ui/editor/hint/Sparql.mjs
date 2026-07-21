@@ -162,6 +162,10 @@ export const Sparql = ( function ( $ ) {
 	/**
 	 * Get list of hints
 	 *
+	 * @param {string} editorContent
+	 * @param {string} lineContent
+	 * @param {number} lineNum
+	 * @param {number} cursorPos
 	 * @return {jQuery.Promise} Returns the completion as promise ({list:[], from:, to:})
 	 */
 	SELF.prototype.getHint = function ( editorContent, lineContent, lineNum, cursorPos ) {
@@ -184,6 +188,11 @@ export const Sparql = ( function ( $ ) {
 		return deferred.reject().promise();
 	};
 
+	/**
+	 * @private
+	 * @param {string} term
+	 * @return {string[]}
+	 */
 	SELF.prototype._getSPARQLHints = function ( term ) {
 		term = term.toLowerCase();
 		const list = [];
@@ -209,6 +218,11 @@ export const Sparql = ( function ( $ ) {
 		return list;
 	};
 
+	/**
+	 * @private
+	 * @param {string} text
+	 * @return {string[]}
+	 */
 	SELF.prototype._getDefinedVariables = function ( text ) {
 		const variables = {};
 
@@ -219,6 +233,12 @@ export const Sparql = ( function ( $ ) {
 		return Object.keys( variables );
 	};
 
+	/**
+	 * @private
+	 * @param {string} term
+	 * @param {string[]} variables
+	 * @return {string[]}
+	 */
 	SELF.prototype._getVariableHints = function ( term, variables ) {
 		const list = [];
 
@@ -235,6 +255,13 @@ export const Sparql = ( function ( $ ) {
 		return list;
 	};
 
+	/**
+	 * @private
+	 * @param {Object} currentWord
+	 * @param {Object[]} list
+	 * @param {number} lineNumber
+	 * @return {Object}
+	 */
 	SELF.prototype._getHintCompletion = function ( currentWord, list, lineNumber ) {
 		const completion = {
 			list: []
@@ -252,6 +279,12 @@ export const Sparql = ( function ( $ ) {
 		return completion;
 	};
 
+	/**
+	 * @private
+	 * @param {string} line
+	 * @param {number} position
+	 * @return {Object}
+	 */
 	SELF.prototype._getCurrentWord = function ( line, position ) {
 		let pos = position - 1;
 

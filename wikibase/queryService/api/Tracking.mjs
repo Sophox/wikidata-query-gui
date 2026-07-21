@@ -33,8 +33,8 @@ export const Tracking = ( function ( $ ) {
 
 	/**
 	 * @param {string} metricName
-	 * @param {number} value
-	 * @param {string} valueType
+	 * @param {number} [value]
+	 * @param {string} [valueType]
 	 *
 	 * @return {jQuery.Promise}
 	 */
@@ -52,9 +52,9 @@ export const Tracking = ( function ( $ ) {
 
 	/**
 	 * @param {string} metricName
-	 * @param {number} value
-	 * @param {string} valueType
-	 * @param {object} labels
+	 * @param {number} [value]
+	 * @param {string} [valueType]
+	 * @param {Object.<string,string>} [labels={}]
 	 *
 	 * @return {jQuery.Promise}
 	 */
@@ -78,6 +78,8 @@ export const Tracking = ( function ( $ ) {
 
 	/**
 	 * @private
+	 * @param {string} query
+	 * @return {jQuery.Promise}
 	 */
 	SELF.prototype._track = function ( query ) {
 		// This may cause a warning due to lack of CORS header.
@@ -89,6 +91,8 @@ export const Tracking = ( function ( $ ) {
 
 	/**
 	 * @private
+	 * @param {string} metricName
+	 * @return {string}
 	 */
 	SELF.prototype._getMetricName = function ( metricName ) {
 		if ( metricName.startsWith( METRIC_PREFIX ) ) {
@@ -100,6 +104,10 @@ export const Tracking = ( function ( $ ) {
 
 	/**
 	 * @private
+	 * @param {string} name
+	 * @param {string} value
+	 * @param {Object.<string,string>} labels
+	 * @return {string}
 	 */
 	SELF.prototype._formatDogstatsd = function ( name, value, labels ) {
 		// Example of produced output:

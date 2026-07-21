@@ -110,6 +110,11 @@ export const TooltipRdf = ( function ( CodeMirror, $, _ ) {
 			.appendTo( 'body' ).fadeIn( 'slow' );
 	};
 
+	/**
+	 * @private
+	 * @param {string} text
+	 * @return {Object.<string,string>}
+	 */
 	SELF.prototype._extractPrefixes = function ( text ) {
 		const prefixes = this._rdfNamespaces.getPrefixMap( this._rdfNamespaces.ENTITY_TYPES );
 		const lines = text.split( '\n' );

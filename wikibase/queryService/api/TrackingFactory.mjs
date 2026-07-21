@@ -1,6 +1,9 @@
 import { Tracking } from './Tracking.mjs';
 import { NoOpTracking } from './NoOpTracking.mjs';
 
+/**
+ * @return {Tracking|NoOpTracking}
+ */
 export const getTrackingServiceBasedOnGlobalContext = function () {
 	'use strict';
 

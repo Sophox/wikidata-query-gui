@@ -151,6 +151,7 @@ export const QueryExampleDialog = ( function ( $ ) {
 
 	/**
 	 * @private
+	 * @param {boolean} [redraw=false]
 	 */
 	SELF.prototype._drawTagCloud = function ( redraw ) {
 		const self = this;
@@ -198,6 +199,7 @@ export const QueryExampleDialog = ( function ( $ ) {
 
 	/**
 	 * @private
+	 * @return {jQuery.Promise}
 	 */
 	SELF.prototype._getCloudTags = function () {
 		const self = this;
@@ -252,6 +254,11 @@ export const QueryExampleDialog = ( function ( $ ) {
 
 	/**
 	 * @private
+	 * @param {string} title
+	 * @param {string} query
+	 * @param {string} editHref
+	 * @param {string[]} tags
+	 * @param {string} category
 	 */
 	SELF.prototype._addExample = function ( title, query, editHref, tags, category ) {
 		const self = this;

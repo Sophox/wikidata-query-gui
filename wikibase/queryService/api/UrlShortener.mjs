@@ -30,6 +30,7 @@ export const UrlShortener = ( function ( $ ) {
 	 *
 	 * @author Stanislav Malyshev
 	 * @constructor
+	 * @param {string} serviceType
 	 */
 	function SELF( serviceType ) {
 		this._service = SERVICE_PROVIDERS[serviceType] || this._badService;
@@ -54,7 +55,7 @@ export const UrlShortener = ( function ( $ ) {
 
 	/**
 	 * Service provider chosen by config.
-	 * @property {Function}
+	 * @property {jQuery.Promise}
 	 * @private
 	 */
 	SELF.prototype._service = null;
@@ -76,11 +77,20 @@ export const UrlShortener = ( function ( $ ) {
 			i18n.getMessage( 'wdqs-app-urlshortener-loading' ) + '</div>';
 	};
 
+	/**
+	 * @private
+	 * @param {string} url
+	 * @return {string}
+	 */
 	SELF.prototype._badService = function ( url ) {
 		return i18n.getMessage( 'wdqs-app-urlshortener-bad-service' );
 	};
 
-	/** @return {string} HTML */
+	/**
+	 * @private
+	 * @param {string} url
+	 * @return {string} HTML
+	 */
 	SELF.prototype._getTinyUrl = function ( url ) {
 		const TINYURL_API = '//tinyurl.com/api-create.php?url=';
 
@@ -92,7 +102,12 @@ export const UrlShortener = ( function ( $ ) {
 			'></iframe>';
 	};
 
-	/** @return {string} HTML */
+	/**
+	 * @private
+	 * @param {string} url
+	 * @param {string} server
+	 * @return {jQuery.Promise}
+	 */
 	SELF.prototype._getWikiShort = function ( url, server ) {
 		const deferred = $.Deferred();
 		$.ajax( {
