@@ -26,12 +26,14 @@ export const Sparql = ( function ( $ ) {
 	 *
 	 * @param {string} serviceUri URI to the SPARQL service endpoint
 	 * @param {string} [language]
+	 * @param {string} [engine]
 	 */
-	function SELF( serviceUri, language ) {
+	function SELF( serviceUri, language, engine ) {
 		if ( !serviceUri ) {
 			throw new Error( 'serviceUri missing' );
 		}
 		this._serviceUri = serviceUri;
+		this._engine = engine;
 		this._language = language || DEFAULT_LANGUAGE;
 	}
 
@@ -45,6 +47,12 @@ export const Sparql = ( function ( $ ) {
 	 * @private
 	 */
 	SELF.prototype._serviceUri = null;
+
+	/**
+	 * @property {string}
+	 * @private
+	 */
+	SELF.prototype._engine = null;
 
 	/**
 	 * @property {number}
@@ -86,6 +94,15 @@ export const Sparql = ( function ( $ ) {
 	 * @private
 	 */
 	SELF.prototype._language = null;
+
+	/**
+	 * @deprecated Temporary feature flag to support both Blazegraph and QLever;
+	 *  meant to be removed after migration
+	 * @return {boolean}
+	 */
+	SELF.prototype.isBlazegraphCompatible = function () {
+		return this._engine !== 'qlever';
+	};
 
 	/**
 	 * Submit a query to the API

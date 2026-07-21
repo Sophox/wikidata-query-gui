@@ -54,4 +54,17 @@ import { Sparql } from '../../../../../queryService/ui/editor/hint/Sparql.mjs';
 			} ).always( done );
 		} );
 	} );
+
+	QUnit.test( 'isBlazegraphCompatible flag', function ( assert ) {
+		const testCases = [
+			[ true, 53, 2 ],
+			[ false, 48, 0 ]
+		];
+		for ( const [ isBlazegraphCompatible, expectedTotal, expectedFiltered ] of testCases ) {
+			const sparqlHint = new Sparql( isBlazegraphCompatible );
+			assert.strictEqual( sparqlHint._keywords.length, expectedTotal );
+			assert.strictEqual( sparqlHint._getSPARQLHints( 'wikibase:label' ).length, expectedFiltered );
+		}
+	} );
+
 }( jQuery, QUnit, sinon ) );

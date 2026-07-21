@@ -66,4 +66,29 @@ import { App } from '../../../queryService/ui/App.mjs';
 		}
 	} );
 
+	QUnit.test( '_initRdfNamespaces', function ( assert ) {
+		const app = Object.create( App.prototype );
+		app._sparqlApi = {};
+
+		const $container = $( '<div>' )
+			.addClass( 'namespace-shortcuts' )
+			.appendTo( 'body' );
+
+		const testCases = [
+			[ true, 4, 40 ],
+			[ false, 3, 35 ]
+		];
+		for ( const [ isBlazegraphCompatible, expectedSelects, expectedOptions ] of testCases ) {
+			$container.empty();
+
+			app._sparqlApi.isBlazegraphCompatible = () => isBlazegraphCompatible;
+			app._initRdfNamespaces();
+
+			assert.strictEqual( $container.find( 'select' ).length, expectedSelects );
+			assert.strictEqual( $container.find( 'option' ).length, expectedOptions );
+		}
+
+		$container.remove();
+	} );
+
 }( jQuery, QUnit, sinon, download ) );

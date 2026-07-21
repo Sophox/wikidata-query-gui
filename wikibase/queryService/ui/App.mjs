@@ -9,7 +9,8 @@ export const App = ( function ( $, window, _, Cookies, moment ) {
 
 	const TRACKING_NAMESPACE = 'wikibase.queryService.ui.app.';
 	const STATS_TRACKING_NAMESPACE = 'wikibase_queryService_ui_app_';
-	const DEFAULT_QUERY = 'SELECT * WHERE {  SERVICE wikibase:label { bd:serviceParam wikibase:language "[AUTO_LANGUAGE],mul,en". } } LIMIT 100';
+	const DEFAULT_QUERY_LABEL_SERVICE = 'SELECT * WHERE {  SERVICE wikibase:label { bd:serviceParam wikibase:language "[AUTO_LANGUAGE],mul,en". } } LIMIT 100';
+	const DEFAULT_QUERY = 'SELECT * WHERE { OPTIONAL { ?x rdfs:label ?label . FILTER ( ( LANG( ?label ) = "en" ) ) } } LIMIT 100';
 
 	const COOKIE_SHOW_QUERY_HELPER = 'query-helper-show';
 
@@ -514,7 +515,8 @@ export const App = ( function ( $, window, _, Cookies, moment ) {
 
 	SELF.prototype._drawQueryHelper = function () {
 		try {
-			this._queryHelper.setQuery( this._editor.getValue() || DEFAULT_QUERY );
+			const defaultQuery = this._sparqlApi.isBlazegraphCompatible() ? DEFAULT_QUERY_LABEL_SERVICE : DEFAULT_QUERY;
+			this._queryHelper.setQuery( this._editor.getValue() || defaultQuery );
 			this._queryHelper.draw( $( '.query-helper .panel-body' ) );
 			$( '.query-helper' ).css( 'min-width', '' );
 			this._setUnparsable( false );
@@ -582,6 +584,12 @@ export const App = ( function ( $, window, _, Cookies, moment ) {
 
 		// add namespaces to dropdowns
 		for ( const category in namespaces ) {
+			if ( !this._sparqlApi.isBlazegraphCompatible() &&
+				category === 'Blazegraph'
+			) {
+				continue;
+			}
+
 			const select = $( '<select>' ).attr( 'class', 'form-control' ).append(
 				$( '<option>' ).text( category ) ).appendTo( container );
 			for ( const ns in namespaces[category] ) {

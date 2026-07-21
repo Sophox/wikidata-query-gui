@@ -49,7 +49,7 @@ import { CONFIG } from './config.mjs';
 
 		const lang = Cookies.get( 'lang' ) ? Cookies.get( 'lang' ) : config.language;
 		const api = new wikibaseQueryServiceApi.Wikibase( config.api.wikibase.uri, lang );
-		const sparqlApi = new wikibaseQueryServiceApi.Sparql( config.api.sparql.uri, lang );
+		const sparqlApi = new wikibaseQueryServiceApi.Sparql( config.api.sparql.uri, lang, config.api.sparql.engine );
 		const querySamplesApi = new wikibaseQueryServiceApi.QuerySamples(
 			lang,
 			config.api.examples

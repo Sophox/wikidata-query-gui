@@ -1,7 +1,8 @@
 {
   "api": {
     "sparql": {
-      "uri": "https://query.wikidata.org/sparql"
+      "uri": "https://query.wikidata.org/sparql",
+      "engine": ""
     },
     "wikibase": {
       "uri": "https://www.wikidata.org/w/api.php"

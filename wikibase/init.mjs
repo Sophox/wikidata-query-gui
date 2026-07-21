@@ -4,6 +4,7 @@ import { api as wikibaseQueryServiceApi } from './queryService/api/api.mjs';
 import { i18n } from './queryService/ui/i18n/i18n.mjs';
 import { TooltipRepository } from './queryService/ui/editor/tooltip/TooltipRepository.mjs';
 import { Rdf as RdfHint } from './queryService/ui/editor/hint/Rdf.mjs';
+import { Sparql as SparqlHint } from './queryService/ui/editor/hint/Sparql.mjs';
 import { TooltipRdf } from './queryService/ui/editor/tooltip/Rdf.mjs';
 import { FormatterHelper } from './queryService/ui/resultBrowser/helper/FormatterHelper.mjs';
 import { RdfNamespaces } from './queryService/RdfNamespaces.mjs';
@@ -83,8 +84,8 @@ import { SelectorBox } from './queryService/ui/queryHelper/SelectorBox.mjs';
 
 		$( '#query-form' ).attr( 'action', config.api.sparql.uri );
 		const api = new wikibaseQueryServiceApi.Wikibase( config.api.wikibase.uri, lang );
-		const sparqlApi = new wikibaseQueryServiceApi.Sparql( config.api.sparql.uri, lang );
-		const sparqlApiHelper = new wikibaseQueryServiceApi.Sparql( config.api.sparql.uri, lang );
+		const sparqlApi = new wikibaseQueryServiceApi.Sparql( config.api.sparql.uri, lang, config.api.sparql.engine );
+		const sparqlApiHelper = new wikibaseQueryServiceApi.Sparql( config.api.sparql.uri, lang, config.api.sparql.engine );
 		const querySamplesApi = new wikibaseQueryServiceApi.QuerySamples(
 			lang,
 			config.api.examples
@@ -104,7 +105,12 @@ import { SelectorBox } from './queryService/ui/queryHelper/SelectorBox.mjs';
 		const tooltipRepository = TooltipRepository( api, lang, $ );
 		const rdfHint = new RdfHint( api );
 		const rdfTooltip = new TooltipRdf( tooltipRepository );
-		const editor = new Editor( rdfHint, null, rdfTooltip, { focus: isTopWindow } );
+		const editor = new Editor(
+			rdfHint,
+			new SparqlHint( sparqlApi.isBlazegraphCompatible() ),
+			rdfTooltip,
+			{ focus: isTopWindow }
+		);
 
 		if ( config.prefixes ) {
 			RdfNamespaces.addPrefixes( config.prefixes );

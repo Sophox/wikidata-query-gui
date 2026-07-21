@@ -4,20 +4,62 @@ export const Sparql = ( function ( $ ) {
 	'use strict';
 
 	const SPARQL_KEYWORDS = [
-		'SELECT', 'SELECT * WHERE {\n\n}', 'SELECT (COUNT(*) AS ?count) WHERE {\n\n}',
-		'SELECT ?item ?itemLabel WHERE {\n  SERVICE wikibase:label { bd:serviceParam wikibase:language "[AUTO_LANGUAGE],mul,en". }\n}', 'OPTIONAL', 'OPTIONAL {\n\n}', 'WHERE',
-		'WHERE {\n\n}', 'ORDER', 'ORDER BY', 'DISTINCT', 'SERVICE',
-		'SERVICE wikibase:label { bd:serviceParam wikibase:language "[AUTO_LANGUAGE],mul,en". }', 'BASE',
-		'PREFIX', 'REDUCED', 'FROM', 'LIMIT', 'OFFSET', 'HAVING', 'UNION', 'SAMPLE',
-		'(SAMPLE() AS )', 'COUNT', '(COUNT() AS )', 'DESC', 'DESC()', 'ASC', 'ASC()',
-		'FILTER ()', 'FILTER NOT EXISTS', 'FILTER NOT EXISTS {\n\n}', 'UNION', 'UNION {\n\n}',
-		'BIND', 'BIND ()', 'GROUP_CONCAT', '(GROUP_CONCAT() as )', 'ORDER BY',
-		'#defaultView:Map', '#defaultView:ImageGrid', '#defaultView:Map', '#defaultView:BubbleChart',
-		'#defaultView:TreeMap', '#defaultView:Tree', '#defaultView:Timeline', '#defaultView:Dimensions', '#defaultView:Graph', '#defaultView:LineChart', '#defaultView:BarChart', '#defaultView:ScatterChart', '#defaultView:AreaChart',
+		'SELECT',
+		'SELECT * WHERE {\n\n}',
+		'SELECT (COUNT(*) AS ?count) WHERE {\n\n}',
+		'OPTIONAL',
+		'OPTIONAL {\n\n}',
+		'WHERE',
+		'WHERE {\n\n}',
+		'ORDER',
+		'ORDER BY',
+		'DISTINCT',
+		'SERVICE',
+		'BASE',
+		'PREFIX',
+		'REDUCED',
+		'FROM',
+		'LIMIT',
+		'OFFSET',
+		'HAVING',
+		'UNION',
+		'SAMPLE',
+		'(SAMPLE() AS )',
+		'COUNT',
+		'(COUNT() AS )',
+		'DESC',
+		'DESC()',
+		'ASC',
+		'ASC()',
+		'FILTER ()',
+		'FILTER NOT EXISTS',
+		'FILTER NOT EXISTS {\n\n}',
+		'UNION {\n\n}',
+		'BIND',
+		'BIND ()',
+		'GROUP_CONCAT',
+		'(GROUP_CONCAT() as )',
+		'#defaultView:Map',
+		'#defaultView:ImageGrid',
+		'#defaultView:BubbleChart',
+		'#defaultView:TreeMap',
+		'#defaultView:Tree',
+		'#defaultView:Timeline',
+		'#defaultView:Dimensions',
+		'#defaultView:Graph',
+		'#defaultView:LineChart',
+		'#defaultView:BarChart',
+		'#defaultView:ScatterChart',
+		'#defaultView:AreaChart',
+		'#TEMPLATE={ "template": { "en": "Textual description of template, referencing ?var" }, "variables": { "?var": { "query": "SELECT ?id WHERE { ?id wdt:P31 wd:Q146. }" } } }'
+	];
+
+	const BLAZEGRAPH_KEYWORDS = [
+		'SELECT ?item ?itemLabel WHERE {\n  SERVICE wikibase:label { bd:serviceParam wikibase:language "[AUTO_LANGUAGE],mul,en". }\n}',
+		'SERVICE wikibase:label { bd:serviceParam wikibase:language "[AUTO_LANGUAGE],mul,en". }',
 		'SERVICE wikibase:around {\n    ?place wdt:P625 ?location.\n    bd:serviceParam wikibase:center "[AUTO_COORDINATES]" .\n    bd:serviceParam wikibase:radius "1" .\n    bd:serviceParam wikibase:distance ?dist.\n  }',
 		'SERVICE wikibase:box {\n    ?place wdt:P625 ?location.\n    bd:serviceParam wikibase:cornerWest ? .\n    bd:serviceParam wikibase:cornerEast ? .\n  }',
-		'hint:Query hint:optimizer "None".',
-		'#TEMPLATE={ "template": { "en": "Textual description of template, referencing ?var" }, "variables": { "?var": { "query": "SELECT ?id WHERE { ?id wdt:P31 wd:Q146. }" } } }'
+		'hint:Query hint:optimizer "None".'
 	];
 
 	const SPARQL_PREDICATES = [
@@ -102,9 +144,20 @@ export const Sparql = ( function ( $ ) {
 	 *
 	 * @author Jonas Kress
 	 * @constructor
+	 * @param {boolean} [isBlazegraphCompatible=true]
 	 */
-	const SELF = function Sparql() {
+	const SELF = function Sparql( isBlazegraphCompatible ) {
+		this._keywords = [
+			...SPARQL_KEYWORDS,
+			...( isBlazegraphCompatible === false ? [] : BLAZEGRAPH_KEYWORDS )
+		];
 	};
+
+	/**
+	 * @property {string[]}
+	 * @private
+	 */
+	SELF.prototype._keywords = null;
 
 	/**
 	 * Get list of hints
@@ -132,22 +185,23 @@ export const Sparql = ( function ( $ ) {
 	};
 
 	SELF.prototype._getSPARQLHints = function ( term ) {
+		term = term.toLowerCase();
 		const list = [];
 
-		$.each( SPARQL_KEYWORDS, function ( key, keyword ) {
-			if ( keyword.toLowerCase().indexOf( term.toLowerCase() ) >= 0 ) {
+		$.each( this._keywords, function ( key, keyword ) {
+			if ( keyword.toLowerCase().includes( term ) ) {
 				list.push( keyword );
 			}
 		} );
 
 		$.each( SPARQL_PREDICATES, function ( key, keyword ) {
-			if ( keyword.toLowerCase().indexOf( term.toLowerCase() ) === 0 ) {
+			if ( keyword.toLowerCase().startsWith( term ) ) {
 				list.push( keyword );
 			}
 		} );
 
 		$.each( SPARQL_CUSTOM_FUNCTIONS, function ( key, keyword ) {
-			if ( keyword.toLowerCase().indexOf( term.toLowerCase() ) === 0 ) {
+			if ( keyword.toLowerCase().startsWith( term ) ) {
 				list.push( keyword );
 			}
 		} );
