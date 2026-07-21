@@ -11,21 +11,13 @@ export const Rdf = ( function ( $ ) {
 	 * @licence GNU GPL v2+
 	 *
 	 * @author Jonas Kress
-	 * @param {wikibase.queryService.api.Wikibase} api
-	 * @param {RdfNamespaces} rdfNamespaces
+	 * @param {wikibase.queryService.api.Wikibase} [api]
+	 * @param {RdfNamespaces} [rdfNamespaces]
 	 * @constructor
 	 */
 	const SELF = function ( api, rdfNamespaces ) {
-		this._api = api;
-		this._rdfNamespaces = rdfNamespaces;
-
-		if ( !this._api ) {
-			this._api = new wikibaseQueryserviceApi.Wikibase();
-		}
-
-		if ( !this._rdfNamespaces ) {
-			this._rdfNamespaces = RdfNamespaces;
-		}
+		this._api = api || new wikibaseQueryserviceApi.Wikibase();
+		this._rdfNamespaces = rdfNamespaces || RdfNamespaces;
 	};
 
 	/**
@@ -120,20 +112,17 @@ export const Rdf = ( function ( $ ) {
 	 * @return {Object}
 	 */
 	SELF.prototype._getHintCompletion = function ( lineNum, currentWord, prefix, list ) {
-		const completion = {
-			list: []
+		return {
+			list,
+			from: {
+				line: lineNum,
+				char: currentWord.start + prefix.length + 1
+			},
+			to: {
+				line: lineNum,
+				char: currentWord.end
+			}
 		};
-		completion.from = {
-			line: lineNum,
-			char: currentWord.start + prefix.length + 1
-		};
-		completion.to = {
-			line: lineNum,
-			char: currentWord.end
-		};
-		completion.list = list;
-
-		return completion;
 	};
 
 	/**

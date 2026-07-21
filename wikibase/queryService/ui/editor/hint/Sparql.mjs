@@ -263,20 +263,17 @@ export const Sparql = ( function ( $ ) {
 	 * @return {Object}
 	 */
 	SELF.prototype._getHintCompletion = function ( currentWord, list, lineNumber ) {
-		const completion = {
-			list: []
+		return {
+			list,
+			from: {
+				line: lineNumber,
+				char: currentWord.start
+			},
+			to: {
+				line: lineNumber,
+				char: currentWord.end
+			}
 		};
-		completion.from = {
-			line: lineNumber,
-			char: currentWord.start
-		};
-		completion.to = {
-			line: lineNumber,
-			char: currentWord.end
-		};
-		completion.list = list;
-
-		return completion;
 	};
 
 	/**

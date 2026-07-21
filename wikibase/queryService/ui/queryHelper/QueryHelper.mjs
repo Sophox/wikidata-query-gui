@@ -295,10 +295,8 @@ export const QueryHelper = ( function ( $, _ ) {
 		this._selectorBox.add( $button, null, function ( id, name, propertyId ) {
 			const entity = 'http://www.wikidata.org/entity/' + id;// FIXME technical debt
 
-			let variable = self._query.getBoundVariables().shift();
-			if ( !variable ) {
-				variable = VariableNames.makeVariableName( name );
-			}
+			const variable = self._query.getBoundVariables().shift() ||
+				VariableNames.makeVariableName( name );
 
 			const prop = 'http://www.wikidata.org/prop/direct/' + ( propertyId || 'P31' );// FIXME technical debt
 			const triple = self._query.addTriple( variable, prop, entity, false );

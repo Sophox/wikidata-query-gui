@@ -972,17 +972,12 @@ export const App = ( function ( $, window, _, Cookies, moment ) {
 	 * @private
 	 */
 	SELF.prototype._trackStats = function ( metricName, value, valueType, labels ) {
-		if ( !value ) {
-			value = 1;
-		}
-		if ( !valueType ) {
-			valueType = 'c';
-		}
-		if ( !labels ) {
-			labels = {};
-		}
-
-		this._trackingApi.trackStats( STATS_TRACKING_NAMESPACE + metricName, value, valueType, labels );
+		this._trackingApi.trackStats(
+			STATS_TRACKING_NAMESPACE + metricName,
+			value || 1,
+			valueType || 'c',
+			labels || {}
+		);
 	};
 
 	/** @param {string} language */

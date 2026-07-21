@@ -1,4 +1,3 @@
-import { api } from '../../../api/api.mjs';
 import { RdfNamespaces } from '../../../RdfNamespaces.mjs';
 
 export const TooltipRdf = ( function ( CodeMirror, $, _ ) {
@@ -13,20 +12,18 @@ export const TooltipRdf = ( function ( CodeMirror, $, _ ) {
 	 * @author Jonas Kress
 	 * @constructor
 	 * @param {TooltipRepository} tooltipRepository
-	 * @param {RdfNamespaces} rdfNamespaces
+	 * @param {RdfNamespaces} [rdfNamespaces]
 	 */
 	function SELF( tooltipRepository, rdfNamespaces ) {
 		this._tooltipRepository = tooltipRepository;
-		this._rdfNamespaces = rdfNamespaces;
-
-		if ( !this._api ) {
-			this._api = new api.Wikibase();
-		}
-
-		if ( !this._rdfNamespaces ) {
-			this._rdfNamespaces = RdfNamespaces;
-		}
+		this._rdfNamespaces = rdfNamespaces || RdfNamespaces;
 	}
+
+	/**
+	 * @property {TooltipRepository}
+	 * @private
+	 */
+	SELF.prototype._tooltipRepository = null;
 
 	/**
 	 * @property {RdfNamespaces}

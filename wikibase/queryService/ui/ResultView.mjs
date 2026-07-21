@@ -845,20 +845,17 @@ export const ResultView = ( function ( $, download, window ) {
 	 * @private
 	 */
 	SELF.prototype._trackStats = function ( metricName, value, valueType, labels ) {
-		const referrerType = this._getReferrerType();
-		if ( !value ) {
-			value = 1;
-		}
-		if ( !valueType ) {
-			valueType = 'c';
-		}
 		if ( !labels ) {
 			labels = {};
 		}
+		labels.referrer = this._getReferrerType();
 
-		labels.referrer = referrerType;
-
-		this._trackingApi.trackStats( this.statsTrackingNamespace + 'app_' + metricName, value, valueType, labels );
+		this._trackingApi.trackStats(
+			this.statsTrackingNamespace + 'app_' + metricName,
+			value || 1,
+			valueType || 'c',
+			labels
+		);
 	};
 
 	SELF.prototype._getReferrerType = function () {
