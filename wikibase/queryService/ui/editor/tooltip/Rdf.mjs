@@ -12,7 +12,8 @@ export const TooltipRdf = ( function ( CodeMirror, $, _ ) {
 	 *
 	 * @author Jonas Kress
 	 * @constructor
-	 * @param {wikibase.queryService.ui.editor.tooltip.TooltipRepository} tooltipRepository
+	 * @param {TooltipRepository} tooltipRepository
+	 * @param {RdfNamespaces} rdfNamespaces
 	 */
 	function SELF( tooltipRepository, rdfNamespaces ) {
 		this._tooltipRepository = tooltipRepository;
@@ -28,7 +29,7 @@ export const TooltipRdf = ( function ( CodeMirror, $, _ ) {
 	}
 
 	/**
-	 * @property {wikibase.queryService.RdfNamespaces}
+	 * @property {RdfNamespaces}
 	 * @private
 	 */
 	SELF.prototype._rdfNamespaces = null;

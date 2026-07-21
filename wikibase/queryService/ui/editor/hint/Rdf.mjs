@@ -7,11 +7,12 @@ export const Rdf = ( function ( $ ) {
 	/**
 	 * Code completion for Wikibase entities RDF prefixes in SPARQL completes SPARQL keywords and ?variables
 	 *
-	 * @class wikibase.queryService.ui.editor.hint.Rdf licence GNU GPL v2+
+	 * @class wikibase.queryService.ui.editor.hint.Rdf
+	 * @licence GNU GPL v2+
 	 *
 	 * @author Jonas Kress
 	 * @param {wikibase.queryService.api.Wikibase} api
-	 * @param {wikibase.queryService.RdfNamespaces} rdfNamespaces
+	 * @param {RdfNamespaces} rdfNamespaces
 	 * @constructor
 	 */
 	const SELF = function ( api, rdfNamespaces ) {
@@ -28,7 +29,7 @@ export const Rdf = ( function ( $ ) {
 	};
 
 	/**
-	 * @property {wikibase.queryService.RdfNamespaces}
+	 * @property {RdfNamespaces}
 	 * @private
 	 */
 	SELF.prototype._rdfNamespaces = null;
