@@ -80,13 +80,5 @@ module.exports = {
 		'unicorn/prefer-date-now': 'off',
 		'unicorn/prefer-includes': 'off',
 		'unicorn/prefer-string-slice': 'off'
-	},
-	overrides: [
-		{
-			files: '*.json',
-			rules: {
-				indent: 'off'
-			}
-		}
-	]
+	}
 };
