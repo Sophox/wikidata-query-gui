@@ -171,8 +171,10 @@ export const GraphResultBrowser = ( function ( $, vis, window, _ ) {
 			}
 			if ( format.isEntity( field ) ) {
 				// create node
-				const label = row[key + 'Label'] && row[key + 'Label'].value || field.value;
 				const nodeId = field.value;
+				const labelField = row[ key + 'Label' ];
+				// Fall back to the shortened entity id if there is no corresponding label field
+				const label = labelField && labelField.value || nodeId.split( '/' ).pop();
 				node = {
 					id: nodeId,
 					label,

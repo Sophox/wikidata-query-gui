@@ -1,29 +1,35 @@
 export const GraphResultBrowserNodeBrowser = ( function ( $, vis, window, _ ) {
 	'use strict';
 
-	const SPARQL_PROPERTIES = 'SELECT ?p (SAMPLE(?pl) AS ?pl_) (COUNT(?o) AS ?count ) (group_concat(?ol;separator=", ") AS ?ol_)  WHERE {'
-			+ '<{entityUri}> ?p ?o .'
-			+ '   ?o <http://www.w3.org/2000/01/rdf-schema#label> ?ol .'
-			+ '    FILTER ( LANG(?ol) = "[AUTO_LANGUAGE]" )'
-			+ '    ?s <http://wikiba.se/ontology#directClaim> ?p .' + '    ?s rdfs:label ?pl .'
-			+ '    FILTER ( LANG(?pl) = "[AUTO_LANGUAGE]" )' + '} group by ?p';
+	const SPARQL_PROPERTIES = 'SELECT ?p (SAMPLE(?pl) AS ?pl_) (COUNT(?o) AS ?count) (group_concat(?ol;separator=", ") AS ?ol_) WHERE {'
+		+ '<{entityUri}> ?p ?o .'
+		+ '?o <http://www.w3.org/2000/01/rdf-schema#label> ?ol'
+		+ ' FILTER( LANG(?ol) = "[AUTO_LANGUAGE]" )'
+		+ '?s <http://wikiba.se/ontology#directClaim> ?p .'
+		+ '?s <http://www.w3.org/2000/01/rdf-schema#label> ?pl'
+		+ ' FILTER( LANG(?pl) = "[AUTO_LANGUAGE]" )'
+		+ '} GROUP BY ?p';
 
 	const SPARQL_ENTITES = 'SELECT ?o ?ol WHERE {'
-			+ '<{entityUri}> <{propertyUri}> ?o .'
-			+ '?o <http://www.w3.org/2000/01/rdf-schema#label> ?ol .'
-			+ 'FILTER ( LANG(?ol) = "[AUTO_LANGUAGE]" )' + '} LIMIT 50';
+		+ '<{entityUri}> <{propertyUri}> ?o .'
+		+ '?o <http://www.w3.org/2000/01/rdf-schema#label> ?ol'
+		+ ' FILTER( LANG(?ol) = "[AUTO_LANGUAGE]" )'
+		+ '} LIMIT 50';
 
-	const SPARQL_PROPERTIES_INCOMING = 'SELECT ?p (SAMPLE(?pl) AS ?pl_) (COUNT(?o) AS ?count ) (group_concat(?ol;separator=", ") AS ?ol_)  WHERE {'
-			+ '?o ?p <{entityUri}> .'
-			+ '   ?o <http://www.w3.org/2000/01/rdf-schema#label> ?ol .'
-			+ '    FILTER ( LANG(?ol) = "[AUTO_LANGUAGE]" )'
-			+ '    ?s <http://wikiba.se/ontology#directClaim> ?p .' + '    ?s rdfs:label ?pl .'
-			+ '    FILTER ( LANG(?pl) = "[AUTO_LANGUAGE]" )' + '} group by ?p';
+	const SPARQL_PROPERTIES_INCOMING = 'SELECT ?p (SAMPLE(?pl) AS ?pl_) (COUNT(?o) AS ?count) (group_concat(?ol;separator=", ") AS ?ol_) WHERE {'
+		+ '?o ?p <{entityUri}> .'
+		+ '?o <http://www.w3.org/2000/01/rdf-schema#label> ?ol'
+		+ ' FILTER( LANG(?ol) = "[AUTO_LANGUAGE]" )'
+		+ '?s <http://wikiba.se/ontology#directClaim> ?p .'
+		+ '?s <http://www.w3.org/2000/01/rdf-schema#label> ?pl'
+		+ ' FILTER( LANG(?pl) = "[AUTO_LANGUAGE]" )'
+		+ '} GROUP BY ?p';
 
 	const SPARQL_ENTITES_INCOMING = 'SELECT ?o ?ol WHERE {'
-			+ '?o <{propertyUri}> <{entityUri}> .'
-			+ '?o <http://www.w3.org/2000/01/rdf-schema#label> ?ol .'
-			+ 'FILTER ( LANG(?ol) = "[AUTO_LANGUAGE]" )' + '} LIMIT 50';
+		+ '?o <{propertyUri}> <{entityUri}> .'
+		+ '?o <http://www.w3.org/2000/01/rdf-schema#label> ?ol'
+		+ ' FILTER( LANG(?ol) = "[AUTO_LANGUAGE]" )'
+		+ '} LIMIT 50';
 
 	const EXPAND_TYPE_INCOMING = 'incoming';
 

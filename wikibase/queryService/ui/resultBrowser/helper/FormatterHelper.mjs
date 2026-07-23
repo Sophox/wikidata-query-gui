@@ -476,7 +476,12 @@ export const FormatterHelper = ( function ( $, moment ) {
 		} );
 		e.preventDefault();
 		const lang = $.i18n && $.i18n().locale || 'en';
-		const query = 'SELECT ?item ?itemLabel WHERE { BIND( <' + url + '> as ?item ).	SERVICE wikibase:label { bd:serviceParam wikibase:language "' + lang + '" } }';
+		const query = 'SELECT ?item ?itemLabel WHERE {' +
+			'BIND( <' + url + '> AS ?item ) .' +
+			'OPTIONAL { ?item <http://www.w3.org/2000/01/rdf-schema#label> ?itemLabel' +
+			' FILTER( LANG(?itemLabel) = "' + lang + '" ) }' +
+			// Note: GraphResultBrowser already takes care of the final fallback to the entity id
+			'}';
 		const embedUrl = 'embed.html#' + encodeURIComponent( '#defaultView:Graph\n' + query );
 		const top = $( window ).scrollTop() + 200;
 		$dialog.children( 'div.explorer-body' ).html( $( '<iframe frameBorder="0" scrolling="no"></iframe>' ).attr( 'src', embedUrl ) );

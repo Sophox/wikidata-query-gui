@@ -3,19 +3,31 @@ import { AbstractChartResultBrowser } from './AbstractChartResultBrowser.mjs';
 export const TreeResultBrowser = ( function ( $, _, window ) {
 	'use strict';
 
-	const SPARQL_ITEM_PROPERTIES = 'SELECT ?property ?propertyLabel ?value ?valueItemLabel ?valueImage WHERE {  ' +
-		'     {  ' +
-		'       SELECT ?property ?value ?valueImage ?valueItem WHERE {  ' +
-		'         BIND(<{ENTITY_URI}> AS ?item)  ' +
-		'         ?item ?prop ?value.  ' +
-		'         ?property wikibase:directClaim ?prop.  ' +
-		'         ?property rdf:type wikibase:Property.  ' +
-		'         OPTIONAL { ?value wdt:P18 ?valueImage. }  ' +
-		'         OPTIONAL { BIND(?value AS ?valueItem).  FILTER(STRSTARTS(STR(?value), STR(wd:))) }  ' +
-		'       }  ' +
-		'     }  ' +
-		'     SERVICE wikibase:label { bd:serviceParam wikibase:language "[AUTO_LANGUAGE],mul,en". }  ' +
-		'  }  ';
+	const SPARQL_ITEM_PROPERTIES = 'SELECT ?property ?propertyLabel ?value ?valueItemLabel ?valueImage WHERE {' +
+		'{' +
+		'  SELECT ?property ?value ?valueImage ?valueItem WHERE {' +
+		'    BIND(<{ENTITY_URI}> AS ?item)' +
+		'    ?item ?prop ?value .' +
+		'    ?property wikibase:directClaim ?prop .' +
+		'    ?property rdf:type wikibase:Property .' +
+		'    OPTIONAL { ?value wdt:P18 ?valueImage }' +
+		'    OPTIONAL { BIND(?value AS ?valueItem) FILTER(STRSTARTS(STR(?value), STR(wd:))) }' +
+		'  }' +
+		'}' +
+		'OPTIONAL { ?property <http://www.w3.org/2000/01/rdf-schema#label> ?propertyLabel' +
+		' FILTER( LANG(?propertyLabel) = "[AUTO_LANGUAGE]" ) }' +
+		'OPTIONAL { ?property <http://www.w3.org/2000/01/rdf-schema#label> ?propertyLabel' +
+		' FILTER( LANG(?propertyLabel) = "mul" ) }' +
+		'OPTIONAL { ?property <http://www.w3.org/2000/01/rdf-schema#label> ?propertyLabel' +
+		' FILTER( LANG(?propertyLabel) = "en" ) }' +
+		'OPTIONAL { ?value <http://www.w3.org/2000/01/rdf-schema#label> ?valueItemLabel' +
+		' FILTER( LANG(?valueItemLabel) = "[AUTO_LANGUAGE]" ) }' +
+		'OPTIONAL { ?value <http://www.w3.org/2000/01/rdf-schema#label> ?valueItemLabel' +
+		' FILTER( LANG(?valueItemLabel) = "mul" ) }' +
+		'OPTIONAL { ?value <http://www.w3.org/2000/01/rdf-schema#label> ?valueItemLabel' +
+		' FILTER( LANG(?valueItemLabel) = "en" ) }' +
+		// Note: The code below already takes care of the final fallback to the entity id
+		'}';
 
 	/**
 	 * A tree result browser
@@ -106,7 +118,6 @@ export const TreeResultBrowser = ( function ( $, _, window ) {
 	 */
 	SELF.prototype._extractNodes = function ( iterator, parentNode ) {
 		let prevRow = null;
-		let node = {};
 		let currentNode = null;
 		const nodes = {};
 		const format = this._getFormatter();
@@ -118,7 +129,7 @@ export const TreeResultBrowser = ( function ( $, _, window ) {
 			}
 
 			if ( field && field.value ) {
-
+				// This assumes the loop found e.g. ?property before ?propertyLabel
 				if ( currentNode && ( format.isLabel( field ) || format.isNumber( field ) ) ) {
 					nodes[currentNode].text = ( nodes[currentNode].text || '' ) + ' ' + field.value;
 				}
@@ -128,18 +139,27 @@ export const TreeResultBrowser = ( function ( $, _, window ) {
 				}
 
 				if ( format.isEntity( field ) ) {
-					node = {};
-					node.parent = currentNode || parentNode || '#';
-					node.id = node.parent + field.value;
-					node.url = field.value;
-					node.state = { opened: false };
-
-					nodes[node.id] = node;
-					currentNode = node.id;
+					const parent = currentNode || parentNode || '#';
+					const id = parent + field.value;
+					nodes[id] = {
+						id,
+						parent,
+						url: field.value,
+						state: { opened: false }
+					};
+					currentNode = id;
 				}
 			}
-
 		} );
+
+		for ( const id in nodes ) {
+			const node = nodes[ id ];
+			if ( !node.text ) {
+				// Fallback in case the loop above couldn't find the corresponding ?propertyLabel or
+				// ?valueItemLabel fields
+				node.text = node.url.split( '/' ).pop();
+			}
+		}
 
 		return nodes;
 	};
