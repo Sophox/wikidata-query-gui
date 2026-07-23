@@ -147,5 +147,7 @@
 	"wdqs-embed-button-edit-code-title": "Bu  sorğunu SPARQL redaktəçisi ilə redaktə et",
 	"wdqs-embed-explorer-button-incoming": "Giriş mündəraciyətləri göstər",
 	"wdqs-embed-explorer-button-outgoing": "Çıxan mündəraciyətləri göstər",
+	"wdqs-app-blazegraph-deprecation-banner-content": "Vikidata Sorğu Xidməti <a href=\"https://www.wikidata.org/wiki/Wikidata:SPARQL_query_service/WDQS_backend_update\">Blazegraph-dan köçürüləcək</a>. Yeni sistemi <a href=\"https://query-next.wikidata.org/\">query-next.wikidata.org</a> saytında sınaqdan keçirməyimizə kömək edin.",
+	"wdqs-app-qlever-migration-banner-content": "Wikidata Sorğu Xidmətinin <b>QLever</b> versiyasına xoş gəlmisiniz. QLever, Blazegraph ilə eyni SPARQL dilindən istifadə edir. Lakin, avtomatik olaraq prefiksləri və ya <a href=\"https://wikitech.wikimedia.org/wiki/Wikidata_Query_Service/Migration/label_and_mwapi_service_replacement_evaluation\">etiket xidmətini</a> daxil etmir. Sorğularınızı müvafiq olaraq yeniləməlisiniz.<br> Blazegraph versiyasına ehtiyacınız var? <a href=\"https://query.wikidata.org/\">query.wikidata.org</a> saytına daxil olun.",
 	"wdqs-app-graph-split-banner-content": "Sorğunuza elmi məqalələri təsvir edən maddələr daxildir? Qrafikin bölünməsi sizə təsir edir. Ətraflı məlumat üçün, zəhmət olmasa, <a href=\"https://www.wikidata.org/wiki/Wikidata:SPARQL_query_service/WDQS_graph_split\">kömək səhifəsini</a> oxuyun."
 }

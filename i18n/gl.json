@@ -146,5 +146,7 @@
 	"wdqs-embed-button-edit-code-title": "Editar esta consulta co editor SPARQL",
 	"wdqs-embed-explorer-button-incoming": "Amosar ligazóns entrantes",
 	"wdqs-embed-explorer-button-outgoing": "Amosar ligazóns saíntes",
+	"wdqs-app-blazegraph-deprecation-banner-content": "O servizo de consultas de Wikidata <a href=\"https://www.wikidata.org/wiki/Wikidata:SPARQL_query_service/WDQS_backend_update\">migrará desde Blazegraph</a>. Axúdanos a probar o novo servidor en <a href=\"https://query-next.wikidata.org/\">query-next.wikidata.org</a>.",
+	"wdqs-app-qlever-migration-banner-content": "Benvido á versión <b>QLever</b> do servizo de consultas de Wikidata. QLever usa a mesma linguaxe SPARQL que Blazegraph. Non obstante, non inclúe automaticamente prefixos nin o <a href=\"https://wikitech.wikimedia.org/wiki/Wikidata_Query_Service/Migration/label_and_mwapi_service_replacement_evaluation\">servizo de etiquetas</a>. Terás que actualizar as túas consultas segundo corresponda.<br>Necesitas a versión de Blazegraph? Visita <a href=\"https://query.wikidata.org/\">query.wikidata.org</a>.",
 	"wdqs-app-graph-split-banner-content": "A túa consulta inclúe elementos que describen artigos científicos? A división do gráfico afecta as túas consultas. Obtén máis información na <a href=\"https://www.wikidata.org/wiki/Wikidata:SPARQL_query_service/WDQS_graph_split\">páxina de axuda</a>."
 }

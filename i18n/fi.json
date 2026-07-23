@@ -149,5 +149,7 @@
 	"wdqs-embed-button-edit-code-title": "Muokkaa tätä kyselyä SPARQL-muokkaimella",
 	"wdqs-embed-explorer-button-incoming": "Näytä saapuvat linkit",
 	"wdqs-embed-explorer-button-outgoing": "Näytä lähtevät linkit",
+	"wdqs-app-blazegraph-deprecation-banner-content": "Wikidatan kyselypalvelu <a href=\"https://www.wikidata.org/wiki/Wikidata:SPARQL_query_service/WDQS_backend_update\">lopettaa Blazegraphin käytön\n</a>. Auta testaamaan uutta palvelinta osoitteessa <a href=\"https://query-next.wikidata.org/\">query-next.wikidata.org</a>.",
+	"wdqs-app-qlever-migration-banner-content": "Tervetuloa käyttämään Wikidatan kyselypalvelun <b>QLever</b>-versiota. QLever käyttää samaa SPARQL-kieltä kuin Blazegraph. Se ei kuitenkaan automaattisesti sisällytä etuliitteitä tai <a href=\"https://wikitech.wikimedia.org/wiki/Wikidata_Query_Service/Migration/label_and_mwapi_service_replacement_evaluation\">nimien hakupalvelua</a>. Kyselyitä tulee tarpeen mukaan päivittää.<br>Tarvitsetko Blazegraph-versiota? Siirry osoitteeseen <a href=\"https://query.wikidata.org/\">query.wikidata.org</a>.",
 	"wdqs-app-graph-split-banner-content": "Sisältääkö kyselysi tieteellisiä artikkeleita kuvaavia kohteita? Graafin jako vaikuttaa kyselyihisi. Lisätietoja tästä löytyy <a href\n=\"https://www.wikidata.org/wiki/Wikidata:SPARQL_query_service/WDQS_graph_split\">ohjesivulta</a>."
 }

@@ -142,5 +142,7 @@
 	"wdqs-embed-button-edit-code-title": "以 SPARQL 編輯器來編輯此查詢",
 	"wdqs-embed-explorer-button-incoming": "顯示導入連結",
 	"wdqs-embed-explorer-button-outgoing": "顯示導出連結",
+	"wdqs-app-blazegraph-deprecation-banner-content": "維基數據查詢服務將進行<a href=\"https://www.wikidata.org/wiki/Wikidata:SPARQL_query_service/WDQS_backend_update\">從 Blazegraph 遷移</a>。請在 <a href=\"https://query-next.wikidata.org/\">query-next.wikidata.org</a> 協助我們測試新的後端。",
+	"wdqs-app-qlever-migration-banner-content": "歡迎來到維基數據查詢服務的 <b>QLever</b> 版本。QLever 與 Blazegraph 相同使用 SPARQL 語言。不過，這不會自動進行包含前綴字元或<a href=\"https://wikitech.wikimedia.org/wiki/Wikidata_Query_Service/Migration/label_and_mwapi_service_replacement_evaluation\">標籤服務</a>。您需要相應更新您的查詢內容。<br>若需要 Blazegraph 版本，請參訪 <a href=\"https://query.wikidata.org/\">query.wikidata.org</a>。",
 	"wdqs-app-graph-split-banner-content": "您的查詢項目是否包含描述科學內容的條目？圖表分割會影響到您的查詢。請透過<a href=\"https://www.wikidata.org/wiki/Wikidata:SPARQL_query_service/WDQS_graph_split\">說明頁面</a>來了解更多。"
 }
