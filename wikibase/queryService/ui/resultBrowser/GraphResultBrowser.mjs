@@ -43,7 +43,6 @@ export const GraphResultBrowser = ( function ( $, vis, window, _ ) {
 	 *
 	 * @author Jonas Kress
 	 * @constructor
-	 *
 	 */
 	function SELF() {
 	}

@@ -32,30 +32,35 @@ export const ImageResultBrowser = ( function ( $, _ ) {
 
 	/**
 	 * the maximum height of items on the grid
+	 *
 	 * @private
 	 */
 	SELF.prototype._heightThreshold = 400;
 
 	/**
 	 * used to determine the minimum width of items on the grid
+	 *
 	 * @private
 	 */
 	SELF.prototype._widthThreshold = 70;
 
 	/**
 	 * the portion of the width of each item which is fixed (border, margin, etc.)
+	 *
 	 * @private
 	 */
 	SELF.prototype._fixedItemWidth = 0;
 
 	/**
 	 * the total width of the grid
+	 *
 	 * @private
 	 */
 	SELF.prototype._totalWidth = 0;
 
 	/**
 	 * the height of each line of summary on an item
+	 *
 	 * @private
 	 */
 	SELF.prototype._lineHeight = 0;
@@ -63,6 +68,7 @@ export const ImageResultBrowser = ( function ( $, _ ) {
 	/**
 	 * array of objects with items with images which have not yet been loaded,
 	 * along with their src values
+	 *
 	 * @private
 	 */
 	SELF.prototype._queue = null;

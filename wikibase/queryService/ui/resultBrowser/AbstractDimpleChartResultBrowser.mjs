@@ -19,7 +19,7 @@ export const AbstractDimpleChartResultBrowser = ( function ( $, _, d3, window, d
 	SELF.prototype = new AbstractChartResultBrowser();
 
 	/**
-	 * @property {object}
+	 * @property {Object}
 	 * @private
 	 */
 	SELF.prototype._dataColumns = null;

@@ -69,25 +69,25 @@ export const GraphResultBrowserNodeBrowser = ( function ( $, vis, window, _ ) {
 	SELF.prototype._selectedNodeId = null;
 
 	/**
-	 * @property {object}
+	 * @property {Object}
 	 * @private
 	 */
 	SELF.prototype._temporaryNodes = {};
 
 	/**
-	 * @property {object}
+	 * @property {Object}
 	 * @private
 	 */
 	SELF.prototype._incomingTemporaryNodes = {};
 
 	/**
-	 * @property {object}
+	 * @property {Object}
 	 * @private
 	 */
 	SELF.prototype._temporaryEdges = {};
 
 	/**
-	 * @property {object}
+	 * @property {Object}
 	 * @private
 	 */
 	SELF.prototype._incomingTemporaryEdges = {};

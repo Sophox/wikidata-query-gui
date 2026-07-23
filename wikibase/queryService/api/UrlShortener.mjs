@@ -55,6 +55,7 @@ export const UrlShortener = ( function ( $ ) {
 
 	/**
 	 * Service provider chosen by config.
+	 *
 	 * @property {jQuery.Promise}
 	 * @private
 	 */

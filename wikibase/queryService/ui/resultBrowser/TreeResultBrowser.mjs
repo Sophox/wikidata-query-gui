@@ -40,13 +40,13 @@ export const TreeResultBrowser = ( function ( $, _, window ) {
 	SELF.prototype._isDrawable = false;
 
 	/**
-	 * @property {object}
+	 * @property {Object}
 	 * @private
 	 */
 	SELF.prototype._jsTree = null;
 
 	/**
-	 * @property {object}
+	 * @property {Object}
 	 * @private
 	 */
 	SELF.prototype._nodes = null;

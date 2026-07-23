@@ -29,7 +29,7 @@ export const NoOpTracking = ( function ( $ ) {
 	 * @param {string} metricName
 	 * @param {number} value
 	 * @param {string} valueType
-	 * @param {object} labels
+	 * @param {Object} labels
 	 *
 	 * @return {jQuery.Promise}
 	 */

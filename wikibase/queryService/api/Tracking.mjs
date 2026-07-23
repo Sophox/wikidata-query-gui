@@ -52,8 +52,8 @@ export const Tracking = ( function ( $ ) {
 
 	/**
 	 * @param {string} metricName
-	 * @param {number} [value]
-	 * @param {string} [valueType]
+	 * @param {number} value
+	 * @param {string} valueType
 	 * @param {Object.<string,string>} [labels={}]
 	 *
 	 * @return {jQuery.Promise}

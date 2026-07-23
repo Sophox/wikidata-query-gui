@@ -121,6 +121,7 @@ export const AbstractResultBrowser = ( function ( $ ) {
 
 	/**
 	 * Callback used by _iterateResult
+	 *
 	 * @param {Object} field
 	 * @param {string} key of the field
 	 * @param {Object} row

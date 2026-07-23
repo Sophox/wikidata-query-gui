@@ -6,6 +6,7 @@ export const CoordinateResultBrowser = ( function ( $, L, d3, _, wellknown, wind
 
 	/**
 	 * A list of datatypes that contain geo:wktLiteral values conforming with GeoSPARQL.
+	 *
 	 * @private
 	 */
 	const MAP_DATATYPES = [
@@ -17,6 +18,7 @@ export const CoordinateResultBrowser = ( function ( $, L, d3, _, wellknown, wind
 	/**
 	 * A list of coordinate reference systems / spatial reference systems
 	 * that refer to Earth and use longitude-latitude axis order.
+	 *
 	 * @private
 	 */
 	const EARTH_LONGLAT_SYSTEMS = [
@@ -57,7 +59,6 @@ export const CoordinateResultBrowser = ( function ( $, L, d3, _, wellknown, wind
 	 * @author Jonas Kress
 	 * @author Katie Filbert
 	 * @constructor
-	 *
 	 */
 	function SELF() {
 		this._markerGroupColors = {};
@@ -118,6 +119,7 @@ export const CoordinateResultBrowser = ( function ( $, L, d3, _, wellknown, wind
 	 * Sparse map from group to last-seen RGB color (?rgb column) for that group.
 	 * _getMarkerGroupColor uses this map to look up colors,
 	 * falling back to a static color map if no RGB color was recorded for a group.
+	 *
 	 * @property {Object}
 	 * @private
 	 */
@@ -125,6 +127,7 @@ export const CoordinateResultBrowser = ( function ( $, L, d3, _, wellknown, wind
 
 	/**
 	 * Maps group name to a certain color
+	 *
 	 * @private
 	 */
 	SELF.prototype._getMarkerGroupColor = null;

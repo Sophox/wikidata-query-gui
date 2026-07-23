@@ -13,7 +13,6 @@ export const PolestarResultBrowser = ( function ( $, window, _ ) {
 	 * @licence GNU GPL v2+
 	 *
 	 * @constructor
-	 *
 	 */
 	function SELF() {
 	}

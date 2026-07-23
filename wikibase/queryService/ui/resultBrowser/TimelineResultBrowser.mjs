@@ -21,7 +21,6 @@ export const TimelineResultBrowser = ( function ( $, vis, window, _ ) {
 	 *
 	 * @author Jonas Kress
 	 * @constructor
-	 *
 	 */
 	function SELF() {
 	}

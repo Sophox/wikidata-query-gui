@@ -282,7 +282,7 @@ export const Sparql = ( function ( $ ) {
 	/**
 	 * Get error of the submitted query if it has failed
 	 *
-	 * @return {object}
+	 * @return {Object}
 	 */
 	SELF.prototype.getError = function () {
 		return this._error;
@@ -558,7 +558,7 @@ export const Sparql = ( function ( $ ) {
 	/**
 	 * Get the result of the submitted query as GeoJSON
 	 *
-	 * @return {object}
+	 * @return {Object}
 	 */
 	SELF.prototype.getResultAsGeoJson = function () {
 		let output = [];
@@ -594,7 +594,7 @@ export const Sparql = ( function ( $ ) {
 	/**
 	 * Get the result of the submitted query as GPX
 	 *
-	 * @return {object}
+	 * @return {Object}
 	 */
 	SELF.prototype.getResultAsGPX = function () {
 		let output = [];
@@ -650,7 +650,7 @@ export const Sparql = ( function ( $ ) {
 	/**
 	 * Get the result of the submitted query as KML
 	 *
-	 * @return {object}
+	 * @return {Object}
 	 */
 	SELF.prototype.getResultAsKML = function () {
 		let output = [];
@@ -705,6 +705,7 @@ export const Sparql = ( function ( $ ) {
 
 	/**
 	 * Escape values for XML output
+	 *
 	 * @private
 	 */
 	SELF.prototype._escapeValuesForXML = function ( value ) {
@@ -717,6 +718,7 @@ export const Sparql = ( function ( $ ) {
 
 	/**
 	 * Extract coordinates from WKT literal
+	 *
 	 * @private
 	 */
 	SELF.prototype._extractCoordinatesFromWKTLiteral = function ( value ) {

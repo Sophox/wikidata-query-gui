@@ -304,7 +304,7 @@ export const ResultView = ( function ( $, download, window ) {
 	/**
 	 * Render a given SPARQL query
 	 *
-	 * @param {String} query
+	 * @param {string} query
 	 * @return {JQuery.Promise}
 	 */
 	SELF.prototype.draw = function ( query ) {
@@ -349,7 +349,7 @@ export const ResultView = ( function ( $, download, window ) {
 	/**
 	 * Render a preview of the given SPARQL query
 	 *
-	 * @param {String} query
+	 * @param {string} query
 	 * @return {JQuery.Promise}
 	 */
 	SELF.prototype.drawPreview = function ( query ) {

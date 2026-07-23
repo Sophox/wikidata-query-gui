@@ -95,7 +95,7 @@ export const FormatterHelper = ( function ( $, moment ) {
 
 	/**
 	 * @param {string} key
-	 * @param {object} row
+	 * @param {Object} row
 	 * @return {boolean}
 	 * @private
 	 */
@@ -113,7 +113,7 @@ export const FormatterHelper = ( function ( $, moment ) {
 	};
 
 	/**
-	 * @param {object} row
+	 * @param {Object} row
 	 * @param {string} key
 	 * @return {string|null}
 	 * @private
@@ -580,7 +580,7 @@ export const FormatterHelper = ( function ( $, moment ) {
 	 * to calculate the luminance (Y coordinate in the CIE XYZ model).
 	 *
 	 * @param {string} color as six hex digits (no #)
-	 * @return {Number} luminance of the color, or NaN if the color string is invalid
+	 * @return {number} luminance of the color, or NaN if the color string is invalid
 	 */
 	SELF.prototype.calculateLuminance = function ( color ) {
 		let r = parseInt( color.substr( 1, 2 ), 16 ) / 255;
