@@ -69,6 +69,8 @@
 	"wdqs-app-result-svg": "SVG-bilde",
 	"wdqs-app-result-html": "HTML-tabell",
 	"wdqs-app-result-geojson": "GeoJSON-fil",
+	"wdqs-app-result-gpx": "GPX-fil",
+	"wdqs-app-result-kml": "KML-fil",
 	"wdqs-app-shorturl-page-title": "Kort URL til denne siden",
 	"wdqs-app-editor-placeholder": "(Sett inn en SPARQL-spørring eller velg et spørringseksempel)",
 	"wdqs-app-editor-addprefixes": "Legg til standardprefikser",

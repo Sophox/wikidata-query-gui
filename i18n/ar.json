@@ -158,5 +158,7 @@
 	"wdqs-embed-button-edit-code-title": "تعديل هذا الاستعلام بمحرر سباركل",
 	"wdqs-embed-explorer-button-incoming": "عرض الروابط الواردة",
 	"wdqs-embed-explorer-button-outgoing": "إظهار الروابط الصادرة",
+	"wdqs-app-blazegraph-deprecation-banner-content": "سيتم <a href=\"https://www.wikidata.org/wiki/Wikidata:SPARQL_query_service/WDQS_backend_update\">نقل خدمة استعلام ويكي بيانات من Blazegraph</a> . ساعدنا في اختبار الواجهة الخلفية الجديدة على <a href=\"https://query-next.wikidata.org/\">query-next.wikidata.org</a> .",
+	"wdqs-app-qlever-migration-banner-content": "أهلاً بكم في إصدار <b>QLever</b> من خدمة استعلام Wikidata. يستخدم QLever لغة SPARQL نفسها المستخدمة في Blazegraph. مع ذلك، فهو لا يتضمن البادئات أو <a href=\"https://wikitech.wikimedia.org/wiki/Wikidata_Query_Service/Migration/label_and_mwapi_service_replacement_evaluation\">خدمة التصنيفات</a> تلقائيًا. ستحتاجون إلى تحديث استعلاماتكم وفقًا لذلك.<br> هل تحتاج إلى نسخة Blazegraph؟ تفضل بزيارة <a href=\"https://query.wikidata.org/\">query.wikidata.org</a> .",
 	"wdqs-app-graph-split-banner-content": "هل يتضمن استعلامك عناصر تصف مقالات علمية؟ يؤثر تقسيم الرسم البياني على استعلاماتك. يُرجى الاطلاع على المزيد حوله في <a href=\"https://www.wikidata.org/wiki/Wikidata:SPARQL_query_service/WDQS_graph_split\">صفحة المساعدة</a> هذه."
 }

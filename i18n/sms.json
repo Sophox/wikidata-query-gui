@@ -37,6 +37,8 @@
 	"wdqs-app-result-svg": "SVG-kartt",
 	"wdqs-app-result-html": "HTML-taullõõǥǥ",
 	"wdqs-app-result-geojson": "GeoJSON-teâttõõzz",
+	"wdqs-app-result-gpx": "GPX-teâttõs",
+	"wdqs-app-result-kml": "KML-teâttõs",
 	"wdqs-app-shorturl-page-title": "Vuäʹnkõs URL-addrõs tän sijddu",
 	"wdqs-app-resultbrowser-response-summary": "{{PLURAL:$1|$1 puåđõssâd|1=puåđõs|2=2 puåđõõzz|3=3 puåđõõzz|4=4 puåđõõzz|5=5 puåđõõzz|6=6 puåđõõzz}}. Ooccmõš piiʹšti $2&nbsp;ms.",
 	"wdqs-app-resultbrowser-table": "Taullõk",
