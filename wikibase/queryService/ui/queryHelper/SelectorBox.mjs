@@ -1,253 +1,11 @@
 import { api as wikibaseQueryServiceApi } from '../../api/api.mjs';
 import { i18n } from '../../ui/i18n/i18n.mjs';
+import { createQueryTemplater } from './SelectorBoxQueryTemplater.mjs';
 
 export const SelectorBox = ( function ( $ ) {
 	'use strict';
 
 	const SPARQL_TIMEOUT = 4 * 1000;
-
-	/* jshint multistr: true */
-	const SPARQL_QUERY = {
-		item: {
-			suggest: // Find items that are used with a specifc property
-					'SELECT ?id ?label ?description WHERE {\
-					hint:Query hint:optimizer "None".\
-							{\
-								SELECT DISTINCT ?id WHERE { ?i <{PROPERTY_URI}> ?id. }\
-								LIMIT 100\
-							}\
-						?id rdfs:label ?label.\
-						?id schema:description ?description.\
-						FILTER((LANG(?label)) = "{LANGUAGE}")\
-						FILTER((LANG(?description)) = "{LANGUAGE}")\
-					}\
-					LIMIT 100',
-			genericSuggest: function () { // Find items that are most often used with the first selected item of the current query
-				const popularItemsTemplate =// Find items that have topic's main template
-						'SELECT ?id ?label ?description WHERE {\
-						hint:Query hint:optimizer "None".\
-							{\
-								SELECT DISTINCT ?id WHERE { ?id wdt:P1424 ?p. }\
-								LIMIT 100\
-							}\
-							?id rdfs:label ?label.\
-							?id schema:description ?description.\
-							FILTER((LANG(?label)) = "{LANGUAGE}")\
-							FILTER((LANG(?description)) = "{LANGUAGE}")\
-						}\
-						LIMIT 100';
-				if ( this._query.getTriples().length === 0 ) {
-					return popularItemsTemplate;
-				}
-
-				const template = '{PREFIXES}\n\
-						SELECT ?id ?label ?description ?property (?count as ?rank) WITH {\n\
-							{QUERY}\n\
-						} AS %query WITH {\n\
-							SELECT ({VARIABLE} AS ?item) WHERE {\n\
-								INCLUDE %query.\n\
-							}\n\
-						} AS %item WITH {\n\
-							SELECT ?value ?property (COUNT(?statement) AS ?count) WHERE {\n\
-								INCLUDE %item.\n\
-								?item ?p ?statement.\n\
-								?statement ?ps ?value.\n\
-								?property a wikibase:Property; wikibase:claim ?p; wikibase:statementProperty ?ps.\n\
-							}\n\
-							GROUP BY ?value ?property\n\
-							HAVING(isIRI(?value) && STRSTARTS(STR(?value), STR(wd:Q)))\n\
-							ORDER BY DESC(?count)\n\
-							LIMIT 100\n\
-						} AS %values WHERE {\n\
-							INCLUDE %values.\n\
-							BIND(?value AS ?id).\n\
-							SERVICE wikibase:label {\n\
-								bd:serviceParam wikibase:language "[AUTO_LANGUAGE],mul,en".\n\
-								?id rdfs:label ?label; schema:description ?description.\n\
-							}\n\
-						}\n\
-						ORDER BY DESC(?count)';
-				const variable = this._query.getBoundVariables().shift() || this._query.getTripleVariables().shift();
-				let query = this._query.clone().setLimit( 1000 )
-					.removeService( 'http://wikiba.se/ontology#label' )
-					.addVariable( variable )
-					.getQueryString();
-				const prefixes = query.match( /.*\bPREFIX\b(.*)/gi ).join( '\n' );
-
-				query = query.replace( /.*\bPREFIX\b.*/gi, '' );
-				return template.replace( '{QUERY}', query )
-					.replace( '{VARIABLE}', variable )
-					.replace( '{PREFIXES}', prefixes );
-			},
-			search: null,
-			/* Disable for now as requested by Smalyshev
-					'SELECT ?id ?label ?description WHERE {\
-						hint:Query hint:optimizer "None".\
-							{\
-								SELECT DISTINCT ?id WHERE { ?i <{PROPERTY_URI}> ?id. }\
-							}\
-						?id rdfs:label ?label.\
-						?id schema:description ?description.\
-						FILTER((LANG(?label)) = "{LANGUAGE}")\
-						FILTER((LANG(?description)) = "{LANGUAGE}")\
-						FILTER(STRSTARTS(LCASE(?label), LCASE("{TERM}")))\
-					}\
-					LIMIT 20',
-			*/
-			instanceOf: // Find items that are used with property 'instance of'
-					'SELECT ?id ?label ?description WHERE {\
-					hint:Query hint:optimizer "None".\
-						{\
-							SELECT DISTINCT ?id WHERE { ?i wdt:P31 ?id. }\
-							LIMIT 100\
-						}\
-						?id rdfs:label ?label.\
-						?id schema:description ?description.\
-						FILTER((LANG(?label)) = "en")\
-						FILTER((LANG(?description)) = "en")\
-					}\
-					LIMIT 100'
-		},
-		property: {
-			suggest: // Find properties that are used with a specific item
-				'SELECT ?id ?label ?description WHERE {\
-				hint:Query hint:optimizer "None".\
-					{\
-						SELECT DISTINCT ?id WHERE {\
-						?i ?prop <{ITEM_URI}>.\
-						?id ?x ?prop.\
-						?id rdf:type wikibase:Property.\
-						}\
-						LIMIT 100\
-					}\
-				?id rdfs:label ?label.\
-				?id schema:description ?description.\
-				FILTER((LANG(?label)) = "{LANGUAGE}")\
-				FILTER((LANG(?description)) = "{LANGUAGE}")\
-				}\
-				LIMIT 100',
-			genericSuggest: function () { // Find properties that are most often used with the first selected item of the current query
-
-				const genericTemplate = // Find properties that are most often used with all items
-				'SELECT ?id ?label ?description (?count as ?rank) WITH {\
-					SELECT ?pred (COUNT(?value) AS ?count) WHERE\
-					{\
-					?subj ?pred ?value .\
-					} GROUP BY ?pred ORDER BY DESC(?count) LIMIT 1000\
-					} AS %inner\
-				WHERE {\
-					INCLUDE %inner\
-					?id wikibase:claim ?pred.\
-					?id rdfs:label ?label.\
-					?id schema:description ?description.\
-					FILTER((LANG(?label)) = "en")\
-					FILTER((LANG(?description)) = "en")\
-				} ORDER BY DESC(?count)\
-				LIMIT 100';
-
-				if ( this._query.getTriples().length === 0 ) {
-					return genericTemplate;
-				}
-
-				const template = '{PREFIXES}\n\
-					SELECT ?id ?label ?description (?count as ?rank) WITH {\n\
-						{QUERY}\n\
-					} AS %query WITH {\n\
-						SELECT ({VARIABLE} AS ?item) WHERE {\n\
-							INCLUDE %query.\n\
-						}\n\
-					} AS %item WITH {\n\
-						SELECT ?property (COUNT(?statement) AS ?count) WHERE {\n\
-							INCLUDE %item.\n\
-							?item ?p ?statement.\n\
-							?property a wikibase:Property; wikibase:claim ?p.\n\
-						}\n\
-						GROUP BY ?property\n\
-						ORDER BY DESC(?count)\n\
-						LIMIT 100\n\
-					} AS %properties WHERE {\n\
-						INCLUDE %properties.\n\
-						BIND(?property AS ?id).\n\
-						SERVICE wikibase:label {\n\
-							bd:serviceParam wikibase:language "[AUTO_LANGUAGE],mul,en".\n\
-							?id rdfs:label ?label; schema:description ?description.\n\
-						}\n\
-					}\n\
-					ORDER BY DESC(?count)';
-				const variable = this._query.getBoundVariables().shift() || this._query.getTripleVariables().shift();
-				let query = this._query.clone()
-					.setLimit( 500 )
-					.removeService( 'http://wikiba.se/ontology#label' )
-					.addVariable( variable )
-					.getQueryString();
-				const prefixes = query.match( /.*\bPREFIX\b(.*)/gi ).join( '\n' );
-
-				query = query.replace( /.*\bPREFIX\b.*/gi, '' );
-				return template.replace( '{QUERY}', query )
-					.replace( '{VARIABLE}', variable )
-					.replace( '{PREFIXES}', prefixes );
-			},
-			search: null,
-			/* Find properties that are most often used with a specific item and filter with term prefix
-				'SELECT ?id ?label ?description WHERE {\
-					{\
-					SELECT ?id (COUNT(?id) AS ?count) WHERE {\
-						?i ?prop <{ITEM_URI}>.\
-						?id ?x ?prop.\
-						?id rdf:type wikibase:Property.\
-						}\
-						GROUP BY ?id\
-					}\
-				?id rdfs:label ?label.\
-				?id schema:description ?description.\
-				FILTER((LANG(?label)) = "{LANGUAGE}")\
-				FILTER((LANG(?description)) = "{LANGUAGE}")\
-				FILTER(STRSTARTS(LCASE(?label), LCASE("{TERM}")))\
-				}\
-				ORDER BY DESC(?count)\
-				LIMIT 20',
-			*/
-			seeAlso: // Read see also property from a specific property
-				'SELECT ?id ?label ?description WHERE {\
-					BIND( <{PROPERTY_URI}> as ?prop).\
-					?props ?x  ?prop.\
-					?props rdf:type wikibase:Property.\
-					?props wdt:P1659 ?id.\
-					?id rdfs:label ?label.\
-					?id schema:description ?description.\
-					FILTER((LANG(?label)) = "{LANGUAGE}")\
-					FILTER((LANG(?description)) = "{LANGUAGE}")\
-				}'
-		},
-
-		sparql: {
-			search:
-				'SELECT ?id ?label ?description WITH {\
-					{SPARQL}\
-					} AS %inner\
-				WHERE {\
-					INCLUDE %inner\
-					?id rdfs:label ?label.\
-					?id schema:description ?description.\
-					FILTER((LANG(?label)) = "{LANGUAGE}")\
-					FILTER((LANG(?description)) = "{LANGUAGE}")\
-					FILTER(STRSTARTS(LCASE(?label), LCASE("{TERM}")))\
-				} ORDER BY DESC(?count)\
-				LIMIT 100',
-			suggest:
-				'SELECT ?id ?label ?description WITH {\
-				{SPARQL}\
-				} AS %inner\
-			WHERE {\
-				INCLUDE %inner\
-				?id rdfs:label ?label.\
-				?id schema:description ?description.\
-				FILTER((LANG(?label)) = "{LANGUAGE}")\
-				FILTER((LANG(?description)) = "{LANGUAGE}")\
-			} ORDER BY DESC(?count)\
-			LIMIT 100'
-		}
-	};
 
 	/**
 	 * A selector box for selecting and changing properties and items
@@ -263,6 +21,7 @@ export const SelectorBox = ( function ( $ ) {
 	function SELF( api, sparqlApi ) {
 		this._api = api || new wikibaseQueryServiceApi.Wikibase();
 		this._sparqlApi = sparqlApi;
+		this._queryTemplater = createQueryTemplater( sparqlApi.isBlazegraphCompatible() );
 	}
 
 	/**
@@ -406,6 +165,7 @@ export const SelectorBox = ( function ( $ ) {
 	 */
 	SELF.prototype._suggestPropertyId = function ( id ) {
 		const deferred = $.Deferred();
+		/* jshint multistr: true */
 		const query = 'SELECT ?id (COUNT(?id) AS ?count) WHERE { { SELECT ?id WHERE {\
 						?i ?prop wd:{ITEM_ID}.\
 						?id wikibase:directClaim ?prop.\
@@ -583,14 +343,15 @@ export const SelectorBox = ( function ( $ ) {
 	 */
 	SELF.prototype._getSparqlTemplateDefinition = function ( term, type, triple, sparql ) {
 		if ( sparql ) {
+			const query = this._queryTemplater.getSparqlQueries();
 			if ( term ) {
-				return SPARQL_QUERY.sparql.search;
+				return query.search;
 			}
 
-			return SPARQL_QUERY.sparql.suggest;
+			return query.suggest;
 		}
 
-		const query = SPARQL_QUERY[ type ];
+		const query = this._queryTemplater.getQueriesByEntityType( type );
 		if ( term && term.trim() !== '' ) {
 			if ( !triple ) {
 				return null;

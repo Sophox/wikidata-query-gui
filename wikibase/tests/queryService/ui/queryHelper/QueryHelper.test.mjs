@@ -1,6 +1,7 @@
 import { QueryHelper } from '../../../../queryService/ui/queryHelper/QueryHelper.mjs';
 import { SelectorBox } from '../../../../queryService/ui/queryHelper/SelectorBox.mjs';
 import { api as wikibaseQueryServiceApi } from '../../../../queryService/api/api.mjs';
+import { Sparql } from '../../../../queryService/api/Sparql.mjs';
 
 ( function ( $, QUnit, sinon ) {
 	'use strict';
@@ -75,7 +76,8 @@ import { api as wikibaseQueryServiceApi } from '../../../../queryService/api/api
 	QUnit.test( 'When instantiating QueryHelper there should be no error ', function ( assert ) {
 		assert.expect( 2 );
 		const api = new wikibaseQueryServiceApi.Wikibase();
-		const selectorBox = new SelectorBox( api, { /* dummy */ } );
+		const sparqlApi = new Sparql( 'https://example.com' );
+		const selectorBox = new SelectorBox( api, sparqlApi );
 		const qh = new QueryHelper( api, selectorBox );
 
 		assert.ok( true, 'Instantiating must not throw an error' );
@@ -104,7 +106,8 @@ import { api as wikibaseQueryServiceApi } from '../../../../queryService/api/api
 				} ).promise();
 			} );
 
-			const selectorBox = new SelectorBox( api, { /* dummy */ } );
+			const sparqlApi = new Sparql( 'https://example.com' );
+			const selectorBox = new SelectorBox( api, sparqlApi );
 			const qh = new QueryHelper( api, selectorBox );
 			qh.setQuery( testCase.sparqlIn );
 
