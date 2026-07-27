@@ -199,7 +199,7 @@ export const Rdf = ( function ( $ ) {
 
 		const word = line.substring( left, right );
 		return {
-			word: word,
+			word,
 			start: left,
 			end: right
 		};

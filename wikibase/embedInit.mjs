@@ -79,7 +79,7 @@ import Cookies from '../node_modules/js-cookie/dist/js.cookie.mjs';
 			config.i18nLoad( lang )
 		).done( function () {
 			$( 'body' ).i18n();
-			$( 'html' ).attr( { lang: lang, dir: $.uls.data.getDir( lang ) } );
+			$( 'html' ).attr( { lang, dir: $.uls.data.getDir( lang ) } );
 
 			resultView.draw( query ).then( function () {
 				$( '.logo' ).hide();

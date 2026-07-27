@@ -27,7 +27,7 @@ import { TooltipRepository } from '../../../../../queryService/ui/editor/tooltip
 	const getItemResponse = ( id, label = 'label', description = 'description' ) => {
 		return {
 			type: 'item',
-			id: id,
+			id,
 			labels: label === null ? {} : {
 				'de-formal': {
 					value: label,

@@ -2,6 +2,7 @@ import { CONFIG } from '../config.mjs';
 
 ( function ( $, QUnit ) {
 	'use strict';
+
 	const oldGetJson = $.getJSON;
 
 	QUnit.module(

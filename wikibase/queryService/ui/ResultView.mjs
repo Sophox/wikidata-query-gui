@@ -542,7 +542,7 @@ export const ResultView = ( function ( $, download, window ) {
 			}
 		}
 
-		return { defaultName: defaultName, optionsMap: optionsMap };
+		return { defaultName, optionsMap };
 	};
 
 	/**
@@ -713,12 +713,12 @@ export const ResultView = ( function ( $, download, window ) {
 				const data = handler();
 
 				if ( data ) {
-					self._trackStats( 'buttonClick_total', 1, 'c', { name: 'download', filename: filename, status: 'success' } );
+					self._trackStats( 'buttonClick_total', 1, 'c', { name: 'download', filename, status: 'success' } );
 					download( data, filename, mimetype );
 				} else {
 					window.console.warn( 'Unable to create ' + filename + ' download' );
 					self._track( 'buttonClick.downloadError.' + filename );
-					self._trackStats( 'buttonClick_total', 1, 'c', { name: 'download', filename: filename, status: 'error' } );
+					self._trackStats( 'buttonClick_total', 1, 'c', { name: 'download', filename, status: 'error' } );
 				}
 			};
 		};
@@ -755,7 +755,7 @@ export const ResultView = ( function ( $, download, window ) {
 					self._drawResult( b.object );
 					self._selectedResultBrowser = key;
 					self._track( 'buttonClick.display.' + key );
-					self._trackStats( 'buttonClick_total', 1, 'c', { name: 'display', key: key } );
+					self._trackStats( 'buttonClick_total', 1, 'c', { name: 'display', key } );
 					return false;
 				} );
 			} else {

@@ -152,7 +152,7 @@ export const FormatterHelper = ( function ( $, moment ) {
 				}
 
 				const $link = $( '<a>' ).attr( {
-					title: title,
+					title,
 					href: value,
 					target: '_blank',
 					class: 'item-link',

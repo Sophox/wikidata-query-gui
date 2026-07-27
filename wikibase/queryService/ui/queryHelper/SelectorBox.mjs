@@ -653,11 +653,11 @@ export const SelectorBox = ( function ( $ ) {
 				const id = d.id.value.split( '/' ).pop();
 				const propertyId = d.property && d.property.value.split( '/' ).pop() || null;
 				return {
-					id: id,
+					id,
 					text: d.label.value,
 					data: {
-						id: id,
-						propertyId: propertyId,
+						id,
+						propertyId,
 						description: d.description && d.description.value || '',
 						rank: d.rank && d.rank.value || null
 					}
@@ -724,7 +724,7 @@ export const SelectorBox = ( function ( $ ) {
 			templateResult: formatter,
 			ajax: {
 				delay: 250,
-				transport: transport
+				transport
 			},
 			cache: true
 		} );

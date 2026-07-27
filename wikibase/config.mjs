@@ -100,8 +100,8 @@ export const CONFIG = ( function ( window, $ ) {
 	}
 
 	return {
-		getConfig: getConfig,
-		reset: reset
+		getConfig,
+		reset
 	};
 
 } )( window, jQuery );

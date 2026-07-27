@@ -41,7 +41,7 @@ export const MultiDimensionResultBrowser = ( function ( $, d3, window ) {
 
 			if ( !dimensions[key] ) {
 				const d = {
-					key: key,
+					key,
 					description: key,
 					type: 'STRING'
 				};

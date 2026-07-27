@@ -307,7 +307,7 @@ export const Sparql = ( function ( $ ) {
 		const right = pos;
 		const word = line.substring( left, right );
 		return {
-			word: word,
+			word,
 			start: left,
 			end: right
 		};

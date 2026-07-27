@@ -181,7 +181,7 @@ export const Sparql = ( function ( $ ) {
 				Accept: 'application/sparql-results+json',
 				'Api-User-Agent': 'query-service-ui (' + window.location.protocol + '//' + window.location.host + ')'
 			},
-			data: data
+			data
 		};
 		function done( data, textStatus, request ) {
 			self._executionTime = Date.now() - self._executionTime;
@@ -729,7 +729,7 @@ export const Sparql = ( function ( $ ) {
 				const lon = parseFloat( coords[0] );
 				const lat = parseFloat( coords[1] );
 				if ( !isNaN( lon ) && !isNaN( lat ) ) {
-					return { valid: true, lat: lat, lon: lon };
+					return { valid: true, lat, lon };
 				}
 			}
 		}

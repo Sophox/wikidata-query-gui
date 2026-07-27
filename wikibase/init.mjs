@@ -71,7 +71,7 @@ import Cookies from '../node_modules/js-cookie/dist/js.cookie.mjs';
 					);
 				}
 
-				$( 'html' ).attr( { lang: lang, dir: $.uls.data.getDir( lang ) } );
+				$( 'html' ).attr( { lang, dir: $.uls.data.getDir( lang ) } );
 				app.resizeNavbar();
 				if ( callback ) {
 					callback();

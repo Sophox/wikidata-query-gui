@@ -17,7 +17,7 @@ import { App } from '../../../queryService/ui/App.mjs';
 		stubAppendChild.callsFake( function ( a ) {
 			const url = $( a ).attr( 'href' );
 
-			$.ajax( { url: url, dataType: 'text' } ).then( function ( response ) {
+			$.ajax( { url, dataType: 'text' } ).then( function ( response ) {
 				assert.strictEqual( data, response, 'original data and blob data should be the same' );
 
 				URL.revokeObjectURL( url );

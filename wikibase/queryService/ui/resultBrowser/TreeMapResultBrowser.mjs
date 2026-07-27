@@ -41,10 +41,7 @@ export const TreeMapResultBrowser = ( function ( $, d3, window ) {
 		this._iterateResult( function ( field, key, row ) {
 			if ( row !== prevRow ) {
 				if ( prevRow !== null ) {
-					layer.data = {
-						size: size,
-						url: url
-					};
+					layer.data = { size, url };
 					size = null;
 					url = null;
 					layer = data;
@@ -67,15 +64,12 @@ export const TreeMapResultBrowser = ( function ( $, d3, window ) {
 			}
 		} );
 
-		layer.data = {
-			size: size,
-			url: url
-		};
+		layer.data = { size, url };
 
 		const children = this._createTreeData( data );
 		const treeData = {
 			name: 'treeMap',
-			children: children
+			children
 		};
 
 		this._draw( $element, treeData );
@@ -97,7 +91,7 @@ export const TreeMapResultBrowser = ( function ( $, d3, window ) {
 				node = {
 					id: key,
 					name: key,
-					children: children
+					children
 				};
 			} else {
 				let size = 1;
@@ -110,8 +104,8 @@ export const TreeMapResultBrowser = ( function ( $, d3, window ) {
 				node = {
 					id: id + Math.random(),
 					name: key,
-					size: size,
-					url: url
+					size,
+					url
 				};
 			}
 			nodes.push( node );

@@ -153,7 +153,7 @@ export const TableResultBrowser = ( function ( $, window ) {
 				return {
 					title: column,
 					field: column,
-					events: events,
+					events,
 					sortable: true,
 					sorter: $.proxy( self._sorter.generic, self )
 				};

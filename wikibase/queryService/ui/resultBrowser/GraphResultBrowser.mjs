@@ -175,7 +175,7 @@ export const GraphResultBrowser = ( function ( $, vis, window, _ ) {
 				const nodeId = field.value;
 				node = {
 					id: nodeId,
-					label: label,
+					label,
 					title: label
 				};
 				if ( rows[rowIndex] ) { // create new edge

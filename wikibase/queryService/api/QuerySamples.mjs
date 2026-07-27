@@ -149,8 +149,8 @@ export const QuerySamples = ( function ( $ ) {
 			}
 			const title = titleEl.children( ':first' ).text().trim();
 			return {
-				title: title,
-				query: query,
+				title,
+				query,
 				href: self._pageUrl + '#' + encodeURIComponent( title.replace( / /g, '_' ) ).replace( /%/g, '.' ),
 				tags: self._extractTagsFromSPARQL( query ),
 				category: self._findPrevHeader( titleEl ).text().trim()

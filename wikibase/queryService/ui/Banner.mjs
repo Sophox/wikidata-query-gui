@@ -1,6 +1,8 @@
 export const Banner = ( function ( $, download, window ) {
 	'use strict';
+
 	const DISMISSED = 'dismissed';
+
 	/**
 	 * A banner for WDQS User Research Survey 2021
 	 *

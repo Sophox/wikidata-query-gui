@@ -260,7 +260,7 @@ export const SparqlQuery = ( function ( $, sparqljs ) {
 			triples.push( {
 				optional: isOptional,
 				query: self,
-				triple: triple,
+				triple,
 				remove: function () {
 					triplesData.splice( i, 1 );
 				}
@@ -311,13 +311,7 @@ export const SparqlQuery = ( function ( $, sparqljs ) {
 	SELF.prototype.addTriple = function ( subject, predicate, object, isOptional ) {
 		const triple = {
 			type: 'bgp',
-			triples: [
-				{
-					subject: subject,
-					predicate: predicate,
-					object: object
-				}
-			]
+			triples: [ { subject, predicate, object } ]
 		};
 
 		if ( isOptional ) {

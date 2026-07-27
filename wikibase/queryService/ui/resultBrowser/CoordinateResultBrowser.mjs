@@ -188,7 +188,7 @@ export const CoordinateResultBrowser = ( function ( $, L, d3, _, wellknown, wind
 				minZoom: 2,
 				fullscreenControl: true,
 				preferCanvas: true,
-				layers: layers
+				layers
 			} ).fitBounds( self._markerGroups[ LAYER_DEFAULT_GROUP ].getBounds() );
 
 			self._setTileLayer();
@@ -398,7 +398,7 @@ export const CoordinateResultBrowser = ( function ( $, L, d3, _, wellknown, wind
 		}
 
 		return {
-			color: color,
+			color,
 			opacity: 0.8,
 			fillColor: color,
 			fillOpacity: 0.9,
@@ -422,7 +422,7 @@ export const CoordinateResultBrowser = ( function ( $, L, d3, _, wellknown, wind
 			'; height: ' + diameter + 'px' +
 			'"></div>';
 		return new L.DivIcon( {
-			html: html,
+			html,
 			className: '',
 			iconSize: new L.Point( diameter, diameter )
 		} );

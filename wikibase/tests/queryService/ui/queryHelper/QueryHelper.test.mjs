@@ -97,8 +97,8 @@ import { api as wikibaseQueryServiceApi } from '../../../../queryService/api/api
 				}
 				return $.Deferred().resolve( {
 					search: [ {
-						label: label,
-						id: id,
+						label,
+						id,
 						description: 'DESCRIPTION'
 					} ]
 				} ).promise();
