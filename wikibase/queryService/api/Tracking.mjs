@@ -1,4 +1,4 @@
-export const Tracking = ( function ( $ ) {
+export const Tracking = ( function () {
 	'use strict';
 
 	const STATSD_API_ENDPOINT = 'https://www.wikidata.org/beacon/statsv';
@@ -71,9 +71,7 @@ export const Tracking = ( function ( $ ) {
 
 		const statsdExample = this._formatDogstatsd( this._getMetricName( metricName ), value + '|' + valueType, labels );
 
-		return $.ajax( {
-			url: this._statsEndpoint + '?' + statsdExample
-		} );
+		return this._sendBeacon( this._statsEndpoint + '?' + statsdExample );
 	};
 
 	/**
@@ -82,11 +80,7 @@ export const Tracking = ( function ( $ ) {
 	 * @return {jQuery.Promise}
 	 */
 	SELF.prototype._track = function ( query ) {
-		// This may cause a warning due to lack of CORS header.
-		// We do not need to read the result, so that is ok.
-		return $.ajax( {
-			url: this._statsdEndpoint + '?' + query
-		} );
+		return this._sendBeacon( this._statsdEndpoint + '?' + query );
 	};
 
 	/**
@@ -135,6 +129,21 @@ export const Tracking = ( function ( $ ) {
 		return name + ':' + value + labelStr;
 	};
 
+	/**
+	 * Send a beacon request to the target URL. Use the browser's beacon API where
+	 * available so that we don't try and read the response (which fails with an error)
+	 *
+	 * @param {string} url
+	 */
+	SELF.prototype._sendBeacon = function ( url ) {
+		if ( !navigator || !navigator.sendBeacon ) {
+			// Don't send the beacon request if the API is absent. We'll lose
+			// the tracking, but that's not so bad.
+			return;
+		}
+		navigator.sendBeacon( url );
+	};
+
 	return SELF;
 
-}( jQuery ) );
+}() );
