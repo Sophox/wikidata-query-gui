@@ -11,12 +11,13 @@ import { RdfNamespaces } from './queryService/RdfNamespaces.mjs';
 import { App } from './queryService/ui/App.mjs';
 import { QueryHelper } from './queryService/ui/queryHelper/QueryHelper.mjs';
 import { SelectorBox } from './queryService/ui/queryHelper/SelectorBox.mjs';
+import Cookies from '../node_modules/js-cookie/dist/js.cookie.mjs';
 
 ( function ( $, CONFIG, moment ) {
 	'use strict';
 
 	$.when( CONFIG.getConfig(), $.ready ).then( function ( config ) {
-		const lang = Cookies.get( 'lang' ) ? Cookies.get( 'lang' ) : config.language;
+		const lang = Cookies.get( 'lang' ) || config.language;
 		const banner = config.banners[config.bannerName] || null;
 		let app;
 

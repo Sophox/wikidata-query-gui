@@ -3,8 +3,9 @@ import { ResultView } from './ResultView.mjs';
 import { Actionbar } from './toolbar/ActionBar.mjs';
 import { Banner } from './Banner.mjs';
 import { RdfNamespaces } from '../RdfNamespaces.mjs';
+import Cookies from '../../../node_modules/js-cookie/dist/js.cookie.mjs';
 
-export const App = ( function ( $, window, _, Cookies, moment ) {
+export const App = ( function ( $, window, _, moment ) {
 	'use strict';
 
 	const TRACKING_NAMESPACE = 'wikibase.queryService.ui.app.';
@@ -478,7 +479,7 @@ export const App = ( function ( $, window, _, Cookies, moment ) {
 		}, 100 ) );
 
 		$( '.query-helper .panel-heading .close' ).click( function () {
-			Cookies.set( COOKIE_SHOW_QUERY_HELPER, false );
+			Cookies.remove( COOKIE_SHOW_QUERY_HELPER );
 			self._hideQueryHelper();
 			self._track( 'buttonClick.queryHelperTrigger.close' );
 			self._trackStats( 'buttonClick_total', 1, 'c', { name: 'queryHelperTrigger', action: 'close' } );
@@ -987,4 +988,4 @@ export const App = ( function ( $, window, _, Cookies, moment ) {
 
 	return SELF;
 
-}( jQuery, window, _, Cookies, moment ) );
+}( jQuery, window, _, moment ) );

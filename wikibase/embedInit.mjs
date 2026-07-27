@@ -3,6 +3,7 @@ import { SelectorBox } from './queryService/ui/queryHelper/SelectorBox.mjs';
 import { ResultView } from './queryService/ui/ResultView.mjs';
 import { api as wikibaseQueryServiceApi } from './queryService/api/api.mjs';
 import { CONFIG } from './config.mjs';
+import Cookies from '../node_modules/js-cookie/dist/js.cookie.mjs';
 
 ( function ( $ ) {
 	'use strict';
@@ -47,7 +48,7 @@ import { CONFIG } from './config.mjs';
 			} );
 		}
 
-		const lang = Cookies.get( 'lang' ) ? Cookies.get( 'lang' ) : config.language;
+		const lang = Cookies.get( 'lang' ) || config.language;
 		const api = new wikibaseQueryServiceApi.Wikibase( config.api.wikibase.uri, lang );
 		const sparqlApi = new wikibaseQueryServiceApi.Sparql( config.api.sparql.uri, lang, config.api.sparql.engine );
 		const querySamplesApi = new wikibaseQueryServiceApi.QuerySamples(
