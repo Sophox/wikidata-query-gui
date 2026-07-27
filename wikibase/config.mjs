@@ -2,6 +2,9 @@
 export const CONFIG = ( function ( window, $ ) {
 	'use strict';
 
+	/**
+	 * @return {string|null}
+	 */
 	function getUserLanguage() {
 		const lang = ( navigator.languages && navigator.languages[0] ) ||
 			navigator.language ||
@@ -16,6 +19,11 @@ export const CONFIG = ( function ( window, $ ) {
 
 	const presets = {
 		language: getUserLanguage() || 'en',
+
+		/**
+		 * @param {string} lang
+		 * @return {jQuery.Promise}
+		 */
 		i18nLoad: function ( lang ) {
 			let loadFallbackLang = null;
 			if ( lang !== this.language ) {
@@ -45,10 +53,16 @@ export const CONFIG = ( function ( window, $ ) {
 	let defaultConfig;
 	let customConfig;
 
+	/**
+	 * @return {Object}
+	 */
 	function getEffectiveConfig() {
 		return $.extend( true, {}, presets, defaultConfig, customConfig );
 	}
 
+	/**
+	 * @param {Object} config
+	 */
 	function onDefaultConfigLoad( config ) {
 		defaultConfig = config;
 		if ( typeof defaultConfig !== 'undefined' && typeof customConfig !== 'undefined' ) {
@@ -56,6 +70,9 @@ export const CONFIG = ( function ( window, $ ) {
 		}
 	}
 
+	/**
+	 * @param {Object} config
+	 */
 	function onCustomConfigLoad( config ) {
 		customConfig = config;
 		if ( typeof defaultConfig !== 'undefined' && typeof customConfig !== 'undefined' ) {
@@ -63,6 +80,9 @@ export const CONFIG = ( function ( window, $ ) {
 		}
 	}
 
+	/**
+	 * @return {jQuery.Promise}
+	 */
 	function getConfig() {
 		if ( deferred.state() === 'resolved' ) {
 			return deferred.promise();

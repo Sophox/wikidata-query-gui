@@ -26,7 +26,7 @@ export const ResultView = ( function ( $, download, window ) {
 	 *
 	 * @param {wikibase.queryService.api.Sparql} sparqlApi
 	 * @param {wikibase.queryService.api.QuerySamples} querySamplesApi
-	 * @param {wikibase.querService.api.Wikibase} wikibaseApi
+	 * @param {wikibase.queryService.api.Wikibase} wikibaseApi
 	 * @param {?wikibase.queryService.api.CodeSamples} codeSamplesApi
 	 * @param {wikibase.queryService.api.UrlShortener} shortUrlApi
 	 * @param {wikibase.queryService.ui.editor.Editor} [editor]
@@ -59,7 +59,7 @@ export const ResultView = ( function ( $, download, window ) {
 	SELF.prototype._query = null;
 
 	/**
-	 * @property {string}
+	 * @property {wikibase.queryService.ui.queryHelper.SparqlQuery}
 	 * @private
 	 */
 	SELF.prototype._sparqlQuery = null;
@@ -265,7 +265,7 @@ export const ResultView = ( function ( $, download, window ) {
 
 		this._actionBar = new Actionbar( $( '.action-bar' ) );
 
-		this._sparqlQuery = this._query = new SparqlQuery();
+		this._sparqlQuery = new SparqlQuery();
 
 		this._internationalizeCharts();
 

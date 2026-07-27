@@ -1,6 +1,12 @@
 export const getMessage = ( function ( $ ) {
 	'use strict';
 
+	/**
+	 * @param {string} key
+	 * @param {string} [message]
+	 * @param {Array} [args]
+	 * @return {string}
+	 */
 	function getMessage( key, message, args ) {
 		let i18nMessage = null;
 

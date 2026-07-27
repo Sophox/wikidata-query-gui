@@ -60,7 +60,7 @@ export const QueryHelper = ( function ( $, _ ) {
 	SELF.prototype._query = null;
 
 	/**
-	 * @property {Object}
+	 * @property {Object[]}
 	 * @private
 	 */
 	SELF.prototype._triples = [];

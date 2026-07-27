@@ -48,16 +48,28 @@ export const GraphResultBrowserNodeBrowser = ( function ( $, vis, window, _ ) {
 	 * @property {DataSet}
 	 * @private
 	 */
+	SELF.prototype._nodes = null;
+
+	/**
+	 * @property {DataSet}
+	 * @private
+	 */
 	SELF.prototype._incomingNodes = null;
 
 	/**
 	 * @property {DataSet}
 	 * @private
 	 */
-	SELF.prototype._nodes = null;
+	SELF.prototype._edges = null;
 
 	/**
 	 * @property {DataSet}
+	 * @private
+	 */
+	SELF.prototype._incomingEdges = null;
+
+	/**
+	 * @property {wikibase.queryService.api.Sparql}
 	 * @private
 	 */
 	SELF.prototype._sparql = null;
@@ -69,25 +81,25 @@ export const GraphResultBrowserNodeBrowser = ( function ( $, vis, window, _ ) {
 	SELF.prototype._selectedNodeId = null;
 
 	/**
-	 * @property {Object}
+	 * @property {Object.<string,Object>}
 	 * @private
 	 */
 	SELF.prototype._temporaryNodes = {};
 
 	/**
-	 * @property {Object}
+	 * @property {Object.<string,Object>}
 	 * @private
 	 */
 	SELF.prototype._incomingTemporaryNodes = {};
 
 	/**
-	 * @property {Object}
+	 * @property {Object.<string,Object>}
 	 * @private
 	 */
 	SELF.prototype._temporaryEdges = {};
 
 	/**
-	 * @property {Object}
+	 * @property {Object.<string,Object>}
 	 * @private
 	 */
 	SELF.prototype._incomingTemporaryEdges = {};

@@ -2,7 +2,7 @@ import { Tracking } from './Tracking.mjs';
 import { NoOpTracking } from './NoOpTracking.mjs';
 
 /**
- * @return {Tracking|NoOpTracking}
+ * @return {wikibase.queryService.api.Tracking|wikibase.queryService.api.NoOpTracking}
  */
 export const getTrackingServiceBasedOnGlobalContext = function () {
 	'use strict';

@@ -12,19 +12,22 @@ export const SparqlQuery = ( function ( $, sparqljs ) {
 	 * @author Jonas Kress
 	 * @constructor
 	 * @param {Object} [query]
+	 * @param {string[]} query.variables
+	 * @param {Object[]} query.where
+	 * @param {number} [query.limit]
 	 */
 	function SELF( query ) {
 		this._query = query;
 	}
 
 	/**
-	 * @property {Object}
+	 * @property {{variables: string[], where: Object[], limit?: number}}
 	 * @private
 	 */
 	SELF.prototype._query = null;
 
 	/**
-	 * @property {Array}
+	 * @property {string[]}
 	 * @private
 	 */
 	SELF.prototype._queryComments = null;
@@ -205,7 +208,9 @@ export const SparqlQuery = ( function ( $, sparqljs ) {
 	/**
 	 * Get triples defined in this query
 	 *
-	 * @return {Object}
+	 * @param {Object[]} [node]
+	 * @param {boolean} [isOptional=false]
+	 * @return {Object[]}
 	 */
 	SELF.prototype.getTriples = function ( node, isOptional ) {
 		let triples = [];
@@ -251,6 +256,9 @@ export const SparqlQuery = ( function ( $, sparqljs ) {
 
 	/**
 	 * @private
+	 * @param {Array} triplesData
+	 * @param {boolean} isOptional
+	 * @return {Array}
 	 */
 	SELF.prototype._createTriples = function ( triplesData, isOptional ) {
 		const self = this;
