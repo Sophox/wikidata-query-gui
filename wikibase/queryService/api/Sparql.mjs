@@ -7,11 +7,21 @@ export const Sparql = ( function ( $ ) {
 		SERVER: 30,
 		UNKNOWN: 100
 	};
-	const ERROR_MAP = {
+	const BLAZEGRAPH_ERROR_MAP = {
 		'QueryTimeoutException: Query deadline is expired': ERROR_CODES.TIMEOUT,
 		'java.util.concurrent.TimeoutException': ERROR_CODES.TIMEOUT,
 		'MalformedQueryException: ': ERROR_CODES.MALFORMED
 	};
+	// source: docs/response-types.md in the wdqs-proxy repository
+	const PROXY_ERROR_MAP = {
+		'parse_error': ERROR_CODES.MALFORMED,
+		'federation_error': ERROR_CODES.MALFORMED,
+		'bad_request': ERROR_CODES.MALFORMED,
+		'not_found': ERROR_CODES.SERVER,
+		'internal_server_error': ERROR_CODES.SERVER,
+		'gateway_timeout': ERROR_CODES.TIMEOUT
+	};
+
 	const DEFAULT_LANGUAGE = 'en';
 
 	/**
@@ -165,13 +175,16 @@ export const Sparql = ( function ( $ ) {
 	/**
 	 * @private
 	 * @param {string} query
-	 * @param {number} [timeout]
+	 * @param {number} [timeout] in millis
 	 * @return {jQuery.Promise}
 	 */
 	SELF.prototype._query = function ( query, timeout ) {
 		let data = 'query=' + encodeURIComponent( query );
 		if ( timeout ) {
-			data += '&maxQueryTimeMillis=' + timeout;
+			// QLever rejects the request if the value carries no unit
+			data += this.isBlazegraphCompatible() ?
+				'&maxQueryTimeMillis=' + timeout :
+				'&timeout=' + timeout + 'ms';
 		}
 
 		const self = this;
@@ -185,6 +198,7 @@ export const Sparql = ( function ( $ ) {
 		};
 		function done( data, textStatus, request ) {
 			self._executionTime = Date.now() - self._executionTime;
+			self._error = null;
 
 			if ( typeof data.boolean === 'boolean' ) {
 				self._resultLength = 1;
@@ -228,16 +242,196 @@ export const Sparql = ( function ( $ ) {
 	};
 
 	/**
-	 * Get execution time in ms of the submitted query
+	 * Parse a response body that may not be JSON.
+	 *
+	 * @param {string} text
+	 * @return {Object|null} null if `text` is not JSON
 	 */
-	SELF.prototype._generateErrorMessage = function ( request, options, exception ) {
+	function parseJson( text ) {
+		try {
+			return JSON.parse( text );
+		} catch ( e ) {
+			return null;
+		}
+	}
+
+	/**
+	 * Classify a response with no proxy envelope, i.e. from a load balancer.
+	 *
+	 * @param {number} status
+	 * @return {number} one of `ERROR_CODES`
+	 */
+	function fallbackErrorCode( status ) {
+		if ( status === 504 ) {
+			return ERROR_CODES.TIMEOUT;
+		}
+
+		return status >= 400 ? ERROR_CODES.SERVER : ERROR_CODES.UNKNOWN;
+	}
+
+	/**
+	 * Show where the error is, in the rewritten query the proxy sent to QLever.
+	 *
+	 * The position does not match the editor,
+	 * so print the line from the rewritten query and mark the token under it.
+	 * Never word it `line N, column M` or `line N:`:
+	 * `Editor.highlightError()` matches both and would mark the wrong character.
+	 *
+	 * @param {string} query the rewritten query
+	 * @param {Object|null} metadata QLever error position
+	 * @return {string} debug output suffix
+	 */
+	function formatQleverErrorLocation( query, metadata ) {
+		if ( !metadata || typeof metadata.line !== 'number' ) {
+			return '';
+		}
+
+		// metadata only comes with a complete query echo, so the line is normally there
+		const line = query.split( '\n' )[ metadata.line - 1 ];
+		if ( line === undefined ) {
+			return '';
+		}
+
+		const column = metadata.positionInLine;
+		const width = Math.max( 1, Math.min(
+			metadata.stopIndex - metadata.startIndex + 1,
+			line.length - column
+		) );
+
+		return '\n\nat ' + metadata.line + ':' + ( column + 1 ) + ' of the rewritten query:\n\n' +
+			line + '\n' + ' '.repeat( column ) + '^'.repeat( width );
+	}
+
+	/**
+	 * Show the rewritten query the proxy sent to QLever.
+	 * It is never what the user typed.
+	 * A one line query is skipped, because the location block already shows it.
+	 *
+	 * @param {string} query the rewritten query
+	 * @return {string} debug output suffix
+	 */
+	function formatRewrittenQuery( query ) {
+		if ( query.indexOf( '\n' ) === -1 ) {
+			return '';
+		}
+
+		return '\n\nrewritten query:\n\n' + query;
+	}
+
+	/**
+	 * Get the token the error points at, and which of its repeats failed.
+	 *
+	 * QLever reports one error only,
+	 * so `index` is the occurrence that failed
+	 * and `count` is how many the rewritten query holds.
+	 * `Editor.highlightErrorToken()` needs both,
+	 * because it can only match the token as plain text.
+	 *
+	 * @param {string} query the rewritten query
+	 * @param {Object|null} metadata QLever error position
+	 * @return {Object|null} `{ text, index, count }`
+	 */
+	function qleverErrorToken( query, metadata ) {
+		if ( !metadata || metadata.stopIndex < metadata.startIndex ) {
+			return null;
+		}
+
+		const text = query.substring( metadata.startIndex, metadata.stopIndex + 1 );
+		// a range outside the query gives an empty token, which matches everywhere
+		if ( !text ) {
+			return null;
+		}
+
+		let index = 0;
+		let count = 0;
+		for ( let at = query.indexOf( text ); at !== -1; at = query.indexOf( text, at + 1 ) ) {
+			if ( at < metadata.startIndex ) {
+				index++;
+			}
+			count++;
+		}
+
+		return { text, index, count };
+	}
+
+	/**
+	 * Unwrap a QLever error the proxy relayed as a JSON blob inside its own `message`.
+	 * TODO: remove once the proxy sends relayed backend errors in its own envelope
+	 *
+	 * @param {string} message
+	 * @return {Object} `{ message, debug, token }`
+	 */
+	function unwrapQleverError( message ) {
+		const response = message ? parseJson( message ) : null;
+		if ( !response || typeof response.exception !== 'string' ) {
+			return { message: message || null, debug: message || null, token: null };
+		}
+
+		// without the query echo there is nothing to point at
+		if ( typeof response.query !== 'string' ) {
+			return { message: response.exception, debug: response.exception, token: null };
+		}
+
+		return {
+			message: response.exception,
+			debug: response.exception +
+				formatQleverErrorLocation( response.query, response.metadata ) +
+				formatRewrittenQuery( response.query ),
+			token: qleverErrorToken( response.query, response.metadata )
+		};
+	}
+
+	/**
+	 * Extract the error from a wdqs-proxy `{ errorType, message, details }` response.
+	 *
+	 * @param {jQuery.jqXHR} request
+	 * @return {Object} `{ code, message, debug, token }`
+	 */
+	function parseQleverError( request ) {
+		const body = request.responseText || '';
+		// jQuery converts failed responses too, so reuse its parse
+		const response = request.responseJSON || parseJson( body );
+
+		if ( response && typeof response.errorType === 'string' ) {
+			const { message, debug, token } = unwrapQleverError( response.message );
+			return {
+				code: PROXY_ERROR_MAP[ response.errorType ] || ERROR_CODES.UNKNOWN,
+				message,
+				debug,
+				token
+			};
+		}
+
+		// for errors the proxy does not map, it falls back to the Quarkus body
+		// `{ details, stack }`, where `details` is an error id, the key to the proxy log
+		// TODO: remove once the proxy always sends its own envelope
+		const errorId = response && typeof response.details === 'string' ?
+			response.details :
+			null;
+
+		return {
+			code: fallbackErrorCode( request.status ),
+			message: errorId,
+			debug: body,
+			token: null
+		};
+	}
+
+	/**
+	 * Extract the error from a Blazegraph response, which embeds a Java stack trace.
+	 *
+	 * @param {jQuery.jqXHR} request
+	 * @param {string|Error} exception
+	 * @return {Object} `{ code, message, debug }`
+	 */
+	function parseBlazegraphError( request, exception ) {
 		const error = {
 			code: ERROR_CODES.UNKNOWN,
 			message: null,
 			debug: request.responseText
 		};
 
-		if ( request.status === 0 || exception ) {
+		if ( exception ) {
 			error.code = ERROR_CODES.SERVER;
 			error.message = exception.message;
 		}
@@ -247,9 +441,9 @@ export const Sparql = ( function ( $ ) {
 				error.debug.indexOf( 'java.util.concurrent.ExecutionException:' )
 			);
 
-			for ( const errorKey in ERROR_MAP ) {
+			for ( const errorKey in BLAZEGRAPH_ERROR_MAP ) {
 				if ( errorToMatch.includes( errorKey ) ) {
-					error.code = ERROR_MAP[ errorKey ];
+					error.code = BLAZEGRAPH_ERROR_MAP[ errorKey ];
 					error.message = null;
 				}
 			}
@@ -263,7 +457,32 @@ export const Sparql = ( function ( $ ) {
 		} catch ( e ) {
 		}
 
-		this._error = error;
+		return error;
+	}
+
+	/**
+	 * Classify a failed request and store the result, to be read via `getError()`.
+	 *
+	 * @private
+	 * @param {jQuery.jqXHR} request
+	 * @param {string} options
+	 * @param {string|Error} exception
+	 */
+	SELF.prototype._generateErrorMessage = function ( request, options, exception ) {
+		if ( request.status === 0 ) {
+			// no response arrived, so there is no engine-specific body
+			this._error = {
+				code: ERROR_CODES.SERVER,
+				message: ( exception && exception.message ) || null,
+				debug: request.responseText,
+				token: null
+			};
+			return;
+		}
+
+		this._error = this.isBlazegraphCompatible() ?
+			parseBlazegraphError( request, exception ) :
+			parseQleverError( request );
 	};
 
 	/**

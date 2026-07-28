@@ -257,6 +257,57 @@ export const Editor = ( function ( $, CodeMirror ) {
 	};
 
 	/**
+	 * Mark the token a QLever error points at, as built by `Sparql.qleverErrorToken()`.
+	 *
+	 * Separate from `highlightError()`, which reads a Blazegraph error string
+	 * and is deleted together with the Blazegraph support.
+	 * QLever gives its position against the query the proxy rewrote,
+	 * so only the token itself can be used here.
+	 *
+	 * The failed occurrence is marked only when this text holds the token
+	 * as many times as the rewritten query did.
+	 * A different count means the rewrite added or dropped one,
+	 * so the order cannot be trusted, and a wrong mark is worse than none.
+	 * Matching is plain text, so a short token can also match inside a longer name.
+	 *
+	 * @param {Object|null} token `{ text, index, count }`
+	 */
+	SELF.prototype.highlightErrorToken = function ( token ) {
+		if ( !token ) {
+			return;
+		}
+
+		const doc = this._editor.doc;
+		const text = doc.getValue();
+		const found = [];
+
+		for ( let at = text.indexOf( token.text ); at !== -1;
+			at = text.indexOf( token.text, at + 1 )
+		) {
+			found.push( at );
+		}
+
+		if ( found.length !== token.count ) {
+			return;
+		}
+
+		const from = doc.posFromIndex( found[ token.index ] );
+		const to = doc.posFromIndex( found[ token.index ] + token.text.length );
+
+		ERROR_CHARACTER_MARKER = doc.markText( from, to, {
+			'className': 'error-character'
+		} );
+		ERROR_LINE_MARKER = doc.markText( {
+			'line': from.line,
+			'ch': 0
+		}, {
+			'line': from.line
+		}, {
+			'className': 'error-line'
+		} );
+	};
+
+	/**
 	 * Clear SPARQL error in editor window.
 	 */
 	SELF.prototype.clearError = function () {

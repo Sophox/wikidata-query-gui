@@ -857,7 +857,12 @@ export const App = ( function ( $, window, _, moment ) {
 		$( '#cancel-button' ).prop( 'disabled', false );
 		this._resultView.draw( this._editor.getValue() ).catch( function ( error ) {
 			try {
-				self._editor.highlightError( error );
+				if ( self._sparqlApi.isBlazegraphCompatible() ) {
+					self._editor.highlightError( error );
+				} else {
+					// QLever positions count against the rewritten query, so mark the token
+					self._editor.highlightErrorToken( self._sparqlApi.getError().token );
+				}
 			} catch ( err ) {
 				// ignore
 			}
