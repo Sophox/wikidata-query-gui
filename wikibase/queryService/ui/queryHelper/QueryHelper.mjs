@@ -284,7 +284,7 @@ export const QueryHelper = ( function ( $, _ ) {
 		const $button = $( '<a class="btn">' )
 			.append( this._i18nSpan( 'wdqs-ve-filter', 'Filter' ) )
 			.attr( 'href', '#' ).prepend(
-				'<span class="fa fa-plus" aria-hidden="true"></span>', ' ' )
+				'<span class="glyphicon glyphicon-plus" aria-hidden="true"></span>', ' ' )
 			.tooltip( {
 				title: 'Click to add new item'
 			} ).attr( 'id', 'query-helper-filter' )
@@ -324,7 +324,7 @@ export const QueryHelper = ( function ( $, _ ) {
 		const $button = $( '<a class="btn">' )
 			.append( this._i18nSpan( 'wdqs-ve-show', 'Show' ) )
 			.attr( 'href', '#' ).prepend(
-				'<span class="fa fa-plus" aria-hidden="true"></span>', ' ' )
+				'<span class="glyphicon glyphicon-plus" aria-hidden="true"></span>', ' ' )
 			.tooltip( {
 				title: 'Click to add new property'
 			} ).attr( 'id', 'query-helper-show' )
@@ -438,7 +438,7 @@ export const QueryHelper = ( function ( $, _ ) {
 	SELF.prototype._getTripleHtmlToolbar = function ( $triple, triple ) {
 		const self = this;
 
-		const $delete = $( '<a href="#">' ).addClass( 'fa fa-trash-o' ).click( function () {
+		const $delete = $( '<a href="#">' ).addClass( 'glyphicon glyphicon-trash' ).click( function () {
 			const variables = _.compact( triple.triple ).filter( function ( v ) {
 				return typeof v === 'string' && v.startsWith( '?' );
 			} );
@@ -458,7 +458,7 @@ export const QueryHelper = ( function ( $, _ ) {
 			title: i18n.getMessage( 'wdqs-ve-remove-row-title' )
 		} );
 
-		const $label = $( '<a href="#">' ).addClass( 'fa fa-tag' ).click( function () {
+		const $label = $( '<a href="#">' ).addClass( 'glyphicon glyphicon-tag' ).click( function () {
 			self._addLabelVariable( triple );
 			if ( self._changeListener ) {
 				self._changeListener( self );

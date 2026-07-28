@@ -634,7 +634,7 @@ export const App = ( function ( $, window, _, moment ) {
 					labelClass = 'list-group-item-warning';
 				}
 
-				$label.html( $( '<a>' ).addClass( 'fa fa-refresh badge ' + labelClass ).html( ' ' ) );
+				$label.html( $( '<a>' ).addClass( 'glyphicon glyphicon-refresh badge ' + labelClass ).html( ' ' ) );
 			} );
 		};
 

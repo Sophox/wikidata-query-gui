@@ -150,7 +150,7 @@ export const ResultView = ( function ( $, download, window ) {
 			$element: null
 		},
 		Polestar: {
-			icon: 'fa-certificate',
+			icon: 'glyphicon-certificate',
 			label: [ 'wdqs-app-resultbrowser-graph-builder', 'Graph builder' ],
 			class: 'PolestarResultBrowser',
 			object: null,
@@ -172,7 +172,7 @@ export const ResultView = ( function ( $, download, window ) {
 			supportsSvgDownload: true
 		},
 		BarChart: {
-			icon: 'fa-bar-chart',
+			icon: 'glyphicon-stats',
 			label: [ 'wdqs-app-resultbrowser-bar-chart', 'Bar chart' ],
 			class: 'BarChartResultBrowser',
 			object: null,
@@ -180,7 +180,7 @@ export const ResultView = ( function ( $, download, window ) {
 			supportsSvgDownload: true
 		},
 		ScatterChart: {
-			icon: 'fa-braille',
+			icon: 'glyphicon-equalizer',
 			label: [ 'wdqs-app-resultbrowser-scatter-chart', 'Scatter chart' ],
 			class: 'ScatterChartResultBrowser',
 			object: null,
@@ -211,7 +211,7 @@ export const ResultView = ( function ( $, download, window ) {
 			$element: null
 		},
 		Tree: {
-			icon: 'fa-tree',
+			icon: 'glyphicon-tree-conifer',
 			label: [ 'wdqs-app-resultbrowser-tree', 'Tree' ],
 			class: 'TreeResultBrowser',
 			object: null,

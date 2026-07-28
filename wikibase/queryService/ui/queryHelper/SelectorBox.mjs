@@ -310,6 +310,9 @@ export const SelectorBox = ( function ( $ ) {
 
 	/**
 	 * @private
+	 * @param {jQuery} $element
+	 * @param {Function} [listener]
+	 * @param {Object.<string,Function>} [toolbar]
 	 */
 	SELF.prototype._createInput = function ( $element, listener, toolbar ) {
 		const $input = $( '<input>' ).attr( 'type', $element.data( 'type' ) );
@@ -338,6 +341,10 @@ export const SelectorBox = ( function ( $ ) {
 
 	/**
 	 * @private
+	 * @param {jQuery} $element
+	 * @param {Object} triple
+	 * @param {Function} [listener]
+	 * @param {Object.<string,Function>} [toolbar]
 	 */
 	SELF.prototype._createSelect = function ( $element, triple, listener, toolbar ) {
 		const self = this;
@@ -468,6 +475,9 @@ export const SelectorBox = ( function ( $ ) {
 
 	/**
 	 * @private
+	 * @param {Object.<string,Function>} [toolbar]
+	 * @param {jQuery} $element
+	 * @return {jQuery}
 	 */
 	SELF.prototype._getToolbar = function ( toolbar, $element ) {
 		const $toolbar = $( '<span>' );
