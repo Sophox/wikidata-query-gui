@@ -248,7 +248,7 @@ export const Sparql = ( function ( $ ) {
 			);
 
 			for ( const errorKey in ERROR_MAP ) {
-				if ( errorToMatch.indexOf( errorKey ) !== -1 ) {
+				if ( errorToMatch.includes( errorKey ) ) {
 					error.code = ERROR_MAP[ errorKey ];
 					error.message = null;
 				}

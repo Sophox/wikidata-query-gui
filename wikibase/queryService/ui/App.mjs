@@ -606,7 +606,7 @@ export const App = ( function ( $, window, _, moment ) {
 	 */
 	SELF.prototype._initQuery = function () {
 		if ( window.location.hash !== '' ) {
-			if ( location.hash.indexOf( '#result#' ) === 0 ) {
+			if ( location.hash.startsWith( '#result#' ) ) {
 				location.hash = location.hash.replace( '#result#', '#' );
 			}
 
@@ -897,7 +897,7 @@ export const App = ( function ( $, window, _, moment ) {
 		const uri = e.target.value;
 		const current = this._editor.getValue();
 
-		if ( current.indexOf( '<' + uri + '>' ) === -1 ) {
+		if ( !current.includes( '<' + uri + '>' ) ) {
 			const ns = $( e.target ).find( ':selected' ).text();
 			this._editor.setValue( 'PREFIX ' + ns + ': <' + uri + '>\n' + current );
 		}

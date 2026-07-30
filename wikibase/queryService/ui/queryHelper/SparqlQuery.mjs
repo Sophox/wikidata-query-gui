@@ -43,7 +43,7 @@ export const SparqlQuery = ( function ( $, sparqljs ) {
 		const queryComments = [];
 		this._query = parser.parse( query );
 		$.each( query.split( '\n' ), function ( index, line ) {
-			if ( line.indexOf( '#' ) === 0 ) {
+			if ( line.startsWith( '#' ) ) {
 				queryComments.push( line );
 			}
 		} );
@@ -97,11 +97,7 @@ export const SparqlQuery = ( function ( $, sparqljs ) {
 	 * @param {string} name of variable e.g. ?foo
 	 */
 	SELF.prototype.hasVariable = function ( name ) {
-		if ( this._query.variables.length === 0 ) {
-			return false;
-		}
-
-		return this._query.variables.indexOf( name ) >= 0;
+		return this._query.variables.includes( name );
 	};
 
 	/**
@@ -141,7 +137,7 @@ export const SparqlQuery = ( function ( $, sparqljs ) {
 			return this;
 		}
 
-		if ( this._query.variables.indexOf( name ) >= 0 ) {
+		if ( this._query.variables.includes( name ) ) {
 			return this;
 		}
 
@@ -169,7 +165,7 @@ export const SparqlQuery = ( function ( $, sparqljs ) {
 		}
 
 		const index = this._query.variables.indexOf( name );
-		if ( index >= 0 ) {
+		if ( index !== -1 ) {
 			this._query.variables.splice( index, 1 );
 		}
 
@@ -189,15 +185,12 @@ export const SparqlQuery = ( function ( $, sparqljs ) {
 
 		// TODO check sub queries
 		const toRemove = this._query.variables.filter( function ( variable ) {
-			if ( variables && variables.indexOf( variable ) === -1 ) {
+			if ( variables && !variables.includes( variable ) ) {
 				return false;
 			}
 
-			if ( usedVariables.indexOf( variable ) === -1 ) {
-				return true;
-			}
-
-			return false;
+			// Everything that's not used can be removed
+			return !usedVariables.includes( variable );
 		} );
 
 		for ( const v of toRemove ) {

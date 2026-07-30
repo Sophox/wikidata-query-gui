@@ -174,7 +174,7 @@ export const Rdf = ( function ( $ ) {
 			pos = 0;
 		}
 
-		while ( wordSeparator.indexOf( line.charAt( pos ) ) === -1
+		while ( !wordSeparator.includes( line.charAt( pos ) )
 				|| ( line.charAt( pos ) === ' ' && colon === false )
 				|| ( line.charAt( pos ) === ':' && colon === false ) ) {
 
@@ -189,7 +189,7 @@ export const Rdf = ( function ( $ ) {
 		const left = pos + 1;
 
 		pos = position;
-		while ( wordSeparator.indexOf( line.charAt( pos ) ) === -1 ) {
+		while ( !wordSeparator.includes( line.charAt( pos ) ) ) {
 			pos++;
 			if ( pos >= line.length ) {
 				break;

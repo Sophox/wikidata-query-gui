@@ -173,7 +173,7 @@ export const Sparql = ( function ( $ ) {
 		let hintList = [];
 		const deferred = new $.Deferred();
 
-		if ( currentWord.word.indexOf( '?' ) === 0 ) {
+		if ( currentWord.word.startsWith( '?' ) ) {
 			hintList = hintList.concat( this._getVariableHints( currentWord.word, this
 				._getDefinedVariables( editorContent ) ) );
 		}
@@ -247,7 +247,7 @@ export const Sparql = ( function ( $ ) {
 		}
 
 		$.each( variables, function ( key, variable ) {
-			if ( variable.toLowerCase().indexOf( term.toLowerCase() ) === 0 ) {
+			if ( variable.toLowerCase().startsWith( term.toLowerCase() ) ) {
 				list.push( variable );
 			}
 		} );

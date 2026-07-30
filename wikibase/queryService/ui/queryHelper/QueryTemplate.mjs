@@ -69,12 +69,13 @@ export const QueryTemplate = ( function ( $ ) {
 	SELF._getQueryTemplateText = function ( definition, languageCode, fallbacksPerLanguage, finalFallback ) {
 		let index, fallback;
 
-		if ( [ 'string', 'object' ].indexOf( typeof definition.template ) === -1 ) {
-			throw new Error( 'unsupported template type, should be single string or map from language code to string' );
-		}
-
-		if ( typeof definition.template === 'string' ) {
-			return definition.template;
+		switch ( typeof definition.template ) {
+			case 'string':
+				return definition.template;
+			case 'object':
+				break;
+			default:
+				throw new Error( 'unsupported template type, should be single string or map from language code to string' );
 		}
 
 		const texts = definition.template;

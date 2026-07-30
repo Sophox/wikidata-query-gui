@@ -109,7 +109,7 @@ export const FormatterHelper = ( function ( $, moment ) {
 	 * @private
 	 */
 	SELF.prototype._isHiddenField = function ( key ) {
-		return this.getOptions().getColumnNames( 'hide', [] ).indexOf( key ) !== -1;
+		return this.getOptions().getColumnNames( 'hide', [] ).includes( key );
 	};
 
 	/**
@@ -389,7 +389,7 @@ export const FormatterHelper = ( function ( $, moment ) {
 		let longestNs;
 
 		for ( const ns in prefixes ) {
-			if ( uri.indexOf( prefixes[ns] ) === 0 ) {
+			if ( uri.startsWith( prefixes[ns] ) ) {
 				if ( prefixes[ns].length > length ) {
 					length = prefixes[ns].length;
 					longestNs = ns;
@@ -523,7 +523,7 @@ export const FormatterHelper = ( function ( $, moment ) {
 	SELF.prototype.isNumber = function ( cell ) {
 		return cell
 			&& cell.datatype
-			&& NUMBER_TYPES.indexOf( cell.datatype ) !== -1;
+			&& NUMBER_TYPES.includes( cell.datatype );
 	};
 
 	/**

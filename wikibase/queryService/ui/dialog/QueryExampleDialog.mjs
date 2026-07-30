@@ -208,7 +208,7 @@ export const QueryExampleDialog = ( function ( $ ) {
 		// filter tags that don't effect the filter for examples
 		const tagsFilter = function ( tags ) {
 			return filterTags.every( function ( selectedTag ) {
-				return tags.indexOf( selectedTag.match( /\((.*)\)/ )[1] ) !== -1;
+				return tags.includes( selectedTag.match( /\((.*)\)/ )[1] );
 			} );
 		};
 
@@ -216,7 +216,7 @@ export const QueryExampleDialog = ( function ( $ ) {
 		const tagFilter = function ( tag ) {
 			const selectedTags = filterTags.map( ( v ) => v.match( /\((.*)\)/ )[1] );
 
-			return selectedTags.indexOf( tag ) !== -1;
+			return selectedTags.includes( tag );
 		};
 
 		let tagCloud = {};
@@ -351,7 +351,7 @@ export const QueryExampleDialog = ( function ( $ ) {
 			text = text.toLowerCase();
 
 			$.each( tags, function ( key, tag ) {
-				if ( text.indexOf( tag.toLowerCase().match( /\((.*)\)/ )[1] ) === -1 ) {
+				if ( !text.includes( tag.toLowerCase().match( /\((.*)\)/ )[1] ) ) {
 					matches = false;
 				}
 			} );

@@ -604,7 +604,7 @@ export const SelectorBox = ( function ( $ ) {
 					return query.genericSuggest;
 				}
 
-				if ( triple.object.indexOf( '?' ) === 0 ) {
+				if ( triple.object.startsWith( '?' ) ) {
 					return query.seeAlso;
 				}
 			} else {

@@ -489,7 +489,7 @@ export const CoordinateResultBrowser = ( function ( $, L, d3, _, wellknown, wind
 	SELF.prototype._isWktLiteral = function ( value ) {
 		return value &&
 			value.type === 'literal' &&
-			MAP_DATATYPES.indexOf( value.datatype ) !== -1;
+			MAP_DATATYPES.includes( value.datatype );
 	};
 
 	/**
@@ -536,7 +536,7 @@ export const CoordinateResultBrowser = ( function ( $, L, d3, _, wellknown, wind
 			return null;
 		}
 
-		if ( EARTH_LONGLAT_SYSTEMS.indexOf( split.crs ) === -1 ) {
+		if ( !EARTH_LONGLAT_SYSTEMS.includes( split.crs ) ) {
 			return null;
 		}
 
