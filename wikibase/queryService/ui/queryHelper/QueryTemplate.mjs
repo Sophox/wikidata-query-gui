@@ -195,7 +195,7 @@ export const QueryTemplate = ( function ( $ ) {
 			getLabel( variable ).done( function ( label, id, description, type ) {
 				$.each( self._variables[ variable ], function ( index, $variable ) {
 					$variable.text( '' );
-					const $link = $( '<a>' ).text( label ).attr( {
+					const $link = $( '<a>' ).text( label || id ).attr( {
 						'data-id': id,
 						'data-type': type,
 						href: '#'

@@ -166,9 +166,10 @@ export const GraphResultBrowserNodeBrowser = ( function ( $, vis, window, _ ) {
 				const result = [];
 
 				$.each( data.results.bindings, function ( i, row ) {
+					const id = row.p.value.split( '/' ).pop();
 					result.push( {
 						id: row.p.value,
-						label: row.pl_.value,
+						label: row.pl_ && row.pl_.value || id,
 						count: row.count.value,
 						items: row.ol_.value
 					} );
@@ -190,9 +191,10 @@ export const GraphResultBrowserNodeBrowser = ( function ( $, vis, window, _ ) {
 				const result = [];
 
 				$.each( data.results.bindings, function ( i, row ) {
+					const id = row.p.value.split( '/' ).pop();
 					result.push( {
 						id: row.p.value,
-						label: row.pl_.value,
+						label: row.pl_ && row.pl_.value || id,
 						count: row.count.value,
 						items: row.ol_.value
 					} );

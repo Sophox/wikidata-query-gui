@@ -664,7 +664,7 @@ export const SelectorBox = ( function ( $ ) {
 				const propertyId = d.property && d.property.value.split( '/' ).pop() || null;
 				return {
 					id,
-					text: d.label.value,
+					text: d.label && d.label.value || id,
 					data: {
 						id,
 						propertyId,
@@ -696,7 +696,7 @@ export const SelectorBox = ( function ( $ ) {
 			const r = data.search.map( function ( d ) {
 				return {
 					id: d.id,
-					text: d.label,
+					text: d.label || d.id,
 					data: d
 				};
 			} );

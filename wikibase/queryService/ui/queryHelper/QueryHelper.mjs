@@ -559,7 +559,7 @@ export const QueryHelper = ( function ( $, _ ) {
 
 		this._getLabel( entity ).done( function ( label, id, description, type ) {
 			const $link = $( '<a>' )
-				.text( label )
+				.text( label || id )
 				.attr( { 'data-id': id, 'data-type': type, href: '#' } )
 				.appendTo( $label );
 
