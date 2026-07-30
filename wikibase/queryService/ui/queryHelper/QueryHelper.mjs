@@ -66,7 +66,7 @@ export const QueryHelper = ( function ( $, _ ) {
 	SELF.prototype._triples = [];
 
 	/**
-	 * @property {Object}
+	 * @property {boolean}
 	 * @private
 	 */
 	SELF.prototype._isSimpleMode = false;
@@ -490,6 +490,8 @@ export const QueryHelper = ( function ( $, _ ) {
 
 	/**
 	 * @private
+	 * @param {string} [entity]
+	 * @return {boolean}
 	 */
 	SELF.prototype._isVariable = function ( entity ) {
 		return typeof entity === 'string' && entity.startsWith( '?' );
@@ -497,6 +499,7 @@ export const QueryHelper = ( function ( $, _ ) {
 
 	/**
 	 * @private
+	 * @return {boolean}
 	 */
 	SELF.prototype._isSimpleQuery = function () {
 		const boundVariables = {};

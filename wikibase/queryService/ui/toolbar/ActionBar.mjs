@@ -17,7 +17,7 @@ export const Actionbar = ( function ( $ ) {
 	}
 
 	/**
-	 * @property {string}
+	 * @property {jQuery}
 	 * @private
 	 */
 	SELF.prototype._$element = null;
