@@ -157,7 +157,7 @@ export const App = ( function ( $, window, _, moment ) {
 	 * @property {boolean}
 	 * @private
 	 */
-	SELF.prototype._isQueryUnparsable = false;
+	SELF.prototype._isQueryParsable = true;
 
 	SELF.prototype._navbarLabelTexts = {};
 	SELF.prototype._navbarLabelIDs = [ '#help-label', '#examples-label', '#tools-label', '#language-toggle' ];
@@ -504,14 +504,13 @@ export const App = ( function ( $, window, _, moment ) {
 		this._updateQueryEditorSize();
 	};
 
-	SELF.prototype._setUnparsable = function ( changeTo ) {
-		if ( changeTo ) {
-			this._isQueryUnparsable = true;
-			$( '#format-button' ).addClass( 'disabled' );
-		} else {
-			this._isQueryUnparsable = false;
-			$( '#format-button' ).removeClass( 'disabled' );
-		}
+	/**
+	 * @param {boolean} parsable
+	 * @private
+	 */
+	SELF.prototype._setParsable = function ( parsable ) {
+		this._isQueryParsable = parsable;
+		$( '#format-button' ).toggleClass( 'disabled', !parsable );
 	};
 
 	SELF.prototype._drawQueryHelper = function () {
@@ -520,12 +519,12 @@ export const App = ( function ( $, window, _, moment ) {
 			this._queryHelper.setQuery( this._editor.getValue() || defaultQuery );
 			this._queryHelper.draw( $( '.query-helper .panel-body' ) );
 			$( '.query-helper' ).css( 'min-width', '' );
-			this._setUnparsable( false );
+			this._setParsable( true );
 		} catch ( e ) {
 			// Temporarily disabled due to T171935
 			// TODO: Re-enable when handling of WITH is fixed
 			// this._editor.highlightError( e.message );
-			this._setUnparsable( true );
+			this._setParsable( false );
 			window.console.error( e );
 		}
 		const storedValue = this._editor.getStoredValue();
@@ -698,7 +697,7 @@ export const App = ( function ( $, window, _, moment ) {
 
 		$( '#format-button' ).click( function () {
 			self._drawQueryHelper();
-			if ( self._isQueryUnparsable !== true ) {
+			if ( self._isQueryParsable ) {
 				self._editor.setValue( self._queryHelper.getQuery() );
 			}
 			self._track( 'buttonClick.standardizeFormat' );
