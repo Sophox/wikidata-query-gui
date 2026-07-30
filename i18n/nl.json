@@ -25,9 +25,9 @@
 	"wdqs-app-button-help": "Hulp",
 	"wdqs-app-button-run": "Uitvoeren",
 	"wdqs-app-button-run-title": "Zoekopdracht uitvoeren (CTRL + ENTER)",
-	"wdqs-app-button-cancel-title": "Annuleer zoekopdracht (CTRL + ESC)",
-	"wdqs-app-button-clear": "Wis",
-	"wdqs-app-button-clear-title": "Wis zoekopdracht",
+	"wdqs-app-button-cancel-title": "Zoekopdracht annuleren (CTRL + ESC)",
+	"wdqs-app-button-clear": "Wissen",
+	"wdqs-app-button-clear-title": "Zoekopdracht wissen",
 	"wdqs-app-button-restore-title": "Vorige zoekopdracht terugzetten",
 	"wdqs-app-button-format-title": "Zoekopdracht formatteren",
 	"wdqs-app-button-query-helper": "Uitleg over de zoekopdracht",
@@ -154,7 +154,7 @@
 	"wdqs-embed-button-edit-code-title": "Bewerk deze query met de SPARQL-editor",
 	"wdqs-embed-explorer-button-incoming": "Inkomende koppelingen weergeven",
 	"wdqs-embed-explorer-button-outgoing": "Uitgaande koppelingen weergeven",
-	"wdqs-app-blazegraph-deprecation-banner-content": "De Wikidata Query Service zal weg van Blazegraph worden geëmigreerd. Help ons de nieuwe backend te testen op <a href=\"https://query-next.wikidata.org/\">query-next.wikidata.org</a>.",
+	"wdqs-app-blazegraph-deprecation-banner-content": "De Wikidata Query Service wordt <a href=\"https://www.wikidata.org/wiki/Wikidata:SPARQL_query_service/WDQS_backend_update\">verplaatst van Blazegraph</a>. Help ons het nieuwe backend te testen op <a href=\"https://query-next.wikidata.org/\">query-next.wikidata.org</a>.",
 	"wdqs-app-qlever-migration-banner-content": "Welkom bij de <b>QLever</b>-versie van de Wikidata Query Service. QLever gebruikt dezelfde SPARQL-taal als Blazegraph. Het bevat echter niet automatisch voorvoegsels of de <a href=\"https://wikitech.wikimedia.org/wiki/Wikidata_Query_Service/Migration/label_and_mwapi_service_replacement_evaluation\">labeldienst</a>. U moet uw zoekopdrachten dienovereenkomstig aanpassen.<br>Hebt u de Blazegraph-versie nodig? Ga dan naar <a href=\"https://query.wikidata.org/\">query.wikidata.org</a>.",
 	"wdqs-app-graph-split-banner-content": "Omvat uw zoekopdracht items die wetenschappelijke artikelen beschrijven? Dan is de bereiksplitsing van invloed op uw zoekopdrachten. Lees er op deze <a href=\"https://www.wikidata.org/wiki/Wikidata:SPARQL_query_service/WDQS_graph_split\">hulppagina</a> meer over."
 }
