@@ -242,7 +242,6 @@ class QLeverSelectorBoxQueryTemplater extends BlazeSelectorBoxQueryTemplater {
 			item: {
 				suggest: // Find items that are used with a specifc property
 						'SELECT ?id ?label ?description WHERE {\
-						hint:Query hint:optimizer "None".\
 								{\
 									SELECT DISTINCT ?id WHERE { ?i <{PROPERTY_URI}> ?id. }\
 									LIMIT 100\
@@ -256,7 +255,6 @@ class QLeverSelectorBoxQueryTemplater extends BlazeSelectorBoxQueryTemplater {
 				genericSuggest: function () { // Find items that are most often used with the first selected item of the current query
 					const popularItemsTemplate =// Find items that have topic's main template
 							'SELECT ?id ?label ?description WHERE {\
-							hint:Query hint:optimizer "None".\
 								{\
 									SELECT DISTINCT ?id WHERE { ?id wdt:P1424 ?p. }\
 									LIMIT 100\
@@ -319,7 +317,6 @@ class QLeverSelectorBoxQueryTemplater extends BlazeSelectorBoxQueryTemplater {
 				search: null,
 				instanceOf: // Find items that are used with property 'instance of'
 						'SELECT ?id ?label ?description WHERE {\
-						hint:Query hint:optimizer "None".\
 							{\
 								SELECT DISTINCT ?id WHERE { ?i wdt:P31 ?id. }\
 								LIMIT 100\
@@ -334,7 +331,6 @@ class QLeverSelectorBoxQueryTemplater extends BlazeSelectorBoxQueryTemplater {
 			property: {
 				suggest: // Find properties that are used with a specific item
 					'SELECT ?id ?label ?description WHERE {\
-					hint:Query hint:optimizer "None".\
 						{\
 							SELECT DISTINCT ?id WHERE {\
 							?i ?prop <{ITEM_URI}>.\

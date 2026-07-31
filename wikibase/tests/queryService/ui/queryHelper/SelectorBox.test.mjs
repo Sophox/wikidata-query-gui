@@ -32,9 +32,51 @@ import { Sparql } from '../../../../queryService/api/Sparql.mjs';
 			}
 		},
 		{
+			name: 'Get item suggest template, no named queries (QLever)',
+			engine: 'qlever',
+			sparqlOut: 'SELECT ?id ?label ?description WHERE {\
+							{\
+								SELECT DISTINCT ?id WHERE { ?i <{PROPERTY_URI}> ?id. }\
+								LIMIT 100\
+							}\
+							?id rdfs:label ?label.\
+							?id schema:description ?description.\
+							FILTER((LANG(?label)) = "{LANGUAGE}")\
+							FILTER((LANG(?description)) = "{LANGUAGE}")\
+						}\
+						LIMIT 100',
+			sparlqIn: null,
+			term: null,
+			type: 'item',
+			triple: {
+				object: 'http://www.wikidata.org/entity/Q673',
+				predicate: 'http://www.wikidata.org/prop/direct/P8345',
+				subject: '?One_Piece'
+			}
+		},
+		{
 			name: 'Get generic popular items suggest template',
 			sparqlOut: 'SELECT ?id ?label ?description WHERE {\
 							hint:Query hint:optimizer "None".\
+							{\
+								SELECT DISTINCT ?id WHERE { ?id wdt:P1424 ?p. }\
+								LIMIT 100\
+							}\
+							?id rdfs:label ?label.\
+							?id schema:description ?description.\
+							FILTER((LANG(?label)) = "{LANGUAGE}")\
+							FILTER((LANG(?description)) = "{LANGUAGE}")\
+						}\
+						LIMIT 100',
+			sparlqIn: ' ',
+			term: null,
+			type: 'item',
+			triple: null
+		},
+		{
+			name: 'Get generic popular items suggest template (QLever)',
+			engine: 'qlever',
+			sparqlOut: 'SELECT ?id ?label ?description WHERE {\
 							{\
 								SELECT DISTINCT ?id WHERE { ?id wdt:P1424 ?p. }\
 								LIMIT 100\
@@ -141,6 +183,33 @@ import { Sparql } from '../../../../queryService/api/Sparql.mjs';
 			name: 'Get property suggest template, no named queries',
 			sparqlOut: 'SELECT ?id ?label ?description WHERE {\
 							hint:Query hint:optimizer "None".\
+							{\
+								SELECT DISTINCT ?id WHERE {\
+								?i ?prop <{ITEM_URI}>.\
+								?id ?x ?prop.\
+								?id rdf:type wikibase:Property.\
+								}\
+								LIMIT 100\
+							}\
+							?id rdfs:label ?label.\
+							?id schema:description ?description.\
+							FILTER((LANG(?label)) = "{LANGUAGE}")\
+							FILTER((LANG(?description)) = "{LANGUAGE}")\
+						}\
+						LIMIT 100',
+			sparlqIn: null,
+			term: null,
+			type: 'property',
+			triple: {
+				object: 'http://www.wikidata.org/entity/Q673',
+				predicate: 'http://www.wikidata.org/prop/direct/P8345',
+				subject: '?One_Piece'
+			}
+		},
+		{
+			name: 'Get property suggest template, no named queries (QLever)',
+			engine: 'qlever',
+			sparqlOut: 'SELECT ?id ?label ?description WHERE {\
 							{\
 								SELECT DISTINCT ?id WHERE {\
 								?i ?prop <{ITEM_URI}>.\
