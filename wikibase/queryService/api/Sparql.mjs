@@ -311,7 +311,7 @@ export const Sparql = ( function ( $ ) {
 	 * @return {string} debug output suffix
 	 */
 	function formatRewrittenQuery( query ) {
-		if ( query.indexOf( '\n' ) === -1 ) {
+		if ( !query.includes( '\n' ) ) {
 			return '';
 		}
 
