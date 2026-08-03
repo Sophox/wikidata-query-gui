@@ -67,6 +67,8 @@
 	"wdqs-app-result-svg": "Imej SVG",
 	"wdqs-app-result-html": "Jadual HTML",
 	"wdqs-app-result-geojson": "Fail GeoJSON",
+	"wdqs-app-result-gpx": "Fail GPX",
+	"wdqs-app-result-kml": "Fail KML",
 	"wdqs-app-shorturl-page-title": "URL singkat ke halaman ini",
 	"wdqs-app-editor-placeholder": "(Masukkan kueri SPARQL atau pilih contoh kueri)",
 	"wdqs-app-editor-addprefixes": "Tambah Awalan Standard",
@@ -140,5 +142,7 @@
 	"wdqs-embed-button-edit-code-title": "Sunting pertanyaan ini dengan penyunting SPARQL",
 	"wdqs-embed-explorer-button-incoming": "Tunjuk pautan masuk",
 	"wdqs-embed-explorer-button-outgoing": "Tunjuk pautan keluar",
+	"wdqs-app-blazegraph-deprecation-banner-content": "Perkhidmatan Pertanyaan Wikidata akan <a href=\"https://www.wikidata.org/wiki/Wikidata:SPARQL_query_service/WDQS_backend_update\">dihijrahkan daripada Blazegraph</a>. Bantu kami menguji bahagian belakang baharu di <a href=\"https://query-next.wikidata.org/\">query-next.wikidata.org</a>.",
+	"wdqs-app-qlever-migration-banner-content": "Selamat datang ke versi <b>QLever</b> bagi Perkhidmatan Pertanyaan Wikidata. QLever menggunakan bahasa SPARQL yang sama seperti Blazegraph. Walau bagaimanapun, ia tidak memasukkan awalan atau <a href=\"https://wikitech.wikimedia.org/wiki/Wikidata_Query_Service/Migration/label_and_mwapi_service_replacement_evaluation\">perkhidmatan label</a> secara automatik. Anda perlu mengemas kini pertanyaan anda dengan sewajarnya.<br>Perlukan versi Blazegraph? Lawati <a href=\"https://query.wikidata.org/\">query.wikidata.org</a>.",
 	"wdqs-app-graph-split-banner-content": "Adakah pertanyaan anda termasuk Item yang menerangkan rencana saintifik? Pemisahan graf mempengaruhi pertanyaan anda. Sila ketahui lebih lanjut mengenainya di <a href=\"https://www.wikidata.org/wiki/Wikidata:SPARQL_query_service/WDQS_graph_split\">laman bantuan</a> ini."
 }
