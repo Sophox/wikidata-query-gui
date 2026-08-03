@@ -167,9 +167,9 @@ export const SelectorBox = ( function ( $ ) {
 		const deferred = $.Deferred();
 		/* jshint multistr: true */
 		const query = 'SELECT ?id (COUNT(?id) AS ?count) WHERE { { SELECT ?id WHERE {\
-						?i ?prop wd:{ITEM_ID}.\
-						?id wikibase:directClaim ?prop.\
-						?id rdf:type wikibase:Property.\
+						?i ?prop <http://www.wikidata.org/entity/{ITEM_ID}>.\
+						?id <http://wikiba.se/ontology#directClaim> ?prop.\
+						?id <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://wikiba.se/ontology#Property>.\
 					}\
 					LIMIT 10000 } } GROUP BY ?id ORDER BY DESC(?count) LIMIT 1'
 			.replace( '{ITEM_ID}', id );

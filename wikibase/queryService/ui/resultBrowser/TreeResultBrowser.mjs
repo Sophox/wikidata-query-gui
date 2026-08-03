@@ -8,10 +8,10 @@ export const TreeResultBrowser = ( function ( $, _, window ) {
 		'  SELECT ?property ?value ?valueImage ?valueItem WHERE {' +
 		'    BIND(<{ENTITY_URI}> AS ?item)' +
 		'    ?item ?prop ?value .' +
-		'    ?property wikibase:directClaim ?prop .' +
-		'    ?property rdf:type wikibase:Property .' +
-		'    OPTIONAL { ?value wdt:P18 ?valueImage }' +
-		'    OPTIONAL { BIND(?value AS ?valueItem) FILTER(STRSTARTS(STR(?value), STR(wd:))) }' +
+		'    ?property <http://wikiba.se/ontology#directClaim> ?prop .' +
+		'    ?property <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://wikiba.se/ontology#Property> .' +
+		'    OPTIONAL { ?value <http://www.wikidata.org/prop/direct/P18> ?valueImage }' +
+		'    OPTIONAL { BIND(?value AS ?valueItem) FILTER(STRSTARTS(STR(?value), STR(http://www.wikidata.org/entity/))) }' +
 		'  }' +
 		'}' +
 		'OPTIONAL { ?property <http://www.w3.org/2000/01/rdf-schema#label> ?propertyLabel' +
