@@ -356,7 +356,7 @@ export const Sparql = ( function ( $ ) {
 
 	/**
 	 * Unwrap a QLever error the proxy relayed as a JSON blob inside its own `message`.
-	 * TODO: remove once the proxy sends relayed backend errors in its own envelope
+	 * TODO: remove once the proxy sends relayed backend errors in its own envelope T433841
 	 *
 	 * @param {string} message
 	 * @return {Object} `{ message, debug, token }`
@@ -404,7 +404,7 @@ export const Sparql = ( function ( $ ) {
 
 		// for errors the proxy does not map, it falls back to the Quarkus body
 		// `{ details, stack }`, where `details` is an error id, the key to the proxy log
-		// TODO: remove once the proxy always sends its own envelope
+		// TODO: remove once the proxy always sends its own envelope T433841
 		const errorId = response && typeof response.details === 'string' ?
 			response.details :
 			null;
