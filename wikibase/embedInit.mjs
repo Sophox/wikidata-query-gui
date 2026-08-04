@@ -67,7 +67,11 @@ import Cookies from '../node_modules/js-cookie/dist/js.cookie.mjs';
 			config.api['query-builder'].server
 		);
 		let query = decodeURIComponent( window.location.hash.substr( 1 ) );
-		const qh = new QueryHelper( api, new SelectorBox( api, sparqlApi ) );
+		const qh = new QueryHelper(
+			api,
+			new SelectorBox( api, sparqlApi ),
+			sparqlApi.isBlazegraphCompatible()
+		);
 		const $editor = $( '<div>' );
 
 		resultView.trackingNamespace = 'wikibase.queryService.ui.embed.';

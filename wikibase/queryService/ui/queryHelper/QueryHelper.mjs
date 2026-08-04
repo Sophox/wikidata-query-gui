@@ -28,10 +28,12 @@ export const QueryHelper = ( function ( $, _ ) {
 	 * @constructor
 	 * @param {wikibase.queryService.api.Wikibase} api
 	 * @param {wikibase.queryService.ui.queryHelper.SelectorBox} selectorBox
+	 * @param {boolean} [isBlazegraphCompatible=true]
 	 */
-	function SELF( api, selectorBox ) {
+	function SELF( api, selectorBox, isBlazegraphCompatible = true ) {
 		this._api = api;
 		this._selectorBox = selectorBox;
+		this._isBlazegraphCompatible = isBlazegraphCompatible;
 		this._query = new SparqlQuery();
 	}
 
@@ -72,6 +74,12 @@ export const QueryHelper = ( function ( $, _ ) {
 	SELF.prototype._isSimpleMode = false;
 
 	/**
+	 * @property {boolean}
+	 * @private
+	 */
+	SELF.prototype._isBlazegraphCompatible = true;
+
+	/**
 	 * Set the SPARQL query string
 	 *
 	 * @param {string} query SPARQL query string
@@ -91,7 +99,9 @@ export const QueryHelper = ( function ( $, _ ) {
 	SELF.prototype.getQuery = function () {
 		try {
 			let q = this._query.getQueryString();
-			q = this._cleanQueryPrefixes( q ).trim();
+			if ( this._isBlazegraphCompatible ) {
+				q = this._cleanQueryPrefixes( q );
+			}
 			return q.trim();
 		} catch ( e ) {
 			return null;

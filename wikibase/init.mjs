@@ -126,7 +126,11 @@ import Cookies from '../node_modules/js-cookie/dist/js.cookie.mjs';
 		app = new App(
 			$( '.wikibase-queryservice ' ),
 			editor,
-			new QueryHelper( api, new SelectorBox( api, sparqlApiHelper ) ),
+			new QueryHelper(
+				api,
+				new SelectorBox( api, sparqlApiHelper ),
+				sparqlApiHelper.isBlazegraphCompatible()
+			),
 			sparqlApi,
 			querySamplesApi,
 			api,

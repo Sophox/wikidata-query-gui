@@ -85,6 +85,21 @@ import { Sparql } from '../../../../queryService/api/Sparql.mjs';
 			'Instantiating must not throw an error' );
 	} );
 
+	QUnit.test( 'getQuery skips prefix cleanup for QLever', function ( assert ) {
+		const api = new wikibaseQueryServiceApi.Wikibase();
+		const sparqlApi = new Sparql( 'https://example.com', null, 'qlever' );
+		const selectorBox = new SelectorBox( api, sparqlApi );
+		const qh = new QueryHelper( api, selectorBox, sparqlApi.isBlazegraphCompatible() );
+		const query = 'PREFIX wdt: <http://www.wikidata.org/prop/direct/>\n' +
+			'SELECT * WHERE { ?item wdt:P31 ?class. }';
+
+		sinon.stub( qh._query, 'getQueryString' ).returns( query );
+		sinon.spy( qh, '_cleanQueryPrefixes' );
+
+		assert.strictEqual( qh.getQuery(), query );
+		assert.false( qh._cleanQueryPrefixes.called );
+	} );
+
 	$.each( TEST_CASES, function ( index, testCase ) {
 		QUnit.test( 'When setting SPARQL  \'' + testCase.name
 				+ '\' query to QueryHelper then there should be the expected outcome', function (
