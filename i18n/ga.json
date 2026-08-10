@@ -140,5 +140,7 @@
 	"wdqs-embed-button-edit-code-title": "Cuir an fiosrúchán seo in eagar leis an eagarthóir SPARQL",
 	"wdqs-embed-explorer-button-incoming": "Taispeáin naisc isteach",
 	"wdqs-embed-explorer-button-outgoing": "Taispeáin naisc amach",
+	"wdqs-app-blazegraph-deprecation-banner-content": "Déanfar Seirbhís Iarratas Wikidata a <a href=\"https://www.wikidata.org/wiki/Wikidata:SPARQL_query_service/WDQS_backend_update\">aistriú ó Blazegraph</a>. Cabhraigh linn an chúltaca nua a thástáil ag <a href=\"https://query-next.wikidata.org/\">query-next.wikidata.org</a>.",
+	"wdqs-app-qlever-migration-banner-content": "Fáilte go dtí leagan <b>QLever</b> de Sheirbhís Iarratas Wikidata. Úsáideann QLever an teanga SPARQL chéanna le Blazegraph. Mar sin féin, ní chuimsíonn sé réimíreanna ná an <a href=\"https://wikitech.wikimedia.org/wiki/Wikidata_Query_Service/Migration/label_and_mwapi_service_replacement_evaluation\">seirbhís lipéid</a> go huathoibríoch. Beidh ort do cheisteanna a nuashonrú dá réir.<br>An bhfuil leagan Blazegraph uait? Tabhair cuairt ar <a href=\"https://query.wikidata.org/\">query.wikidata.org</a>.",
 	"wdqs-app-graph-split-banner-content": "An bhfuil Míreanna a chuireann síos ar ailt eolaíochta san áireamh i do cheist? Bíonn tionchar ag an scoilt ghraif ar do cheisteanna. Faigh tuilleadh eolais faoi ar an <a href=\"https://www.wikidata.org/wiki/Wikidata:SPARQL_query_service/WDQS_graph_split\">leathanach cabhrach</a> seo."
 }

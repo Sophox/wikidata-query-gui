@@ -139,5 +139,7 @@
 	"wdqs-embed-button-edit-code-title": "Уреди го барањево со SPARQL-уредникот",
 	"wdqs-embed-explorer-button-incoming": "Прикажи дојдовни врски",
 	"wdqs-embed-explorer-button-outgoing": "Прикажи појдовни врски",
+	"wdqs-app-blazegraph-deprecation-banner-content": "Службата за барања до Википодатоците ќе биде <a href=\"https://www.wikidata.org/wiki/Wikidata:SPARQL_query_service/WDQS_backend_update\">преселена од Blazegraph</a>. Помогнете ни да ја испробаме новата задница на <a href=\"https://query-next.wikidata.org/\">query-next.wikidata.org</a>.",
+	"wdqs-app-qlever-migration-banner-content": "Добре дојдовте на <b>QLever</b> верзијата на Службата за барања до Википодатоците. QLever го користи истиот SPARQL-јазик како Blazegraph. Меѓутоа, тој автоматски не вклучува претставки или <a href=\"https://wikitech.wikimedia.org/wiki/Wikidata_Query_Service/Migration/label_and_mwapi_service_replacement_evaluation\">услуга за натписи</a>. Ќе треба да си ги подновите вашите барања соодветно на тоа.<br>Ви треба верзија за Blazegraph? Посетете го <a href=\"https://query.wikidata.org/\">query.wikidata.org</a>.",
 	"wdqs-app-graph-split-banner-content": "Дали вашето барање вклучува предмети кои опишуваат научни статии? Тогаш Поделбата на графиконите ги засега вашите побарувања. Дознајте повеќе за ова на <a href=\"https://www.wikidata.org/wiki/Wikidata:SPARQL_query_service/WDQS_graph_split\">помошната страница</a>."
 }
