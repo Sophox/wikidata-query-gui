@@ -4,6 +4,7 @@
 			"Eleassar",
 			"GeographieMan",
 			"HairyFotr",
+			"JanezPavelZebovec",
 			"Pickle12",
 			"P̲̳l̳eo",
 			"Upwinxp",
@@ -145,5 +146,7 @@
 	"wdqs-embed-button-edit-code-title": "Uredi poizvedbo z urejevalnikom SPARQL",
 	"wdqs-embed-explorer-button-incoming": "Prikaži vhodne povezave",
 	"wdqs-embed-explorer-button-outgoing": "Prikaži izhodne povezave",
+	"wdqs-app-blazegraph-deprecation-banner-content": "Storitev poizvedb Wikidata bo <a href=\"https://www.wikidata.org/wiki/Wikidata:SPARQL_query_service/WDQS_backend_update\">preseljena iz Blazegrapha</a>. Pomagajte nam preizkusiti novo zaledno okolje („backend“) na <a href=\"https://query-next.wikidata.org/\">query-next.wikidata.org</a>.",
+	"wdqs-app-qlever-migration-banner-content": "Dobrodošli v različici <b>QLever</b> storitve Wikidata Query Service. QLever uporablja isti jezik SPARQL kot Blazegraph, vendar pa ne vključuje samodejno predpon ali <a href=\"https://wikitech.wikimedia.org/wiki/Wikidata_Query_Service/Migration/label_and_mwapi_service_replacement_evaluation\">storitve oznak</a>. Svoje poizvedbe boste morali ustrezno posodobiti.<br> Potrebujete različico Blazegrapha? Obiščite <a href=\"https://query.wikidata.org/\">query.wikidata.org</a>.",
 	"wdqs-app-graph-split-banner-content": "Ali vaša poizvedba vključuje predmete, ki opisujejo znanstvene članke? Razdelitev grafa vpliva na vaše poizvedbe. Več o tem si preberite na tej <a href=\"https://www.wikidata.org/wiki/Wikidata:SPARQL_query_service/WDQS_graph_split\">strani pomoči</a>."
 }

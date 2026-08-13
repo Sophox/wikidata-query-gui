@@ -9,6 +9,7 @@
 			"Nguyenphutrong2",
 			"Nguyên Lê",
 			"Phjtieudoc",
+			"ToitenAnh",
 			"Vinhtantran"
 		]
 	},
@@ -72,6 +73,8 @@
 	"wdqs-app-result-svg": "Hình SVG",
 	"wdqs-app-result-html": "Bảng HTML",
 	"wdqs-app-result-geojson": "Tập tin GeoJSON",
+	"wdqs-app-result-gpx": "Tệp GPX",
+	"wdqs-app-result-kml": "Tệp KML",
 	"wdqs-app-shorturl-page-title": "URL rút gọn đến trang này",
 	"wdqs-app-editor-placeholder": "(Nhập truy vấn SPARQL hoặc chọn một truy vấn mẫu)",
 	"wdqs-app-editor-addprefixes": "Thêm tiền tố chuyển",
