@@ -138,5 +138,12 @@
 	"wdqs-result-map-layers-all": "Duk\n\nyadudduka",
 	"wdqs-result-map-progress": "Ana loda\nbayanan taswira: $1%",
 	"wdqs-embed-button-edit-query": "gyara a zahirance",
-	"wdqs-embed-button-edit-code": "Gyara SPARQL"
+	"wdqs-embed-button-edit-query-title": "Gyara\nwannan tambayar tare da mai taimaka wa tambaya",
+	"wdqs-embed-button-edit-code": "Gyara SPARQL",
+	"wdqs-embed-button-edit-code-title": "Gyara\nwannan tambayar tare da editan SPARQL",
+	"wdqs-embed-explorer-button-incoming": "Nuna hanyoyin haɗin da ke shigowa",
+	"wdqs-embed-explorer-button-outgoing": "Nuna hanyoyin haɗin da ke fita",
+	"wdqs-app-blazegraph-deprecation-banner-content": "Za a yi ƙaura da Sabis ɗin Tambayar Wikidata zuwa <a href=\"https://www.wikidata.org/wiki/Wikidata:SPARQL_query_service/WDQS_backend_update\">daga Blazegraph</a>. Taimaka mana mu gwada sabon ƙarshen baya a <a href=\"https://query-next.wikidata.org/\">query-next.wikidata.org</a>.",
+	"wdqs-app-qlever-migration-banner-content": "Barka da zuwa sigar <b>QLever</b> ta Wikidata Query Service. QLever yana amfani da harshen SPARQL iri ɗaya kamar Blazegraph. Duk da haka, ba ya haɗa da prefixes ta atomatik ko <a href=\"https://wikitech.wikimedia.org/wiki/Wikidata_Query_Service/Migration/label_and_mwapi_service_replacement_evaluation\">sabis ɗin lakabin</a>. Za ku buƙaci sabunta tambayoyinku daidai da haka.<br>Kuna buƙatar sigar Blazegraph? Ziyarci <a href=\"https://query.wikidata.org/\">query.wikidata.org</a>.",
+	"wdqs-app-graph-split-banner-content": "Shin tambayarka ta ƙunshi Abubuwan da ke bayyana labaran kimiyya? Rarraba jadawalin yana shafar tambayoyinka. Da fatan za a ƙara koyo game da shi a wannan shafin taimako na <a href=\"https://www.wikidata.org/wiki/Wikidata:SPARQL_query_service/WDQS_graph_split\">."
 }
