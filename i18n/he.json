@@ -146,5 +146,7 @@
 	"wdqs-embed-button-edit-code-title": "עריכת השאילתה עם עורך SPARQL",
 	"wdqs-embed-explorer-button-incoming": "הצגת קישורים נכנסים",
 	"wdqs-embed-explorer-button-outgoing": "הצגת קישורים יוצאים",
+	"wdqs-app-blazegraph-deprecation-banner-content": "שירות תשאול ויקינתונים יוסב <a href=\"https://www.wikidata.org/wiki/Wikidata:SPARQL_query_service/WDQS_backend_update\">מ־Blazegraph</a>. נשמח לסיוע בבדיקת המנגנון החדש ב־<a href=\"https://query-next.wikidata.org/\">query-next.wikidata.org</a>.",
+	"wdqs-app-qlever-migration-banner-content": "ברוך בואך לגרסת <b>QLever</b> של שירות תשאול ויקינתונים. QLever משתמש באותה שפת SPARQL כמו Blazegraph. אולם, אינה כוללת אוטומטית תחיליות או את <a href=\"https://wikitech.wikimedia.org/wiki/Wikidata_Query_Service/Migration/label_and_mwapi_service_replacement_evaluation\">שיריות התוויות</a>. יש לעדכן את השאילתות שלך בהתאם.<br>עדיף לך את גרסת Blazegraph? אפשר לבקר ב־<a href=\"https://query.wikidata.org/\">query.wikidata.org</a>.",
 	"wdqs-app-graph-split-banner-content": "האם השאילתה שלך כוללת פריטים שמתארים מאמרים מדעיים? פיצול הגרף משפיע על השאילתות שלך. אפשר לקרוא עוד על הנושא ב<a href=\"https://www.wikidata.org/wiki/Wikidata:SPARQL_query_service/WDQS_graph_split\">דף העזרה</a> הזה."
 }
