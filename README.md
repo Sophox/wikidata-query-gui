@@ -39,9 +39,9 @@ Empty values, falsy values and undefined banner keys will result in the banner n
 
 ## Content Security Policy
 
-The GUI ships a Content Security Policy header from Apache via `production/service-vhost.conf`. It is currently `Content-Security-Policy-Report-Only` — violations are reported but not blocked — and will later be flipped to enforcing.
+The GUI ships a Content Security Policy header from Apache via `production/service-vhost.conf`. It is currently enforcing `Content-Security-Policy` — violations are blocked.
 
-**If you add code that loads a new external resource, update the CSP allowlist in the same change.** Otherwise the resource will be silently blocked once enforcing is on.
+**If you add code that loads a new external resource, update the CSP allowlist in the same change.** Otherwise the browser blocks the resource and the feature does not work.
 
 | Loading | Directive |
 | --- | --- |
@@ -54,6 +54,10 @@ The GUI ships a Content Security Policy header from Apache via `production/servi
 | `<form action="…">` | `form-action` |
 
 Add the origin (e.g. `https://widgets.example.com`) after existing entries in the directive, space-separated. To verify, `curl -I` the running container for the header, and check the browser devtools console for violation reports.
+
+Note that the browser checks every URL in a redirect chain. If a request is allowed but redirects to an origin that is not, the redirect is blocked, so the destination needs an entry too.
+
+Violations from production go to Logstash. Search the `csp` channel and filter on `source.keyword: wdqs-gui` to see only this application.
 
 ## Run tests
 
