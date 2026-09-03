@@ -78,6 +78,8 @@
 	"wdqs-app-result-svg": "Immagine SVG",
 	"wdqs-app-result-html": "Tabella HTML",
 	"wdqs-app-result-geojson": "File GeoJSON",
+	"wdqs-app-result-gpx": "File GPX",
+	"wdqs-app-result-kml": "File KML",
 	"wdqs-app-shorturl-page-title": "URL breve a questa pagina",
 	"wdqs-app-editor-placeholder": "(Inserisci una query SPARQL o scegli una query di esempio)",
 	"wdqs-app-editor-addprefixes": "Aggiungi prefissi standard",
@@ -151,5 +153,7 @@
 	"wdqs-embed-button-edit-code-title": "Modifica questa richiesta con l’editor SPARQL",
 	"wdqs-embed-explorer-button-incoming": "Mostra collegamenti in entrata",
 	"wdqs-embed-explorer-button-outgoing": "Mostra collegamenti in uscita",
+	"wdqs-app-blazegraph-deprecation-banner-content": "Il Servizio query di Wikidata sarà <a href=\"https://www.wikidata.org/wiki/Wikidata:SPARQL_query_service/WDQS_backend_update\">trasferito da Blazegraph</a> . Aiutaci a testare il nuovo backend su <a href=\"https://query-next.wikidata.org/\">query-next.wikidata.org</a> .",
+	"wdqs-app-qlever-migration-banner-content": "Benvenuti nella versione <b>QLever</b> del Servizio query Wikidata. QLever utilizza lo stesso linguaggio SPARQL di Blazegraph. Tuttavia, non include automaticamente i prefissi o il <a href=\"https://wikitech.wikimedia.org/wiki/Wikidata_Query_Service/Migration/label_and_mwapi_service_replacement_evaluation\">servizio di etichette</a> . Dovrai aggiornare le tue query di conseguenza.<br> Hai bisogno della versione Blazegraph? Visita <a href=\"https://query.wikidata.org/\">query.wikidata.org</a> .",
 	"wdqs-app-graph-split-banner-content": "La tua query include elementi che descrivono articoli scientifici? La suddivisione del grafico influisce sulle tue query. Per saperne di più, leggi <a href=\"https://www.wikidata.org/wiki/Wikidata:SPARQL_query_service/WDQS_graph_split\">pagina di aiuto</a> ."
 }
