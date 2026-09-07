@@ -152,5 +152,7 @@
 	"wdqs-embed-button-edit-code-title": "SPARQL 편집기로 이 쿼리 편집",
 	"wdqs-embed-explorer-button-incoming": "들어오는 링크 표시",
 	"wdqs-embed-explorer-button-outgoing": "나가는 링크 표시",
+	"wdqs-app-blazegraph-deprecation-banner-content": "위키데이터 쿼리 서비스가 <a href=\"https://www.wikidata.org/wiki/Wikidata:SPARQL_query_service/WDQS_backend_update\">Blazegraph에서 다른 서비스로 이전</a> 될 예정입니다. <a href=\"https://query-next.wikidata.org/\">query-next.wikidata.org</a>에서 새로운 백엔드 테스트에 참여해 주세요.",
+	"wdqs-app-qlever-migration-banner-content": "<b>QLever</b> 버전의 위키데이터 쿼리 서비스에 오신 것을 환영합니다. QLever는 Blazegraph와 동일한 SPARQL 언어를 사용합니다. 하지만 접두어나 <a href=\"https://wikitech.wikimedia.org/wiki/Wikidata_Query_Service/Migration/label_and_mwapi_service_replacement_evaluation\">레이블 서비스</a>는 자동으로 포함되지 않습니다. 따라서 쿼리를 직접 수정해야 합니다.<br>Blazegraph 버전이 필요하신가요? <a href=\"https://query.wikidata.org/\">query.wikidata.org</a>를 방문하세요.",
 	"wdqs-app-graph-split-banner-content": "검색 결과에 과학 논문을 설명하는 항목이 포함되어 있습니까? 그래프 분할은 검색 결과에 영향을 미칩니다. 자세한 내용은 이 <a href=\"https://www.wikidata.org/wiki/Wikidata:SPARQL_query_service/WDQS_graph_split\">도움말 문서</a>를 참조하세요."
 }
