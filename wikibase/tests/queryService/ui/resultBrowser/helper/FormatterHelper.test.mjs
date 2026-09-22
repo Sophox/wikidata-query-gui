@@ -91,6 +91,31 @@ import { RdfNamespaces } from '../../../../../queryService/RdfNamespaces.mjs';
 		} );
 	} );
 
+	QUnit.test( 'formatValue does not create a link for a dangerous URI scheme', function ( assert ) {
+		const dangerousUris = [
+			// avoid literal "javascript:" strings, ESLint treats them as eval
+			'java' + 'script:alert(1)',
+			'Java' + 'Script:alert(1)',
+			'data:text/html,<script>alert(1)</script>',
+			'DATA:text/html,<script>alert(1)</script>',
+			'vbscript:msgbox(1)'
+		];
+
+		assert.expect( dangerousUris.length );
+
+		dangerousUris.forEach( function ( uri ) {
+			const $result = helper.formatValue( { type: 'uri', value: uri } );
+			assert.strictEqual( $result.find( 'a' ).length, 0, uri );
+		} );
+	} );
+
+	QUnit.test( 'formatValue still creates a link for a safe URI scheme', function ( assert ) {
+		assert.expect( 1 );
+
+		const $result = helper.formatValue( { type: 'uri', value: 'https://www.wikidata.org/' } );
+		assert.strictEqual( $result.find( 'a' ).length, 1 );
+	} );
+
 	QUnit.test( '_isHiddenField', function ( assert ) {
 		helper.setOptions( new Options( {} ) );
 		assert.strictEqual( helper._isHiddenField( 'foo' ), false );

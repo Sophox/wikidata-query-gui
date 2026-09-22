@@ -12,6 +12,11 @@ export const FormatterHelper = ( function ( $, moment ) {
 	const DATATYPE_STRING = 'http://www.w3.org/2001/XMLSchema#string';
 	const DATATYPE_MATHML = 'http://www.w3.org/1998/Math/MathML';
 
+	// URI schemes that can run script or embed script when a user opens the
+	// link. Match without regard to case, because URI schemes are not
+	// case-sensitive.
+	const DANGEROUS_URI_SCHEMES = /^(?:javascript|data|vbscript):/i;
+
 	const NUMBER_TYPES = [
 		'http://www.w3.org/2001/XMLSchema#double', 'http://www.w3.org/2001/XMLSchema#float',
 		'http://www.w3.org/2001/XMLSchema#decimal', 'http://www.w3.org/2001/XMLSchema#integer',
@@ -145,8 +150,8 @@ export const FormatterHelper = ( function ( $, moment ) {
 
 		switch ( data.datatype || data.type ) {
 			case TYPE_URI:
-				if ( /^javascript:/.test( value ) ) {
-					// don’t treat JavaScript URIs as URIs
+				if ( DANGEROUS_URI_SCHEMES.test( value ) ) {
+					// don’t create a link for a URI with a dangerous scheme
 					data = $.extend( {}, data, { datatype: DATATYPE_STRING } );
 					return this.formatValue( data, title, embed );
 				}
