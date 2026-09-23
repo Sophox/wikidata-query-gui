@@ -93,12 +93,14 @@ import { RdfNamespaces } from '../../../../../queryService/RdfNamespaces.mjs';
 
 	QUnit.test( 'formatValue does not create a link for a dangerous URI scheme', function ( assert ) {
 		const dangerousUris = [
-			// avoid literal "javascript:" strings, ESLint treats them as eval
-			'java' + 'script:alert(1)',
-			'Java' + 'Script:alert(1)',
+			// eslint-disable-next-line no-script-url
+			'javascript:alert(1)',
+			// eslint-disable-next-line no-script-url
+			'JavaScript:alert(1)',
 			'data:text/html,<script>alert(1)</script>',
 			'DATA:text/html,<script>alert(1)</script>',
-			'vbscript:msgbox(1)'
+			'vbscript:msgbox(1)',
+			'file:///etc/passwd'
 		];
 
 		assert.expect( dangerousUris.length );

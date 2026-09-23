@@ -15,7 +15,7 @@ export const FormatterHelper = ( function ( $, moment ) {
 	// URI schemes that can run script or embed script when a user opens the
 	// link. Match without regard to case, because URI schemes are not
 	// case-sensitive.
-	const DANGEROUS_URI_SCHEMES = /^(?:javascript|data|vbscript):/i;
+	const DANGEROUS_URI_SCHEMES = /^[^:]*(?:data|file|script):/i;
 
 	const NUMBER_TYPES = [
 		'http://www.w3.org/2001/XMLSchema#double', 'http://www.w3.org/2001/XMLSchema#float',
