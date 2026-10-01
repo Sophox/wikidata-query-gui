@@ -89,6 +89,8 @@
 	"wdqs-dialog-examples-preview-query": "क्वेरीको पूर्वावलोकन हेर्नुहोस्",
 	"wdqs-dialog-examples-preview-result": "नतिजा हेर्नुहोस्",
 	"wdqs-dialog-key-shortcut-title": "किबोर्ड छोटकरीहरू",
+	"wdqs-dialog-key-shortcut-run-query": "क्वेरी चलाऊ।",
+	"wdqs-dialog-key-shortcut-cancel-query": "क्वेरी रद्द गर।",
 	"wdqs-dialog-key-shortcut-show-example": "उदाहरणहरू देखाउनुहोस्।",
 	"wdqs-dialog-key-shortcut-show-language": "भाषा मेनु देखाऊ",
 	"wdqs-dialog-key-shortcut-close-button": "बन्द गर्नुहोस्",
@@ -116,5 +118,7 @@
 	"wdqs-result-map-layers-all": "सबै तहहरू",
 	"wdqs-result-map-progress": "नक्सा डेटा लोड गर्दै: $1 %",
 	"wdqs-embed-button-edit-query": "दृश्यात्मक सम्पादन",
-	"wdqs-embed-button-edit-query-title": "क्वेरी सहायक प्रयोग गरी यो क्वेरी सम्पादन गर्नुहोस्।"
+	"wdqs-embed-button-edit-query-title": "क्वेरी सहायक प्रयोग गरी यो क्वेरी सम्पादन गर्नुहोस्।",
+	"wdqs-embed-button-edit-code": "SPARQL सम्पादन",
+	"wdqs-embed-button-edit-code-title": "SPARQL सम्पादकद्वारा यस क्वेरीलाई सम्पादन गर"
 }
