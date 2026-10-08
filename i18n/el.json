@@ -153,5 +153,7 @@
 	"wdqs-embed-button-edit-code-title": "Επεξεργασία καταχώρησης με τον επεξεργαστή SPARQL",
 	"wdqs-embed-explorer-button-incoming": "Εμφάνιση ερχόμενων συνδέσμων",
 	"wdqs-embed-explorer-button-outgoing": "Εμφάνιση εξωτερικών συνδέσμων",
+	"wdqs-app-blazegraph-deprecation-banner-content": "Η υπηρεσία ερωτημάτων Wikidata θα <a href=\"https://www.wikidata.org/wiki/Wikidata:SPARQL_query_service/WDQS_backend_update\">μεταφερθεί μακριά από το Blazegraph</a>. Βοηθήστε μας να δοκιμάσουμε το νέο backend στο <a href=\"https://query-next.wikidata.org/\">query-next.wikidata.org</a> .",
+	"wdqs-app-qlever-migration-banner-content": "Καλώς ορίσατε στην έκδοση <b>QLever</b> της Υπηρεσίας Ερωτημάτων Wikidata. Το QLever χρησιμοποιεί την ίδια γλώσσα SPARQL με το Blazegraph. Ωστόσο, δεν περιλαμβάνει αυτόματα προθέματα ή την <a href=\"https://wikitech.wikimedia.org/wiki/Wikidata_Query_Service/Migration/label_and_mwapi_service_replacement_evaluation\">υπηρεσία ετικετών</a>. Θα χρειαστεί να ενημερώσετε τα ερωτήματά σας ανάλογα.<br> Χρειάζεστε την έκδοση Blazegraph; Επισκεφθείτε το <a href=\"https://query.wikidata.org/\">query.wikidata.org</a>.",
 	"wdqs-app-graph-split-banner-content": "Το ερώτημά σας περιλαμβάνει στοιχεία που περιγράφουν επιστημονικά άρθρα; Ο διαχωρισμός γραφήματος θα επηρεάσει τα ερωτήματά σας. Μάθετε περισσότερα σχετικά με αυτό σε αυτήν τη<a href=\"https://www.wikidata.org/wiki/Special:MyLanguage/Wikidata:SPARQL_query_service/WDQS_backend_update/September_2024_scaling_update\">σελίδα βοήθειας</a>."
 }
