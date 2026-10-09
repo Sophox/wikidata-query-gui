@@ -85,6 +85,7 @@ export const Banner = ( function ( $, download, window ) {
 			.attr( 'aria-hidden', 'true' ) );
 		const banner = $( '<div>' )
 			.addClass( 'banner' )
+			// The following classes are used here: banner-warning, banner-error
 			.addClass( type ? 'banner-' + type : null );
 		banner.append( bannerContent );
 		banner.append( closeButton );

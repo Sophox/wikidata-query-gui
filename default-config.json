@@ -40,13 +40,13 @@
 			"i18nKey": "wdqs-app-graph-split-banner-content"
 		},
 		"blazegraph-deprecation": {
-			"type": "",
+			"type": "warning",
 			"default": "The Wikidata Query Service will be migrated away from Blazegraph.",
 			"storageKey": "blazegraphDeprecationBanner",
 			"i18nKey": "wdqs-app-blazegraph-deprecation-banner-content"
 		},
 		"qlever-migration": {
-			"type": "error",
+			"type": "",
 			"default": "Welcome to the QLever version of the Wikidata Query Service.",
 			"storageKey": "qleverMigrationBanner",
 			"i18nKey": "wdqs-app-qlever-migration-banner-content"

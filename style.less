@@ -88,6 +88,18 @@ a {
 	align-items: center;
 	justify-content: space-between;
 
+	p {
+		margin: @spacing-35 0;
+
+		&:first-child {
+			margin-top: 0;
+		}
+
+		&:last-child {
+			margin-bottom: 0;
+		}
+	}
+
 	&-warning {
 		background-color: @background-color-warning-subtle;
 		border-color: @border-color-warning;
