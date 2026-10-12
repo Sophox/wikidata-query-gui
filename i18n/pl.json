@@ -154,5 +154,6 @@
 	"wdqs-embed-button-edit-code-title": "Edytuj to zapytanie za pomocą edytora SPARQL",
 	"wdqs-embed-explorer-button-incoming": "Pokaż linki przychodzące",
 	"wdqs-embed-explorer-button-outgoing": "Pokaż linki wychodzące",
+	"wdqs-app-blazegraph-deprecation-banner-content": "<p>Przenieśliśmy usługę zapytań Wikidanych pod adres <a href=\"https://query-next.wikidata.org/\">query-next.wikidata.org</a>, aby zwiększyć długoterminową stabilność, wydajność i zrównoważony rozwój dostępu do zapytań w Wikidanych.<p>Przez ograniczony czas nadal możesz wysyłać zapytania w starej wersji tutaj, ale należy pamiętać, że domena ta wkrótce będzie przekierowywać do nowej lokalizacji.<p>Nowa usługa zapytań Wikidanych nadal używa języka SPARQL, jednak trzeba dostosować swoje zapytania do nowego serwisu. Aby dowiedzieć się, jak zaktualizować zapytania dla nowej usługi zapytań Wikidanych, zapoznaj się z <a href=\"https://www.wikidata.org/wiki/Wikidata:SPARQL_query_service/WDQS_backend_update\">Przewodnikiem po migracji</a>.",
 	"wdqs-app-graph-split-banner-content": "Czy Twoje zapytanie zawiera elementy opisujące artykuły naukowe? Podział grafu ma wpływ na Twoje zapytania. Więcej informacji znajdziesz na tej <a href=\"https://www.wikidata.org/wiki/Wikidata:SPARQL_query_service/WDQS_graph_split\">stronie pomocy</a>."
 }
