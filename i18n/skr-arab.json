@@ -65,8 +65,12 @@
 	"wdqs-app-result-svg": "ایس وی جی تصویر",
 	"wdqs-app-result-html": "ایچ ٹی ایم ایل ٹیبل",
 	"wdqs-app-result-geojson": "GeoJSON فائل",
+	"wdqs-app-result-gpx": "GPX فائل",
+	"wdqs-app-result-kml": "KML فائل",
 	"wdqs-app-shorturl-page-title": "ایں ورقے دا مختصر یوآرایل",
 	"wdqs-app-editor-placeholder": " (ہک ایس پی اے آر کیو ایل کویری ان پٹ کرو یا ہک کویری دی مثال چُݨو)",
+	"wdqs-app-editor-addprefixes": "معیاری پری فکس شامل کرو",
+	"wdqs-app-resultbrowser-response-summary": "$1 {{PLURAL:$1|نتیجہ|نتائج}} $2&nbsp;ms وچ",
 	"wdqs-app-resultbrowser-stabilize": "نیٹ ورک کوں چنڳا کرو",
 	"wdqs-app-resultbrowser-hierarchical-lr": "درجہ بندی دی ترتیب کھٻے پاسے توں سڄے پاسے تئیں",
 	"wdqs-app-resultbrowser-hierarchical-ud": "درجہ بندی دی ترتیب اتوں توں تلے تئیں",
@@ -134,5 +138,9 @@
 	"wdqs-embed-button-edit-query-title": " ایں کویری کوں کویری ہیلپر دے نال ایڈیٹ کرو۔",
 	"wdqs-embed-button-edit-code": " ایس پی اے آر کیو ایل ایڈیٹ کرو",
 	"wdqs-embed-button-edit-code-title": "ایں کویری کوں ایس پی اے آر کیو ایل ایڈیٹر دے نال ایڈیٹ کرو۔",
-	"wdqs-embed-explorer-button-incoming": "آندے پئے لنکس ݙیکھاؤ"
+	"wdqs-embed-explorer-button-incoming": "آندے پئے لنکس ݙیکھاؤ",
+	"wdqs-embed-explorer-button-outgoing": "باہر ونڄݨ آلے لنک ݙکھاو",
+	"wdqs-app-blazegraph-deprecation-banner-content": "<p>اساں وکیڈیٹا کوئری سروس کوں <a href=\"https://query-next.wikidata.org/\">query-next.wikidata.org</a> تے منتقل کر ڈتے ہئیں تاں جو وکیڈیٹا تائیں کوئری دی رسائی دے دراز مدتی استحکام، کارکردگی تے پائیداری ودھائی ون٘ڄے۔<p>تساں محدود عرصے تائیں پراݨے نسخے تے کوئری کر سڳدے ہو، پر خبردار رہو جو اے ڈومین جلد منتقل شدہ مقام تے ری ڈائریکٹ تھی ویسی۔<p>نویں وکیڈیٹا کوئری سروس ہݨ وی SPARQL استعمال کریندی اے؛ تاہم، تساں کوں نویں سروس کیتے اپݨیاں کوئریاں اپ ڈیٹ کرݨیاں پوسن۔ نویں وکیڈیٹا کوئری سروس کیتے اپݨیاں کوئریاں کوں کیویں اپ ڈیٹ کرݨا اے اے سکھݨ کیتے، <a href=\"https://www.wikidata.org/wiki/Wikidata:SPARQL_query_service/WDQS_backend_update\">Migration Guide</a> ݙیکھو۔",
+	"wdqs-app-qlever-migration-banner-content": "<p>وکیڈیٹا کوئری سروس دے نویں نسخے وچ خوش آمدید۔<p>پراݨے نسخے وانگوں، تساں SPARQL استعمال کر کے وکیڈیٹا تے کوئری کر سڳدے ہو۔ تاہم، اے نواں نسخہ تساں دیاں کوئریاں وچ خودکار طور تے پری فکس یا لیبل سروس شامل نئیں کریندا۔ نویں وکیڈیٹا کوئری سروس کیتے اپݨیاں کوئریاں کوں کیویں اپ ڈیٹ کرݨا اے اے سکھݨ کیتے، <a href=\"https://www.wikidata.org/wiki/Wikidata:SPARQL_query_service/WDQS_backend_update\">Migration Guide</a> ݙیکھو۔<p>محدود عرصے کیتے، تساں ہݨ وی پراݨے نسخے تائیں رسائی حاصل کر سڳدے ہو: <a href=\"https://query.wikidata.org/\">query.wikidata.org</a>",
+	"wdqs-app-graph-split-banner-content": "کیا تساں دی کوئری وچ سائنسی مضامین دی وضاحت کرݨ آلے آئٹمز شامل ہن؟ گراف سپلٹ تساں دیاں کوئریاں تے اثر انداز تھیندی اے۔ مہربانی کر کے ایندے بارے وچ ٻیا ایں <a href=\"https://www.wikidata.org/wiki/Wikidata:SPARQL_query_service/WDQS_graph_split\">مدد صفحے</a> تے سکھو۔"
 }
