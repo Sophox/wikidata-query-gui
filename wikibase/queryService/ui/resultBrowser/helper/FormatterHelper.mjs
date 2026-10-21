@@ -408,7 +408,7 @@ export const FormatterHelper = ( function ( $, moment ) {
 			try {
 				const decoded = decodeURI( uri );
 				forDisplay = decoded.replace(
-					/* eslint-disable prefer-regex-literals, es-x/no-regexp-unicode-property-escapes */
+					/* eslint-disable prefer-regex-literals */
 					/*
 					 * use the RegExp constructor instead of a literal so that,
 					 * in browsers without /u support, we only get a runtime exception,

@@ -25,6 +25,7 @@ module.exports = {
 		allowImportExportEverywhere: true
 	},
 	rules: {
+		'no-jquery/no-jquery-ui': 'off',
 		'no-jquery/no-global-selector': 'off',
 		'no-underscore-dangle': 'off',
 		'max-len': 'off',
