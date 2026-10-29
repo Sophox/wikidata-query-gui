@@ -11,6 +11,7 @@
 			"Mguix",
 			"Micru",
 			"Paucabot",
+			"Qllach",
 			"SMP",
 			"Ssola",
 			"Toniher",
@@ -79,6 +80,8 @@
 	"wdqs-app-result-svg": "Imatge SVG",
 	"wdqs-app-result-html": "Taula d'HTML",
 	"wdqs-app-result-geojson": "Fitxer GeoJSON",
+	"wdqs-app-result-gpx": "Fitxer GPX",
+	"wdqs-app-result-kml": "Fitxer KML",
 	"wdqs-app-shorturl-page-title": "URL curta a aquesta pàgina",
 	"wdqs-app-editor-placeholder": "(Introduïu una consulta SPARQL o seleccioneu un exemple de consulta)",
 	"wdqs-app-editor-addprefixes": "Afegeix els prefixos estàndards",
@@ -152,5 +155,7 @@
 	"wdqs-embed-button-edit-code-title": "Modifica la consulta amb l'editor SPARQL",
 	"wdqs-embed-explorer-button-incoming": "Mostra els enllaços entrants",
 	"wdqs-embed-explorer-button-outgoing": "Mosta els enllaços sortints",
+	"wdqs-app-blazegraph-deprecation-banner-content": "<p>Hem migrat el Wikidata Query Service a <a href=\"https://query-next.wikidata.org/\">query-next.wikidata.org</a> per tal de millorar l'estabilitat, el rendiment i la sostenibilitat de l'accés a les consultes de Wikidata a llarg termini.<p>Podeu seguir fent consultes a la versió antiga durant un temps limitat, però tingueu en compte que aquest domini aviat redirigirà a la nova ubicació.<p>El nou Wikidata Query Service continua utilitzant SPARQL; no obstant això, haureu d'actualitzar les vostres consultes per al nou servei. Per saber com actualitzar les consultes per al nou Wikidata Query Service, consulteu la <a href=\"https://www.wikidata.org/wiki/Wikidata:SPARQL_query_service/WDQS_backend_update\">Guia de migració</a>.",
+	"wdqs-app-qlever-migration-banner-content": "<p>Benvinguts a la nova versió del Wikidata Query Service.<p>Igual que a l'antiga versió, podeu fer consultes a Wikidata mitjançant SPARQL. No obstant això, aquesta nova versió no inclou automàticament prefixos ni el servei d'etiquetes (''labelservice'') a les consultes. Per saber com actualitzar les consultes per a la nova versió del Wikidata Query Service, consulteu la <a href=\"https://www.wikidata.org/wiki/Wikidata:SPARQL_query_service/WDQS_backend_update\">guia de migració</a>.<p>Durant un temps limitat, encara podreu accedir a l'antiga versió aquí: <a href=\"https://query.wikidata.org/\">query.wikidata.org</a>",
 	"wdqs-app-graph-split-banner-content": "La consulta inclou elements que descriuen articles científics? La divisió del gràfic afecta les vostres consultes. Més informació en aquesta <a href=\"https://www.wikidata.org/wiki/Wikidata:SPARQL_query_service/WDQS_graph_split\">pàgina d'ajuda</a> ."
 }
