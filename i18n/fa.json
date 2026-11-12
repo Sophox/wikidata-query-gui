@@ -83,6 +83,8 @@
 	"wdqs-app-result-svg": "تصویر اس‌وی‌جی",
 	"wdqs-app-result-html": "جدول اچ‌تی‌ام‌ال",
 	"wdqs-app-result-geojson": "فایل GeoJSON",
+	"wdqs-app-result-gpx": "پروندهٔ GPX",
+	"wdqs-app-result-kml": "پروندهٔ KML",
 	"wdqs-app-shorturl-page-title": "نشانی کوتاه به این صفحه",
 	"wdqs-app-editor-placeholder": "(یک کوئری SPARQL وارد کنید یا یک نمونه کوئری را انتخاب کنید)",
 	"wdqs-app-editor-addprefixes": "افزودن پیشوندهای استاندارد",
@@ -156,5 +158,7 @@
 	"wdqs-embed-button-edit-code-title": "ویرایش پرسمان به کمک ویرایشگر SPARQL",
 	"wdqs-embed-explorer-button-incoming": "نمایش پیوند به",
 	"wdqs-embed-explorer-button-outgoing": "نمایش پیوند‌ها",
+	"wdqs-app-blazegraph-deprecation-banner-content": "<p>برای افزایش پایداری بلندمدت، کارایی و تداوم دسترسی به داده‌های ویکی‌داده از طریق پرس‌وجو، سرویس پرس‌وجوی ویکی‌داده را به <a href=\"https://query-next.wikidata.org/\">query-next.wikidata.org</a> منتقل کرده‌ایم.<p>برای مدت محدودی همچنان می‌توانید در همین‌جا از نسخهٔ قدیمی استفاده کنید، اما توجه داشته باشید که این دامنه به‌زودی به نشانی جدید هدایت می‌شود.<p>سرویس جدید پرس‌وجوی ویکی‌داده همچنان از SPARQL استفاده می‌کند؛ بااین‌حال، باید پرس‌وجوهای خود را برای سرویس جدید به‌روز کنید. برای آشنایی با شیوهٔ به‌روزرسانی پرس‌وجوها، به <a href=\"https://www.wikidata.org/wiki/Wikidata:SPARQL_query_service/WDQS_backend_update\">راهنمای مهاجرت</a> مراجعه کنید.",
+	"wdqs-app-qlever-migration-banner-content": "<p>به نسخهٔ جدید سرویس پرس‌وجوی ویکی‌داده خوش آمدید.<p>مانند نسخهٔ قدیمی، می‌توانید با استفاده از SPARQL در ویکی‌داده پرس‌وجو کنید. بااین‌حال، این نسخهٔ جدید پیشوندها یا سرویس برچسب‌ها را به‌طور خودکار به پرس‌وجوهای شما اضافه نمی‌کند. برای آشنایی با شیوهٔ به‌روزرسانی پرس‌وجوها، به <a href=\"https://www.wikidata.org/wiki/Wikidata:SPARQL_query_service/WDQS_backend_update\">راهنمای مهاجرت</a> مراجعه کنید.<p>برای مدت محدودی همچنان می‌توانید از این نشانی به نسخهٔ قدیمی دسترسی داشته باشید: <a href=\"https://query.wikidata.org/\">query.wikidata.org</a>",
 	"wdqs-app-graph-split-banner-content": "آیا پرس‌وجوی شما شامل آیتم‌هایی است که مقالات علمی را توصیف می‌کنند؟ تقسیم‌بندی گراف بر پرس‌وجوهای شما تأثیر می‌گذارد. لطفاً برای اطلاعات بیشتر به <a href=\"https://www.wikidata.org/wiki/Wikidata:SPARQL_query_service/WDQS_graph_split\">صفحهٔ راهنما</a> مراجعه کنید."
 }
