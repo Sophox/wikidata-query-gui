@@ -131,6 +131,7 @@ module.exports = function ( grunt ) {
 						expand: true,
 						flatten: true,
 						src: [
+							'throbbler.gif',
 							'**/leaflet-fullscreen/**/*.png'
 						],
 						dest: buildFolder + '/css/',
@@ -150,6 +151,7 @@ module.exports = function ( grunt ) {
 						cwd: './',
 						src: [
 							'*.html',
+							'github.svg', 'templates.mustache',
 							'logo.svg', 'logo-embed.svg', 'robots.txt', 'favicon.*'
 						],
 						dest: buildFolder
@@ -180,6 +182,14 @@ module.exports = function ( grunt ) {
 							'default-config.json'
 						],
 						dest: buildFolder + '/default-config.json',
+						filter: 'isFile'
+					},
+					{ // Sophox overrides
+						expand: false,
+						src: [
+							'custom-config.json'
+						],
+						dest: buildFolder + '/custom-config.json',
 						filter: 'isFile'
 					}
 				]

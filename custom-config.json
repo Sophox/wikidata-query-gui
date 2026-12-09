@@ -1,0 +1,24 @@
+{
+  "api": {
+    "sparql": {
+      "uri": "/sparql"
+    },
+    "wikibase": {
+      "uri": "https://wiki.openstreetmap.org/w/api.php"
+    },
+    "examples": {
+      "server": "https://wiki.openstreetmap.org/",
+      "apiPath": "w/api.php",
+      "pageTitle": "Sophox/Example_queries/Raw",
+      "pagePathElement": "wiki/"
+    }
+  },
+  "brand": {
+    "title": "OSM Sophox",
+    "logo": "logo.svg",
+    "favicon": "favicon.ico",
+    "copyrightUrl": "https://www.openstreetmap.org/copyright"
+  },
+  "bannerName": "",
+  "prefixes": {}
+}
