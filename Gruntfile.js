@@ -12,7 +12,10 @@ module.exports = function ( grunt ) {
 				jshintrc: true
 			},
 			all: [
-				'**/*.js', '!dist/**', '!' + buildFolder + '/**', '!target/**'
+				'**/*.js', '!dist/**', '!' + buildFolder + '/**', '!target/**',
+				// Map Editor: modern JS (ES2022) that jshint can't parse, linted with eslint instead
+				'!wikibase/queryService/ui/resultBrowser/EditorResultBrowser.js',
+				'!wikibase/queryService/ui/resultBrowser/helper/Editor*.js'
 			]
 		},
 		eslint: {
@@ -253,6 +256,9 @@ module.exports = function ( grunt ) {
 					shell: '/bin/sh'
 				}
 			},
+			mocha: { // Node-based unit tests of the Map Editor logic
+				command: 'node_modules/.bin/mocha "wikibase/queryService/**/*.test.js"'
+			},
 			cloneDeploy: { // clone gui deploy to build folder
 				command: 'git clone --branch <%= pkg.repository.deploy.branch %>' +
 						' --single-branch https://<%= pkg.repository.deploy.gerrit %>/r/<%= pkg.repository.deploy.repo %> ' +
@@ -320,7 +326,7 @@ module.exports = function ( grunt ) {
 
 	} );
 	grunt.registerTask( 'unit_test', [
-		'connect', 'qunit'
+		'shell:mocha', 'connect', 'qunit'
 	] );
 	grunt.registerTask( 'test', [
 		'eslint', 'jshint', 'jsonlint', 'banana', 'stylelint', 'unit_test'

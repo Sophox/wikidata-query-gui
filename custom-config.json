@@ -11,6 +11,14 @@
       "apiPath": "w/api.php",
       "pageTitle": "Sophox/Example_queries/Raw",
       "pagePathElement": "wiki/"
+    },
+    "osm": {
+      "version": "0.5",
+      "program": "Sophox",
+      "baseurl": "https://www.openstreetmap.org",
+      "apiurl": "https://api.openstreetmap.org",
+      "oauth2_client_id": "bL2oiD7HFZjV9eWSjHHkRylCs27l7AYs0peStzpIxV0",
+      "oauth2_redirect_uri": "https://sophox.org/land.html"
     }
   },
   "brand": {
@@ -20,5 +28,18 @@
     "copyrightUrl": "https://www.openstreetmap.org/copyright"
   },
   "bannerName": "",
-  "prefixes": {}
+  "prefixes": {},
+  "localOverrides": {
+    "api": {
+      "osm": {
+        "baseurl": "https://master.apis.dev.openstreetmap.org",
+        "apiurl": "https://master.apis.dev.openstreetmap.org",
+        "oauth2_client_id": "TODO_REGISTER_DEV_OSM_OAUTH2_CLIENT_ID",
+        "oauth2_redirect_uri": null
+      },
+      "sparql": {
+        "uri": "http://sophox.localhost/sparql"
+      }
+    }
+  }
 }

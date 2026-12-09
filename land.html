@@ -1,0 +1,14 @@
+<!DOCTYPE html>
+<html><head></head>
+	<body>
+		<script>
+			// OAuth 2.0 popup landing page for osm-auth >= 3.
+			// openstreetmap.org sends a Cross-Origin-Opener-Policy header that severs window.opener,
+			// so report the result to the Sophox page over a BroadcastChannel instead.
+			var channel = new BroadcastChannel('osm-api-auth-complete');
+			channel.postMessage(window.location.href);
+			channel.close();
+			window.close();
+		</script>
+	</body>
+</html>
