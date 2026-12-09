@@ -12,6 +12,9 @@ wikibase.queryService.ui.resultBrowser.helper.EditorMarker = L.GeoJSON.extend({
 		this._zoom = options.zoom;
 		this._ed = options.editorData;
 		this._resultBrowser = options.resultBrowser;
+		// Canvas renderer that also accepts clicks up to 10px outside each dot,
+		// so dots are easy to click without having to draw them large
+		this._renderer = L.canvas({tolerance: 10});
 
 		L.GeoJSON.prototype.initialize.call(this, data, {
 			pointToLayer: L.Util.bind(this._pointToLayer, this),
@@ -36,12 +39,17 @@ wikibase.queryService.ui.resultBrowser.helper.EditorMarker = L.GeoJSON.extend({
 	},
 
 	_radiusFromZoom(zoom) {
-		return zoom * 0.75;
+		// Same size as before when zoomed out; grow when zoomed in, where dots are far apart
+		return zoom * 0.75 + Math.max(0, zoom - 14) * 1.5;
 	},
 
 	_getStyleValue(geojson) {
 		return {
-			stroke: false,
+			// thin white outline keeps the dot visible on any background and separates overlapping dots
+			stroke: true,
+			color: '#ffffff',
+			weight: 1.5,
+			opacity: 0.9,
 
 			fillColor: {
 				loaded: '#00a3e4',
@@ -57,7 +65,7 @@ wikibase.queryService.ui.resultBrowser.helper.EditorMarker = L.GeoJSON.extend({
 	},
 
 	_pointToLayer: function (geojson, latlng) {
-		return L.circleMarker(latlng, this._getStyleValue(geojson));
+		return L.circleMarker(latlng, Object.assign({renderer: this._renderer}, this._getStyleValue(geojson)));
 	},
 
 	_onEachFeature: function (geojson, layer) {

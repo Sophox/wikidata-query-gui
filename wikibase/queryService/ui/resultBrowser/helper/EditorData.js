@@ -538,8 +538,9 @@ return class EditorData {
 			return this._userInfo;
 
 		} catch (err) {
-			if (!authenticate && err && err.status === 403) {
-				this._osmauth.logout(); // Previous version didn't require user detail access
+			if (!authenticate && err && (err.status === 401 || err.status === 403)) {
+				// Stored token was revoked or expired (401), or lacks user detail access (403)
+				this._osmauth.logout();
 				return false;
 			}
 			throw err;
