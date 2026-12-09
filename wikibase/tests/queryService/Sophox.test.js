@@ -57,6 +57,22 @@
 			assert.strictEqual( $other.find( 'a.label' ).length, 0 );
 		} );
 
+		QUnit.module( 'api.QuerySamples' );
+
+		QUnit.test( 'extracts OSM keys as tags next to Wikibase IDs', ( assert ) => {
+			const samples = new wb.queryService.api.QuerySamples( 'en', {
+				server: 'https://wiki.openstreetmap.org/',
+				apiPath: 'w/api.php',
+				pageTitle: 'Sophox/Example_queries/Raw',
+				pagePathElement: 'wiki/'
+			} );
+			assert.deepEqual(
+				samples._extractTagsFromSPARQL( 'SELECT * { ?x osmt:name ?n; osmm:loc ?l; wdt:P31 wd:Q5 . ?y osmway:5 [] }' ),
+				[ 'P31', 'Q5', 'osmt:name', 'osmm:loc' ]
+			);
+			assert.deepEqual( samples._extractTagsFromSPARQL( 'SELECT * {}' ), [] );
+		} );
+
 		QUnit.module( 'api.Wikibase getLabels' );
 
 		QUnit.test( 'labels OSM identifiers without calling the API', async ( assert ) => {

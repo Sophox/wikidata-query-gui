@@ -267,7 +267,9 @@ wikibase.queryService.ui.dialog.QueryExampleDialog = ( function ( $ ) {
 			return v.id;
 		} ) ).then( function ( data ) {
 			tagCloud.forEach( function ( tag ) {
-				tag.label = _.compact( data.entities[tag.id].labels )[0].value;
+				// Sophox: IDs that the wiki doesn't know (e.g. Wikidata Q-IDs in OSM queries) have no labels
+				var label = data.entities[tag.id] && _.compact( data.entities[tag.id].labels )[0];
+				tag.label = label ? label.value : tag.id;
 			} );
 			return tagCloud;
 		} );

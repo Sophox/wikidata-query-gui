@@ -133,17 +133,15 @@ wikibase.queryService.api.QuerySamples = ( function ( $ ) {
 	};
 
 	SELF.prototype._extractTagsFromSPARQL = function ( sparql ) {
-		var tags = sparql.match( /\b[QP]\d+\b/g );
+		var tags = sparql.match( /\b[QP]\d+\b/g ) || [];
 
-		if ( !tags ) {
-			return [];
-		}
-
-		return tags;
+		// Sophox: also OSM keys and metadata predicates (osmt:name, osmm:loc), labeled by api.Wikibase
+		return tags.concat( sparql.match( /\bosm[mt]:[-_A-Za-z0-9]+/g ) || [] );
 	};
 
 	SELF.prototype._parseHTML = function ( html ) {
-		var div = document.createElement( 'div' ),
+		// Sophox: parse in an inert document so the wiki page's relative <img> URLs aren't requested from our own host
+		var div = document.implementation.createHTMLDocument( '' ).createElement( 'div' ),
 			self = this;
 		div.innerHTML = html;
 		// Find all SPARQL Templates
