@@ -7,6 +7,7 @@ wikibase.queryService.RdfNamespaces = {};
 
 	RdfNamespaces.NAMESPACE_SHORTCUTS = {
 		'OSM Data': {
+			osmroot: 'https://www.openstreetmap.org',
 			osmnode: 'https://www.openstreetmap.org/node/',
 			osmway: 'https://www.openstreetmap.org/way/',
 			osmrel: 'https://www.openstreetmap.org/relation/',

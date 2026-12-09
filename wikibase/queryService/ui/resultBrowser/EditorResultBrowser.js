@@ -76,9 +76,10 @@ wikibase.queryService.ui.resultBrowser.EditorResultBrowser = ( function ( $, L, 
 			$toolbar: $toolbar
 		} );
 
-		const [ rawTemplates, userInfo ] = await Promise.all( [
+		// Get the user first: it logs out an expired token, which the changeset lookup relies on
+		const userInfo = await this._ed.getUserInfoAsync( false );
+		const [ rawTemplates ] = await Promise.all( [
 			$.get( 'templates.mustache' ),
-			this._ed.getUserInfoAsync( false ),
 			this._ed.findOpenChangeset() // the result is cached
 		] );
 

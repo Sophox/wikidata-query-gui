@@ -104,6 +104,8 @@
         no-use-before-define: off,
         es-x/no-async-functions: off,
         es-x/no-classes: off,
+        es-x/no-arrow-functions: off,
+        es-x/no-template-literals: off,
         es-x/no-block-scoped-variables: off,
         es-x/no-destructuring: off,
         es-x/no-promise: off,
@@ -121,7 +123,6 @@
         camelcase: off,
         no-prototype-builtins: off,
         no-loop-func: off,
-        no-case-declarations: off,
         jsdoc/require-param-type: off
       }
     },

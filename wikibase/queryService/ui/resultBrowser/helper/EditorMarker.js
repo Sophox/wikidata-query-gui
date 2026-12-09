@@ -161,13 +161,14 @@ wikibase.queryService.ui.resultBrowser.helper.EditorMarker = L.GeoJSON.extend( {
 				$target.addClass( 'uploading' );
 
 				switch ( action ) {
-					case 'save':
+					case 'save': {
 						await this._ed.saveFeatureToOSM( newXml[groupId], geojson.id );
-						const { templateData, status } = this._ed.makeTemplateData( parsedResult, groupId );
-						geojson.status = status;
-						popup.setContent( this._ed.renderPopupTemplate( templateData ) );
+						const saved = this._ed.makeTemplateData( parsedResult, groupId );
+						geojson.status = saved.status;
+						popup.setContent( this._ed.renderPopupTemplate( saved.templateData ) );
 						layer.setStyle( this._getStyleValue( geojson ) );
 						break;
+					}
 					default:
 						throw new Error( 'Unexpected action ' + action );
 				}

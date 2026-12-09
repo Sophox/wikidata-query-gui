@@ -98,7 +98,7 @@ wikibase.queryService.api.Sparql = ( function ( $ ) {
 		// Cache the update time only for a minute
 		var deferred = $.Deferred(),
 			query = encodeURI( 'prefix schema: <http://schema.org/> '
-				+ 'SELECT * WHERE {<http://www.wikidata.org> schema:dateModified ?y}' ),
+				+ 'SELECT * WHERE {<https://www.openstreetmap.org> schema:dateModified ?y}' ),
 			url = this._serviceUri + '?query=' + query + '&nocache='
 				+ Math.floor( Date.now() / 60000 ),
 			settings = {

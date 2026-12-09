@@ -109,9 +109,6 @@ wikibase.queryService.ui.resultBrowser.helper = wikibase.queryService.ui.resultB
 			const data = this.genBaseTemplate( featureId );
 			data.version = featureId.version;
 			data.comment = this._comment;
-			if ( this._taskId ) {
-				data.taskId = this._taskId;
-			}
 			if ( this.isMultipleChoice ) {
 				data.common = { unchanged: common };
 			} else {
@@ -281,27 +278,37 @@ wikibase.queryService.ui.resultBrowser.helper = wikibase.queryService.ui.resultB
 			throw new Error( 'Internal error: unable to find ' + tagName );
 		}
 
-		osmXhr() {
-			return new Promise( function ( accept, reject ) {
-				this._osmauth.xhr( ...arguments, function ( err, data ) {
+		osmXhr( ...args ) {
+			return new Promise( ( accept, reject ) => {
+				this._osmauth.xhr( ...args, ( err, data ) => {
 					if ( err ) {
 						reject( err );
 					} else {
 						accept( data );
 					}
 				} );
-			}.bind( this ) );
+			} );
 		}
 
 		async findOpenChangeset() {
 			if ( this._changesetId ) { return this._changesetId; }
 			if ( !this._osmauth.authenticated() ) { return false; }
 
-			let changesets = this._xmlParser.dom2js( await this.osmXhr( {
-				method: 'GET',
-				path: '/api/0.6/changesets?open=true',
-				headers: { 'Content-Type': 'text/xml' }
-			} ) ).osm.changeset;
+			let changesets;
+			try {
+				changesets = this._xmlParser.dom2js( await this.osmXhr( {
+					method: 'GET',
+					path: '/api/0.6/changesets?open=true',
+					headers: { 'Content-Type': 'text/xml' }
+				} ) ).osm.changeset;
+			} catch ( err ) {
+				if ( err && ( err.status === 401 || err.status === 403 ) ) {
+					// Stored token was revoked or expired
+					this._osmauth.logout();
+					return false;
+				}
+				throw err;
+			}
 			if ( !changesets ) { return false; }
 			if ( !Array.isArray( changesets ) ) { changesets = [ changesets ]; }
 			for ( const cs of changesets ) {
@@ -482,7 +489,7 @@ wikibase.queryService.ui.resultBrowser.helper = wikibase.queryService.ui.resultB
 			if ( row.id.type !== 'uri' ) {
 				throw new Error( "The type of the ID column must be 'uri', not '" + row.id.type + "'. Value = " + row.id.value );
 			}
-			const idMatch = row.id.value.match( /https:\/\/www.openstreetmap.org\/((relation|node|way)\/[0-9]+)/ );
+			const idMatch = row.id.value.match( /^https:\/\/www\.openstreetmap\.org\/((relation|node|way)\/[0-9]+)$/ );
 			if ( !idMatch ) {
 				throw new Error( 'id column must be a OSM URI.  value=' + row.id.value );
 			}
@@ -490,7 +497,7 @@ wikibase.queryService.ui.resultBrowser.helper = wikibase.queryService.ui.resultB
 
 			// Parse location
 			if ( !row.loc || MAP_DATATYPES.indexOf( row.loc.datatype ) === -1 ) {
-				throw new Error( String( uid ) + " has invalid location value '" + row.loc && row.loc.value || '' + "'" );
+				throw new Error( `${ uid } has invalid location value '${ row.loc && row.loc.value || '' }'` );
 			}
 
 			const split = EditorData._splitWktLiteral( row.loc.value );
@@ -533,7 +540,7 @@ wikibase.queryService.ui.resultBrowser.helper = wikibase.queryService.ui.resultB
 					}
 					let tag = tagObj.value;
 					if ( tagObj.type === 'uri' ) {
-						const tagMatch = tag.match( /https:\/\/wiki.openstreetmap.org\/wiki\/Key:(.+)/ );
+						const tagMatch = tag.match( /^https:\/\/wiki\.openstreetmap\.org\/wiki\/Key:(.+)$/ );
 						if ( !tagMatch ) {
 							throw new Error( "Column '" + tagNameCol + "' must be a string or a osmt:* URI. tag = '" + tag + "'" );
 						}
@@ -563,11 +570,11 @@ wikibase.queryService.ui.resultBrowser.helper = wikibase.queryService.ui.resultB
 					if ( valObj !== undefined ) {
 						value = valObj.value;
 						if ( valObj.type === 'uri' ) {
-							const wdMatch = value.match( /http:\/\/www.wikidata.org\/entity\/(Q.+)/ );
+							const wdMatch = value.match( /^http:\/\/www\.wikidata\.org\/entity\/(Q[0-9]+)$/ );
 							if ( wdMatch ) {
 								value = wdMatch[1];
 							} else {
-								const wpMatch = value.match( /https:\/\/([^./]+).wikipedia.org\/wiki\/(.+)/ );
+								const wpMatch = value.match( /^https:\/\/([^./]+)\.wikipedia\.org\/wiki\/(.+)$/ );
 								if ( wpMatch ) {
 									value = String( wpMatch[1] ) + ':' + decodeURIComponent( wpMatch[2] ).replace( /_/g, ' ' );
 								} else {
@@ -587,7 +594,7 @@ wikibase.queryService.ui.resultBrowser.helper = wikibase.queryService.ui.resultB
 							if ( value !== value.trim() ) {
 								throw new Error( "Column '" + valNameCol + "' contains trailing whitespace. value = '" + value + "'" );
 							}
-							if ( valObj.type === 'uri' ) {
+							if ( valObj.type === 'uri' && /^https?:\/\//.test( valObj.value ) ) {
 								value = { value: value, vlink: valObj.value };
 							} else if ( /^https?:\/\/.+/.test( value ) ) {
 								value = { value: value, vlink: value };
@@ -708,24 +715,6 @@ wikibase.queryService.ui.resultBrowser.helper = wikibase.queryService.ui.resultB
 			geojson.resetVersion = this.resetVersion;
 
 			return result;
-		}
-
-		/**
-		 * @param templateData
-		 * @param {string} groupId is not "no" - accepts this choice, otherwise rejects all
-		 * @private
-		 */
-		_tagChoices( templateData, groupId ) {
-			const itemClass = 'mpe-item-' + ( groupId !== 'no' ? 'selected' : 'rejected' );
-			if ( !this.isMultipleChoice ) {
-				templateData.itemClass = itemClass;
-			} else if ( templateData.choices ) {
-				for ( const choice of templateData.choices ) {
-					if ( groupId === 'no' || groupId === choice.groupId ) {
-						choice.itemClass = itemClass;
-					}
-				}
-			}
 		}
 
 		/**

@@ -1,3 +1,4 @@
+/* eslint-disable no-script-url */
 const assert = require( 'assert' );
 const ED = require( './EditorData.js' );
 const deepEqual = assert.deepEqual;
@@ -198,6 +199,95 @@ describe( 'EditorData', function () {
 			);
 		} );
 
+	} );
+
+	describe( 'osmXhr', () => {
+		it( 'passes the options to osmauth and resolves with the data', async () => {
+			const lib = newLib();
+			let seen;
+			lib._osmauth = { xhr: ( ...args ) => { seen = args; args[args.length - 1]( null, '<osm/>' ); } };
+			const opts = { method: 'GET', path: '/api/0.6/user/details' };
+			assert.equal( await lib.osmXhr( opts ), '<osm/>' );
+			assert.strictEqual( seen[0], opts );
+			assert.equal( seen.length, 2 );
+		} );
+
+		it( 'rejects with the error', async () => {
+			const lib = newLib();
+			const err = { status: 401 };
+			lib._osmauth = { xhr: ( opts, cb ) => cb( err ) };
+			await assert.rejects( lib.osmXhr( {} ), e => e === err );
+		} );
+	} );
+
+	describe( 'expired token', () => {
+		function expired() {
+			const lib = newLib();
+			lib.loggedOut = false;
+			lib._osmauth = {
+				authenticated: () => true,
+				logout: () => { lib.loggedOut = true; },
+				xhr: ( opts, cb ) => cb( { status: 401 } )
+			};
+			return lib;
+		}
+
+		it( 'findOpenChangeset logs out on 401', async () => {
+			const lib = expired();
+			assert.strictEqual( await lib.findOpenChangeset(), false );
+			assert.ok( lib.loggedOut );
+		} );
+
+		it( 'getUserInfoAsync(false) logs out on 401', async () => {
+			const lib = expired();
+			assert.strictEqual( await lib.getUserInfoAsync( false ), false );
+			assert.ok( lib.loggedOut );
+		} );
+	} );
+
+	describe( 'links are only created for http(s) URIs', () => {
+		const loc = { datatype: 'http://www.opengis.net/ont/geosparql#wktLiteral', type: 'literal', value: 'Point(1 2)' };
+
+		it( 'rejects unanchored or foreign ids', () => {
+			assert.throws( () => ED.parseFeature( { id: { type: 'uri', value: 'javascript:alert(1)//https://www.openstreetmap.org/node/1' }, loc: loc } ) );
+			assert.throws( () => ED.parseFeature( { id: { type: 'uri', value: 'https://www.openstreetmap.org/node/1/../x' }, loc: loc } ) );
+			assert.throws( () => ED.parseFeature( { id: { type: 'uri', value: 'https://wwwXopenstreetmap.org/node/1' }, loc: loc } ) );
+		} );
+
+		it( 'reports an invalid location readably', () => {
+			assert.throws( () => ED.parseFeature( { id: { type: 'uri', value: 'https://www.openstreetmap.org/node/1' } } ),
+				/node\/1 has invalid location value ''/ );
+		} );
+
+		function parse( row ) {
+			return newLib( { columns: Object.keys( row ) } )._parseRow( row );
+		}
+
+		it( 'javascript: values never become links', () => {
+			assert.throws( () => parse( {
+				tag_1: { type: 'literal', value: 'k' },
+				val_1: { type: 'uri', value: 'javascript:alert(1)//https://en.wikipedia.org/wiki/X' }
+			} ) );
+			assert.throws( () => parse( {
+				tag_1: { type: 'literal', value: 'k' },
+				val_1: { type: 'uri', value: 'javascript:alert(1)//http://www.wikidata.org/entity/Q5' }
+			} ) );
+			assert.throws( () => parse( {
+				tag_1: { type: 'uri', value: 'javascript:alert(1)//https://wiki.openstreetmap.org/wiki/Key:x' },
+				val_1: { type: 'literal', value: 'v' }
+			} ) );
+			assert.deepEqual( parse( {
+				tag_1: { type: 'literal', value: 'k' },
+				val_1: { type: 'literal', value: 'javascript:alert(1)' }
+			} ), { yes: { k: 'javascript:alert(1)' } } );
+		} );
+
+		it( 'http(s) literals and valid uris still link', () => {
+			assert.deepEqual( parse( {
+				tag_1: { type: 'literal', value: 'website' },
+				val_1: { type: 'literal', value: 'https://example.com/a' }
+			} ), { yes: { website: { value: 'https://example.com/a', vlink: 'https://example.com/a' } } } );
+		} );
 	} );
 
 	it( 'vote option is gone', function () {
