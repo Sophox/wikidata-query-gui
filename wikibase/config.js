@@ -24,8 +24,10 @@ var CONFIG = ( function ( window, $ ) {
 				program: 'Sophox',
 				baseurl: 'https://www.openstreetmap.org',
 				apiurl: 'https://api.openstreetmap.org',
-				oauth_key: '9soeWHZj2aoJ27LPnW4wwOpZkQEhNKFcYO1ITdus',
-				oauth_secret: 'YK3qtCW6GBQ9U1lU3yxjXC66tdPUCOIHS0fMXrVR',
+				// OAuth 2.0 app registered at https://www.openstreetmap.org/oauth2/applications
+				// with redirect URI https://sophox.org/land.html and "read_prefs" + "write_api" permissions
+				oauth2_client_id: 'bL2oiD7HFZjV9eWSjHHkRylCs27l7AYs0peStzpIxV0',
+				oauth2_redirect_uri: root + 'land.html',
 			},
 			sparql: {
 				uri: '/sparql',
@@ -66,8 +68,10 @@ var CONFIG = ( function ( window, $ ) {
 				osm: {
 					baseurl: 'https://master.apis.dev.openstreetmap.org',
 					apiurl: 'https://master.apis.dev.openstreetmap.org',
-					oauth_key: 'zUUyJWdtiP4ABHMoHjO71SarsA3CQFcjpKVsp7gp',
-					oauth_secret: 'ZSSX1cDxlhv6U3wgLq4DR6QfibVLXWGOnsLoQbAt',
+					// OAuth 2.0 app registered at https://master.apis.dev.openstreetmap.org/oauth2/applications
+					// with redirect URI http://127.0.0.1:8080/land.html (OSM allows plain http only for 127.0.0.1)
+					oauth2_client_id: 'TODO_REGISTER_DEV_OSM_OAUTH2_CLIENT_ID',
+					oauth2_redirect_uri: null,
 				},
 				sparql: {
 					uri: 'http://sophox.localhost/sparql',

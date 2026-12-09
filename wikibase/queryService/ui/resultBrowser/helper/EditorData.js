@@ -6,10 +6,10 @@ wikibase.queryService.ui.resultBrowser.helper = wikibase.queryService.ui.resultB
 
 (function (factory) {
 	if (typeof module === 'object' && module.exports) {
-		module.exports = factory(require('x2js'), require('underscore'), require('jquery'), require('extend'), require('osm-auth'), require('wellknown'), require('mustache'));
+		module.exports = factory(require('x2js'), require('underscore'), require('jquery'), require('extend'), require('osm-auth').osmAuth, require('wellknown'), require('mustache'));
 	} else {
 		// Browser globals
-		wikibase.queryService.ui.resultBrowser.helper.EditorData = factory(X2JS, _, $, $.extend, osmAuth, wellknown, Mustache);
+		wikibase.queryService.ui.resultBrowser.helper.EditorData = factory(X2JS, _, $, $.extend, osmAuth.osmAuth, wellknown, Mustache);
 	}
 }(function (X2JS, _, $, extend, osmAuth, wellknown, Mustache) {
 
@@ -86,17 +86,16 @@ return class EditorData {
 
 		this._xmlParser = new X2JS();
 
+		// OSM only supports OAuth 2.0 (authorization code + PKCE); OAuth 1.0a was shut down in 2024.
+		// The redirect_uri must exactly match the one registered for client_id on the OSM server.
 		this._osmauth = osmAuth({
-			oauth_consumer_key: opts.config.api.osm.oauth_key,
-			oauth_secret: opts.config.api.osm.oauth_secret,
+			client_id: opts.config.api.osm.oauth2_client_id,
+			redirect_uri: opts.config.api.osm.oauth2_redirect_uri ||
+				(typeof window !== 'undefined' ? new URL('land.html', window.location.href).href : undefined),
+			scope: 'read_prefs write_api',
 			auto: true,
 			url: this._baseUrl,
-			loading: (a, b, c) => {
-				console.error('loading', a, b, c);
-			},
-			done: (a, b, c) => {
-				console.error('done', a, b, c);
-			}
+			apiUrl: this._apiUrl
 		});
 
 		this._columnGroups = EditorData._parseColumnHeaders(opts.columns, this._labels);
@@ -415,7 +414,7 @@ return class EditorData {
 		let changesets = this._xmlParser.dom2js(await this.osmXhr({
 			method: 'GET',
 			path: `/api/0.6/changesets?open=true`,
-			options: {header: {'Content-Type': 'text/xml'}}
+			headers: {'Content-Type': 'text/xml'}
 		})).osm.changeset;
 		if (!changesets) return false;
 		if (!Array.isArray(changesets)) changesets = [changesets];
@@ -458,14 +457,14 @@ return class EditorData {
 				method: 'PUT',
 				path: '/api/0.6/changeset/create',
 				content: this._createChangesetXml(),
-				options: {header: {'Content-Type': 'text/xml'}}
+				headers: {'Content-Type': 'text/xml'}
 			});
 		}
 		await this.osmXhr({
 			method: 'POST',
 			path: `/api/0.6/changeset/${this._changesetId}/upload`,
 			content: this._createChangeXml(xmlFeature, featureId.type),
-			options: {header: {'Content-Type': 'text/xml'}}
+			headers: {'Content-Type': 'text/xml'}
 		});
 
 		delete this._osmDownloadCache[featureId.uid];
@@ -480,7 +479,7 @@ return class EditorData {
 			await this.osmXhr({
 				method: 'PUT',
 				path: `/api/0.6/changeset/${id}/close`,
-				options: {header: {'Content-Type': 'text/xml'}}
+				headers: {'Content-Type': 'text/xml'}
 			});
 			this.resetToolbar();
 		}
@@ -499,7 +498,6 @@ return class EditorData {
 			prefix: false,
 			method,
 			path,
-			data: {userId, userName},
 			content: $.param({userId, userName})
 		});
 
@@ -514,7 +512,7 @@ return class EditorData {
 			const xml = await this.osmXhr({
 				method: 'GET',
 				path: `/api/0.6/user/details`,
-				options: {header: {'Content-Type': 'text/xml'}}
+				headers: {'Content-Type': 'text/xml'}
 			});
 
 			this.resetVersion++;
