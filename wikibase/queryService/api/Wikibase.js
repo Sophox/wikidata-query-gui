@@ -225,3 +225,70 @@ wikibase.queryService.api.Wikibase = ( function ( $ ) {
 	return SELF;
 
 }( jQuery ) );
+
+// Sophox: labels for OpenStreetMap identifiers (osmnode:, osmt:, osmm:, ...), which the OSM wiki's
+// Wikibase doesn't know. Real entity IDs (Q123, P12) are still looked up on the wiki.
+( function ( $, SELF ) {
+	'use strict';
+
+	var KNOWN_LABELS = {
+		'osmm:type': 'object type',
+		'osmm:version': 'object version',
+		'osmm:loc': 'center point',
+		'osmm:user': 'last edited by',
+		'osmm:isClosed': 'is way an area or a line',
+		'osmm:has': 'relation member',
+		'osmm:changeset': 'changeset id'
+	};
+
+	function getOsmLabel( id ) {
+		if ( Object.prototype.hasOwnProperty.call( KNOWN_LABELS, id ) ) {
+			return KNOWN_LABELS[id];
+		}
+		var match = /^(osmt|osmway|osmnode|osmrel):(.*)$/.exec( id );
+		if ( !match ) {
+			return '';
+		}
+		switch ( match[1] ) {
+			case 'osmt':
+				return match[2] + ' tag';
+			case 'osmway':
+				return 'way #' + match[2];
+			case 'osmnode':
+				return 'node #' + match[2];
+			default:
+				return 'relation #' + match[2];
+		}
+	}
+
+	var originalGetLabels = SELF.prototype.getLabels;
+
+	/**
+	 * @param {string|string[]} ids entity IDs
+	 * @return {jQuery.Promise}
+	 */
+	SELF.prototype.getLabels = function ( ids ) {
+		if ( typeof ids === 'string' ) {
+			ids = [ ids ];
+		}
+
+		var osmEntities = {},
+			wikibaseIds = ids.filter( function ( id ) {
+				var isWikibaseId = /^[PQ][0-9]+$/.test( id );
+				if ( !isWikibaseId ) {
+					osmEntities[id] = { labels: { en: { value: getOsmLabel( id ) } } };
+				}
+				return isWikibaseId;
+			} );
+
+		var result = wikibaseIds.length > 0 ?
+			originalGetLabels.call( this, wikibaseIds ) :
+			$.Deferred().resolve( { entities: {} } ).promise();
+
+		return result.then( function ( data ) {
+			var entities = $.extend( {}, data && data.entities, osmEntities );
+			return $.extend( {}, data, { entities: entities } );
+		} );
+	};
+
+}( jQuery, wikibase.queryService.api.Wikibase ) );
