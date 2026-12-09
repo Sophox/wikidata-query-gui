@@ -9,7 +9,7 @@ wikibase.queryService.ui.resultBrowser.helper = wikibase.queryService.ui.resultB
 		module.exports = factory(require('x2js'), require('underscore'), require('jquery'), require('extend'), require('osm-auth').osmAuth, require('wellknown'), require('mustache'));
 	} else {
 		// Browser globals
-		wikibase.queryService.ui.resultBrowser.helper.EditorData = factory(X2JS, _, $, $.extend, osmAuth.osmAuth, wellknown, Mustache);
+		wikibase.queryService.ui.resultBrowser.helper.EditorData = factory(X2JS, _, $, $.extend, osmAuth, wellknown, Mustache);
 	}
 }(function (X2JS, _, $, extend, osmAuth, wellknown, Mustache) {
 
