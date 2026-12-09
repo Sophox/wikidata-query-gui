@@ -126,3 +126,20 @@ See `examples/result.html`.
 
 Unfortunately there are no releases and the provided code and interfaces are not considered to be stable.
 Also the dist/ folder contains a build that may not reflect the current code on master branch.
+
+## Sophox configuration and Map Editor login
+
+Sophox settings live in `custom-config.json` (merged over `default-config.json`).
+
+The Map Editor logs in to OpenStreetMap with OAuth 2.0 (`api.osm.oauth2_client_id`).
+`oauth2_redirect_uri` is left unset, so the `land.html` next to the page that is being used is the redirect target.
+**Every deployment's `land.html` URL (for example `https://sophox.org/land.html`) must be registered as a redirect URI
+in the OSM OAuth2 application**; one application can list several. The application needs the `read_prefs` and `write_api` scopes.
+
+`localOverrides` in `custom-config.json` applies only when served from `localhost`, `127.0.0.1` or `file://`
+(the same hosts upstream treats as local). It points the editor at `master.apis.dev.openstreetmap.org`;
+replace the `oauth2_client_id` placeholder there with an app registered on that server
+(redirect URI `http://127.0.0.1:8080/land.html`).
+
+Unit tests: `npx grunt test` (lint, mocha for the editor, QUnit).
+Build: `npm ci && npm run build`.
