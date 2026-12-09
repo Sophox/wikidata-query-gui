@@ -337,8 +337,10 @@ module.exports = function ( grunt ) {
 	grunt.registerTask( 'build', [
 		'clean', 'create_build'
 	] );
+	// 'auto_install' ('npm install --production') is dropped: with npm >= 7 it prunes the devDependencies
+	// that the build itself needs (grunt-usemin, ...). Run 'npm ci' before building instead.
 	grunt.registerTask( 'create_build', [
-		'auto_install', 'only_build'
+		'only_build'
 	] );
 	grunt.registerTask( 'only_build', [
 		'less', 'copy', 'useminPrepare', 'concat', 'cssmin', 'uglify', 'filerev', 'usemin', 'htmlmin', 'merge-i18n'
