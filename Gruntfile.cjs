@@ -16,7 +16,11 @@ module.exports = function ( grunt ) {
 				jshintrc: true
 			},
 			all: [
-				'**/*.cjs', '**/*.mjs', '!dist/**', '!' + buildFolder + '/**', '!target/**'
+				'**/*.cjs', '**/*.mjs', '!dist/**', '!' + buildFolder + '/**', '!target/**',
+				// Sophox Map Editor: OSM tag names like tag_1, ProgressEvent etc.; linted with eslint instead
+				'!wikibase/queryService/ui/resultBrowser/EditorResultBrowser.mjs',
+				'!wikibase/queryService/ui/resultBrowser/helper/Editor*.mjs',
+				'!wikibase/tests/queryService/ui/resultBrowser/helper/EditorData.test.mjs'
 			]
 		},
 		eslint: {
