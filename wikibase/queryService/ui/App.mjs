@@ -624,8 +624,48 @@ export const App = ( function ( $, window, _, moment ) {
 		const self = this;
 		const $label = $( '.dataUpdated' );
 
+		// What the last answer said: { title, text } on success, { failed: true } if the service did not answer
+		let status = null;
+		let request = null;
+		let isHovering = false;
+
+		const isShown = function () {
+			const popover = $label.data( 'bs.popover' );
+			return !!popover && popover.tip().hasClass( 'in' );
+		};
+
+		// The popover is created once; its title and content are read from `status` whenever it is shown
+		$label.popover( {
+			html: true,
+			trigger: 'manual',
+			placement: 'top',
+			title: function () {
+				return status && status.title || '';
+			},
+			content: function () {
+				if ( !status || status.failed ) {
+					return '[unable to connect]';
+				}
+				return $.i18n( 'wdqs-app-footer-updated-ago', '<span class="badge">' + status.text + '</span>' );
+			}
+		} );
+
+		const showPopover = function () {
+			if ( isHovering && status ) {
+				$label.popover( 'show' );
+			}
+		};
+
+		// One request updates both the badge and the popover
 		const updateDataStatus = function () {
-			self._sparqlApi.queryDataUpdatedTime().done( function ( time, difference ) {
+			if ( request ) {
+				return request;
+			}
+
+			const current = self._sparqlApi.queryDataUpdatedTime();
+			request = current;
+
+			current.done( function ( time, difference ) {
 				let labelClass = 'list-group-item-danger';
 				if ( difference <= 60 * 2 ) {
 					labelClass = 'list-group-item-success';
@@ -633,37 +673,35 @@ export const App = ( function ( $, window, _, moment ) {
 					labelClass = 'list-group-item-warning';
 				}
 
+				status = {
+					title: time,
+					text: moment.duration( -difference, 'seconds' ).humanize( true )
+				};
 				$label.html( $( '<a>' ).addClass( 'glyphicon glyphicon-refresh badge ' + labelClass ).html( ' ' ) );
+			} ).fail( function () {
+				status = { failed: true };
+			} ).always( function () {
+				request = null;
+				// The answer may arrive after the pointer has already settled on the icon
+				showPopover();
 			} );
+
+			return current;
 		};
 
 		updateDataStatus();
 
 		window.setInterval( updateDataStatus, 10 * 60 * 1000 );
 
-		$label.hover( function () {
+		$label.on( 'mouseenter', function () {
+			isHovering = true;
+			// The popover appears as soon as the answer is in, for as long as the pointer is still here
 			updateDataStatus();
-
-			const e = $( this );
-			self._sparqlApi.queryDataUpdatedTime().done( function ( time, difference ) {
-				const text = moment.duration( -difference, 'seconds' ).humanize( true );
-				const title = time;
-				const badge = '<span class="badge">' + text + '</span>';
-
-				$label.attr( 'title', title );
-				e.popover( {
-					html: true,
-					trigger: 'hover',
-					placement: 'top',
-					content: $.i18n( 'wdqs-app-footer-updated-ago', badge )
-				} );
-			} ).fail( function () {
-				e.popover( {
-					content: '[unable to connect]'
-				} );
-			} );
-		}, function () {
-			$( this ).popover( 'destroy' );
+		} ).on( 'mouseleave', function () {
+			isHovering = false;
+			if ( isShown() ) {
+				$label.popover( 'hide' );
+			}
 		} );
 	};
 

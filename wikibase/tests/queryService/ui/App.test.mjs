@@ -99,4 +99,94 @@ import { RdfNamespaces } from '../../../queryService/RdfNamespaces.mjs';
 		$container.remove();
 	} );
 
+	QUnit.module( '_initDataUpdated', {
+		beforeEach: function () {
+			this.$label = $( '<span>' ).addClass( 'dataUpdated' ).appendTo( 'body' );
+			this.stubInterval = sinon.stub( window, 'setInterval' );
+			// the i18n plugin is not loaded in the unit tests
+			this.originalI18n = $.i18n;
+			$.i18n = ( key, ...params ) => key + ' ' + params.join( ' ' );
+			this.requests = [];
+			this.app = Object.create( App.prototype );
+			this.app._sparqlApi = {
+				queryDataUpdatedTime: () => {
+					const deferred = $.Deferred();
+					this.requests.push( deferred );
+					return deferred;
+				}
+			};
+		},
+		afterEach: function () {
+			this.$label.popover( 'destroy' ).remove();
+			$( '.popover' ).remove();
+			this.stubInterval.restore();
+			$.i18n = this.originalI18n;
+		}
+	} );
+
+	QUnit.test( 'badge is updated by the first answer', function ( assert ) {
+		this.app._initDataUpdated();
+		assert.strictEqual( this.requests.length, 1, 'asks for the status once on load' );
+
+		this.requests[0].resolve( 'noon', 30 );
+		assert.ok( this.$label.find( 'a.badge.list-group-item-success' ).length === 1, 'fresh data is green' );
+		assert.strictEqual( $( '.popover' ).length, 0, 'no popover without the pointer' );
+	} );
+
+	QUnit.test( 'hovering sends one request and shows the popover once the answer arrives', function ( assert ) {
+		this.app._initDataUpdated();
+		this.requests[0].resolve( 'noon', 30 );
+		this.requests.length = 0;
+
+		this.$label.trigger( 'mouseenter' );
+		assert.strictEqual( this.requests.length, 1, 'one request per hover' );
+		assert.strictEqual( $( '.popover.in' ).length, 0, 'nothing to show before the answer' );
+
+		this.requests[0].resolve( '1:00 PM, Dec 1, 2026', 60 * 20 );
+		assert.strictEqual( $( '.popover.in' ).length, 1, 'shown without a second mouseenter' );
+		assert.strictEqual( $( '.popover-title' ).text(), '1:00 PM, Dec 1, 2026' );
+		assert.ok( $( '.popover-content .badge' ).text().length > 0, 'content has the age' );
+		assert.ok( this.$label.find( 'a.badge.list-group-item-danger' ).length === 1, 'the same answer updates the badge' );
+		assert.strictEqual( this.requests.length, 1, 'still just one request' );
+
+		this.$label.trigger( 'mouseleave' );
+		assert.strictEqual( $( '.popover.in' ).length, 0, 'hidden when the pointer leaves' );
+
+		this.$label.trigger( 'mouseenter' );
+		assert.strictEqual( this.requests.length, 2, 'the next hover asks again' );
+		this.requests[1].resolve( 'noon', 30 );
+		assert.strictEqual( $( '.popover.in' ).length, 1, 'and shows the popover again' );
+	} );
+
+	QUnit.test( 'no popover when the pointer left before the answer', function ( assert ) {
+		this.app._initDataUpdated();
+		this.requests[0].resolve( 'noon', 30 );
+		this.requests.length = 0;
+
+		this.$label.trigger( 'mouseenter' );
+		this.$label.trigger( 'mouseleave' );
+		this.requests[0].resolve( 'noon', 30 );
+		assert.strictEqual( $( '.popover.in' ).length, 0 );
+	} );
+
+	QUnit.test( 'hovering during the initial request reuses it', function ( assert ) {
+		this.app._initDataUpdated();
+		this.$label.trigger( 'mouseenter' );
+		assert.strictEqual( this.requests.length, 1, 'no second request while one is in flight' );
+
+		this.requests[0].resolve( 'noon', 30 );
+		assert.strictEqual( $( '.popover.in' ).length, 1 );
+	} );
+
+	QUnit.test( 'popover tells when the service does not answer', function ( assert ) {
+		this.app._initDataUpdated();
+		this.requests[0].reject();
+		this.requests.length = 0;
+
+		this.$label.trigger( 'mouseenter' );
+		this.requests[0].reject();
+		assert.strictEqual( $( '.popover.in' ).length, 1 );
+		assert.strictEqual( $( '.popover-content' ).text(), '[unable to connect]' );
+	} );
+
 }( jQuery, QUnit, sinon, download ) );
