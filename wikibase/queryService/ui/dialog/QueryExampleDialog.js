@@ -1,9 +1,9 @@
-var wikibase = wikibase || {};
+var wikibase = window.wikibase || {};
 wikibase.queryService = wikibase.queryService || {};
 wikibase.queryService.ui = wikibase.queryService.ui || {};
 wikibase.queryService.ui.dialog = wikibase.queryService.ui.dialog || {};
 
-wikibase.queryService.ui.dialog.QueryExampleDialog = ( function( $ ) {
+wikibase.queryService.ui.dialog.QueryExampleDialog = ( function ( $ ) {
 	'use strict';
 
 	var TRACKING_NAMESPACE = 'wikibase.queryService.ui.examples.';
@@ -21,13 +21,18 @@ wikibase.queryService.ui.dialog.QueryExampleDialog = ( function( $ ) {
 	 * @param {jQuery} $element
 	 * @param {wikibase.queryService.api.QuerySamples} querySamplesApi
 	 * @param {Function} callback that is called when selecting an example
+	 * @param {wikibase.queryService.api.Wikibase} [wikibaseApi]
+	 * @param {string} [queryBuilderUrl] URL to query builder
+	 * @param {string} [previewUrl] URL to preview the result of an example query
 	 */
-	function SELF( $element, querySamplesApi, callback, previewUrl ) {
+	function SELF( $element, querySamplesApi, callback, wikibaseApi, queryBuilderUrl, previewUrl ) {
 
 		this._$element = $element;
 		this._querySamplesApi = querySamplesApi;
 		this._callback = callback;
-		this._previewUrl = previewUrl;
+		this._wikibaseApi = wikibaseApi;
+		this._queryBuilderUrl = queryBuilderUrl;
+		this._previewUrl = previewUrl || 'embed.html#';
 
 		this._init();
 	}
@@ -73,23 +78,42 @@ wikibase.queryService.ui.dialog.QueryExampleDialog = ( function( $ ) {
 	 *
 	 * @private
 	 */
-	SELF.prototype._init = function() {
-		if ( !this._querySamplesApi ) {
-			this._querySamplesApi = new wikibase.queryService.api.QuerySamples();
-		}
-
+	SELF.prototype._init = function () {
 		if ( !this._trackingApi ) {
 			this._trackingApi = new wikibase.queryService.api.Tracking();
 		}
 
-		this._wikibaseApi = new wikibase.queryService.api.Wikibase();
-		this._wikibaseApi.setLanguage( this._querySamplesApi.getLanguage() );
+		if ( !this._wikibaseApi ) {
+			this._wikibaseApi = new wikibase.queryService.api.Wikibase();
+			this._wikibaseApi.setLanguage( this._querySamplesApi.getLanguage() );
+		}
 
 		this._initFilter();
 		this._initExamples();
 
+		function onBannerDismiss() {
+			$( '.navbar' ).css( 'border-top-width', '' );
+		}
+
+		function renderBanner( banner ) {
+			banner.css( 'margin-top', '15px' );
+			$( banner ).insertAfter( '.exampleTable' );
+		}
+
+		var bannerContent = $( '<span>' )
+			.attr( 'data-i18n', '[html]wdqs-app-query-builder-example-banner-content' )
+			.addClass( 'wdqs-app-query-builder-banner-content' )
+			.html( 'You can create queries without having to write SPARQL in the <a>Query Builder</a>' );
+		new wikibase.queryService.ui.Banner(
+			'queryBuilderExampleDialog',
+			renderBanner,
+			onBannerDismiss,
+			true,
+			bannerContent
+		);
+
 		var self = this;
-		this._$element.focus( function() {
+		this._$element.focus( function () {
 			self._$element.find( '.tableFilter' ).focus();
 		} );
 	};
@@ -97,7 +121,7 @@ wikibase.queryService.ui.dialog.QueryExampleDialog = ( function( $ ) {
 	/**
 	 * @private
 	 */
-	SELF.prototype._initFilter = function() {
+	SELF.prototype._initFilter = function () {
 		var self = this;
 
 		this._$element.find( '.tableFilter' ).keyup( $.proxy( this._filterTable, this ) );
@@ -105,7 +129,7 @@ wikibase.queryService.ui.dialog.QueryExampleDialog = ( function( $ ) {
 		// tags
 		this._$element.find( '.tagFilter' ).tags( {
 			afterAddingTag: $.proxy( this._filterTable, this ),
-			afterDeletingTag: function() {
+			afterDeletingTag: function () {
 				self._filterTable();
 				self._drawTagCloud( true );
 			}
@@ -115,20 +139,20 @@ wikibase.queryService.ui.dialog.QueryExampleDialog = ( function( $ ) {
 	/**
 	 * @private
 	 */
-	SELF.prototype._initExamples = function() {
+	SELF.prototype._initExamples = function () {
 		var self = this,
 			category = null;
 
-		this._querySamplesApi.getExamples().then( function( examples ) {
+		this._querySamplesApi.getExamples().then( function ( examples ) {
 			self._examples = examples;
 			self._initTagCloud();
 			self._updateExamplesCount( examples.length );
 
-			$.each( examples, function( key, example ) {
+			$.each( examples, function ( key, example ) {
 				if ( example.category !== category ) {
 					category = example.category;
 					self._$element.find( '.searchable' ).append( $( '<tr>' ).addClass( 'active' )
-							.append( $( '<td colspan="4">' ).text( category ) ) );
+						.append( $( '<td colspan="4">' ).text( category ) ) );
 				}
 				self._addExample( example.title, example.query, example.href, example.tags, category );
 			} );
@@ -138,10 +162,10 @@ wikibase.queryService.ui.dialog.QueryExampleDialog = ( function( $ ) {
 	/**
 	 * @private
 	 */
-	SELF.prototype._initTagCloud = function() {
+	SELF.prototype._initTagCloud = function () {
 		var self = this;
 
-		var interval = window.setInterval( function() {
+		var interval = window.setInterval( function () {
 			if ( self._$element.is( ':visible' ) ) {
 				self._drawTagCloud();
 				clearInterval( interval );
@@ -152,7 +176,7 @@ wikibase.queryService.ui.dialog.QueryExampleDialog = ( function( $ ) {
 	/**
 	 * @private
 	 */
-	SELF.prototype._drawTagCloud = function( redraw ) {
+	SELF.prototype._drawTagCloud = function ( redraw ) {
 		var self = this,
 			jQCloudTags = [];
 
@@ -195,7 +219,7 @@ wikibase.queryService.ui.dialog.QueryExampleDialog = ( function( $ ) {
 	/**
 	 * @private
 	 */
-	SELF.prototype._getCloudTags = function() {
+	SELF.prototype._getCloudTags = function () {
 		var self = this,
 			filterTags = self._$element.find( '.tagFilter' ).tags().getTags();
 
@@ -209,20 +233,20 @@ wikibase.queryService.ui.dialog.QueryExampleDialog = ( function( $ ) {
 		// filter selected tags from tag cloud
 		var tagFilter = function ( tag ) {
 			var selectedTags = filterTags.map(
-					function ( v ) {
-						return v.match( /\((.*)\)/ )[1];
-					} );
+				function ( v ) {
+					return v.match( /\((.*)\)/ )[1];
+				} );
 
 			return selectedTags.indexOf( tag ) !== -1;
 		};
 
 		var tagCloud = {};
-		$.each( self._examples, function( key, example ) {
+		$.each( self._examples, function ( key, example ) {
 			if ( !tagsFilter( example.tags ) ) {
 				return;
 			}
 
-			$.each( example.tags, function( key, tag ) {
+			$.each( example.tags, function ( key, tag ) {
 				if ( tagFilter( tag ) ) {
 					return;
 				}
@@ -243,7 +267,9 @@ wikibase.queryService.ui.dialog.QueryExampleDialog = ( function( $ ) {
 			return v.id;
 		} ) ).then( function ( data ) {
 			tagCloud.forEach( function ( tag ) {
-				tag.label = _.compact( data.entities[tag.id].labels )[0].value;
+				// Sophox: IDs that the wiki doesn't know (e.g. Wikidata Q-IDs in OSM queries) have no labels
+				var label = data.entities[tag.id] && _.compact( data.entities[tag.id].labels )[0];
+				tag.label = label ? label.value : tag.id;
 			} );
 			return tagCloud;
 		} );
@@ -252,7 +278,7 @@ wikibase.queryService.ui.dialog.QueryExampleDialog = ( function( $ ) {
 	/**
 	 * @private
 	 */
-	SELF.prototype._addExample = function( title, query, editHref, tags, category ) {
+	SELF.prototype._addExample = function ( title, query, editHref, tags, category ) {
 		var self = this,
 			queryHref = '#' + encodeURIComponent( query ),
 
@@ -278,7 +304,7 @@ wikibase.queryService.ui.dialog.QueryExampleDialog = ( function( $ ) {
 			$edit = $( '<a>' )
 				.attr( { title: 'Edit', href: editHref, target: '_blank' } )
 				.append( '<span>' ).addClass( 'glyphicon glyphicon-pencil' )
-				.click( function() {
+				.click( function () {
 					self._track( 'edit' );
 				} ),
 
@@ -289,25 +315,27 @@ wikibase.queryService.ui.dialog.QueryExampleDialog = ( function( $ ) {
 					container: 'body',
 					title: wikibase.queryService.ui.i18n.getMessage( 'wdqs-dialog-examples-preview-query', 'Preview query' ),
 					content: $( '<pre style="white-space:pre-line; word-break:normal;"/>' ).text( query ),
-					html: true
+					html: true,
+					sanitize: false
 				} ),
 			$preview = $( '<a href="#">' ).addClass( 'glyphicon glyphicon-camera' ).clickover(
 				{
 					placement: 'left',
 					'global_close': true,
-                    'esc_close': true,
+					'esc_close': true,
 					trigger: 'click',
 					container: 'body',
 					title: wikibase.queryService.ui.i18n.getMessage( 'wdqs-dialog-examples-preview-result', 'Preview result' ),
 					content: $( '<iframe width="400" height="350" frameBorder="0" src="' +
-							( self._previewUrl || 'embed.html#' ) +	encodeURIComponent( query ) + '">' ),
-					html: true
+							self._previewUrl +	encodeURIComponent( query ) + '">' ),
+					html: true,
+					sanitize: false
 				} )
-				.click( function() {
+				.click( function () {
 					self._track( 'preview' );
 				} );
 
-		$( '.exampleTable' ).scroll( function() {
+		$( '.exampleTable' ).scroll( function () {
 			if ( $preview.clickover ) {
 				$preview.clickover( 'hide' ).removeAttr( 'data-clickover-open' );
 			}
@@ -326,18 +354,18 @@ wikibase.queryService.ui.dialog.QueryExampleDialog = ( function( $ ) {
 	/**
 	 * @private
 	 */
-	SELF.prototype._filterTable = function() {
+	SELF.prototype._filterTable = function () {
 		var filter = this._$element.find( '.tableFilter' ),
 			// FIXME: This crashs when the user enters an invalid regex. e.g. ".**".
 			filterRegex = new RegExp( filter.val(), 'i' );
 
 		var tags = this._$element.find( '.tagFilter' ).tags().getTags();
 
-		var tagFilter = function( text ) {
+		var tagFilter = function ( text ) {
 			var matches = true;
 			text = text.toLowerCase();
 
-			$.each( tags, function( key, tag ) {
+			$.each( tags, function ( key, tag ) {
 				if ( text.indexOf( tag.toLowerCase().match( /\((.*)\)/ )[1] ) === -1 ) {
 					matches = false;
 				}
@@ -347,12 +375,12 @@ wikibase.queryService.ui.dialog.QueryExampleDialog = ( function( $ ) {
 		};
 
 		this._$element.find( '.searchable tr' ).hide();
-		var $matchingElements = this._$element.find( '.searchable tr' ).filter( function() {
+		var $matchingElements = this._$element.find( '.searchable tr' ).filter( function () {
 			return filterRegex.test( $( this ).text() ) && tagFilter( $( this ).text() );
 		} );
 
 		$matchingElements.show();
-		$matchingElements.each( function( i, el ) {
+		$matchingElements.each( function ( i, el ) {
 			$( el ).prevAll( 'tr.active' ).first().show();
 		} );
 		this._updateExamplesCount( $matchingElements.length );
@@ -361,14 +389,14 @@ wikibase.queryService.ui.dialog.QueryExampleDialog = ( function( $ ) {
 	/**
 	 * @private
 	 */
-	SELF.prototype._updateExamplesCount = function( count ) {
+	SELF.prototype._updateExamplesCount = function ( count ) {
 		this._$element.find( '.count' ).text( count );
 	};
 
 	/**
 	 * @private
 	 */
-	SELF.prototype._track = function( metricName, value, valueType ) {
+	SELF.prototype._track = function ( metricName, value, valueType ) {
 		this._trackingApi.track( TRACKING_NAMESPACE + metricName, value, valueType );
 	};
 

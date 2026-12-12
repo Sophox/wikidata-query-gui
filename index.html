@@ -4,7 +4,6 @@
     <meta charset="utf-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
 	<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-	<title>OSM Sophox Service</title>
 
     <!-- build:css css/style.min.css -->
 	<link rel="stylesheet" href="node_modules/bootstrap/dist/css/bootstrap.css">
@@ -14,7 +13,6 @@
 	<link rel="stylesheet" href="node_modules/codemirror/addon/hint/show-hint.css">
 	<link rel="stylesheet" href="node_modules/codemirror/addon/display/fullscreen.css">
 	<link rel="stylesheet" href="node_modules/select2/dist/css/select2.css">
-	<link rel="stylesheet" href="node_modules/vis/dist/vis.css">
 	<link rel="stylesheet" href="node_modules/ekko-lightbox/dist/ekko-lightbox.css">
 	<link rel="stylesheet" href="node_modules/bootstrap-table/dist/bootstrap-table.css">
 	<link rel="stylesheet" href="node_modules/leaflet/dist/leaflet.css">
@@ -34,7 +32,7 @@
 	<link rel="stylesheet" href="node_modules/gijgo/css/gijgo.min.css" />
 	<link rel="stylesheet" href="vendor/bootstrap-tags/css/bootstrap-tags.css">
 	<link rel="stylesheet" href="style.css">
- 	<!-- endbuild -->
+	<!-- endbuild -->
 
 	<!-- build:none -->
 	<link rel="stylesheet/less" type="text/css" href="style.less">
@@ -42,10 +40,12 @@
 	<script>less.watch()</script>
 	<!-- endbuild -->
 
-	<link rel="shortcut icon" href="favicon.ico">
+	<link id="favicon" rel="shortcut icon" >
 	<!-- build:js js/shim.min.js -->
 	<script src="node_modules/es6-shim/es6-shim.js"></script>
- 	<!-- endbuild -->
+	<!-- endbuild -->
+
+	<style id="MJX-CHTML-styles">/* placeholder for MathJax */</style>
 </head>
 <body>
 	<div class="wikibase-queryservice container-fluid">
@@ -57,7 +57,7 @@
 						<span class="sr-only">Toggle navigation</span><span class="icon-bar"></span><span class="icon-bar"></span><span class="icon-bar"></span>
 					</button>
 					<div class="navbar-brand">
-						<a href="./"><img width="48" height="31" src="logo.svg"><span></span></a>
+						<a href="./"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACwAAAAAAQABAAA="><span></span></a>
 					</div>
 				</div>
 				<div class="collapse navbar-collapse in" id="header-navbar-collapse">
@@ -67,56 +67,35 @@
 							<span class="fa fa-folder-open-o"></span> <span data-i18n="wdqs-app-button-examples" id="examples-label"></span>
 							</button>
 						</li>
-						<li>
+						<li class="dropdown">
 							<div class="btn-group navbar-btn">
-								<a href="https://wiki.openstreetmap.org/wiki/Sophox_query_service" target="_blank" class="btn btn-default">
+								<a href="https://wiki.openstreetmap.org/wiki/Sophox" target="_blank" class="btn btn-default">
 									<span class="glyphicon glyphicon-question-sign" aria-hidden="true"></span> <span data-i18n="wdqs-app-button-help" id="help-label"></span>
 								</a>
 								<button data-toggle="dropdown" class="btn btn-default dropdown-toggle" id="help-toggle">
 									<span class="caret"></span>
 								</button>
 								<ul class="dropdown-menu">
-									<li><a target="_blank" rel="noopener" href="https://wiki.openstreetmap.org/wiki/Sophox_query_service">OSM+WD Main Help</a></li>
-									<li><a target="_blank" rel="noopener" href="https://wiki.openstreetmap.org/wiki/Quick_fixes">Quick Fixes</a></li>
-									<li><a target="_blank" rel="noopener" href="https://wiki.openstreetmap.org/wiki/Wikipedia_Link_Improvement_Project">OSM+WD Improvements Project</a></li>
+									<li><a target="_blank" rel="noopener" href="https://wiki.openstreetmap.org/wiki/Sophox">Sophox Main Help</a></li>
 									<li role="separator" class="divider"></li>
-									<li><a target="_blank" rel="noopener" href="https://www.wikidata.org/wiki/Wikidata:SPARQL_query_service/Wikidata_Query_Help" data-i18n="wdqs-app-help-portal"></a></li>
-									<li><a target="_blank" rel="noopener" href="https://www.mediawiki.org/wiki/Wikidata_query_service/User_Manual" data-i18n="wdqs-app-help-manual"></a></li>
-									<li><a target="_blank" rel="noopener" href="https://www.wikidata.org/wiki/Wikidata:SPARQL_query_service/queries/examples" data-i18n="wdqs-app-help-examples"></a></li>
+									<li><a target="_blank" rel="noopener" href="https://www.wikidata.org/wiki/Special:MyLanguage/Wikidata:SPARQL_query_service/Wikidata_Query_Help" data-i18n="wdqs-app-help-portal"></a></li>
+									<li><a target="_blank" rel="noopener" href="https://www.mediawiki.org/wiki/Special:MyLanguage/Wikidata_Query_Service/User_Manual" data-i18n="wdqs-app-help-manual"></a></li>
+									<li><a target="_blank" rel="noopener" id="examples-link" href="https://www.wikidata.org/wiki/Special:MyLanguage/Wikidata:SPARQL_query_service/queries/examples" data-i18n="wdqs-app-help-examples"></a></li>
 									<li role="separator" class="divider"></li>
 									<li><a target="_blank" rel="noopener" href="https://www.w3.org/TR/sparql11-query/">SPARQL</a></li>
-									<li><a target="_blank" rel="noopener" href="https://www.mediawiki.org/wiki/Wikibase/Indexing/RDF_Dump_Format" data-i18n="wdqs-app-help-datamodel"></a></li>
-									<li><a target="_blank" rel="noopener" href="https://www.mediawiki.org/wiki/Wikibase/Indexing/RDF_Dump_Format#Full_list_of_prefixes" data-i18n="wdqs-app-help-prefixes"></a></li>
+									<li><a target="_blank" rel="noopener" href="https://www.mediawiki.org/wiki/Special:MyLanguage/Wikibase/Indexing/RDF_Dump_Format" data-i18n="wdqs-app-help-datamodel"></a></li>
+									<li><a target="_blank" rel="noopener" href="https://www.mediawiki.org/wiki/Special:MyLanguage/Wikibase/Indexing/RDF_Dump_Format#Full_list_of_prefixes" data-i18n="wdqs-app-help-prefixes"></a></li>
 									<li role="separator" class="divider"></li>
-									<li><a target="_blank" rel="noopener" href="https://www.wikidata.org/wiki/Wikidata:Request_a_query" data-i18n="wdqs-app-help-request-query"></a></li>
-									<li><a target="_blank" rel="noopener" href="https://www.mediawiki.org/w/index.php?title=Talk:Wikidata_query_service&action=edit&section=new" data-i18n="wdqs-app-help-feedback"></a></li>
-									<li><a target="_blank" rel="noopener" href="copyright.html" data-i18n="wdqs-app-help-copy"></a></li>
-								</ul>
-							</div>
-						</li>
-						<li class="dropdown">
-							<div class="btn-group navbar-btn">
-								<button data-toggle="dropdown" class="btn btn-default dropdown-toggle" id="tools-toggle">
-									<span class="glyphicon glyphicon-cog" aria-hidden="true"></span>
-									<span data-i18n="wdqs-app-button-tools" id="tools-label"></span>
-									<span class="caret"></span>
-								</button>
-								<ul class="dropdown-menu">
-									<li><a target="_blank" rel="noopener" href="https://tools.wmflabs.org/hay/propbrowse/"><span class="glyphicon glyphicon-new-window" aria-hidden="true"></span> Hay's Properties Browser</a></li>
-									<li><a target="_blank" rel="noopener" href="https://tools.wmflabs.org/sqid/#/browse?type=properties"><span class="glyphicon glyphicon-new-window" aria-hidden="true"></span> SQID Properties Browser</a></li>
-									<li><a target="_blank" rel="noopener" href="https://angryloki.github.io/wikidata-graph-builder/"><span class="glyphicon glyphicon-new-window" aria-hidden="true"></span> Wikidata Graph Builder</a></li>
-									<li><a target="_blank" rel="noopener" href="http://qanswer-frontend.univ-st-etienne.fr"><span class="glyphicon glyphicon-new-window" aria-hidden="true"></span> Text to SPARQL (QAnswer)</a></li>
-									<li role="separator" class="divider"></li>
-									<li><a target="_blank" rel="noopener" href="https://github.com/wikimedia/wikidata-query-rdf/blob/master/docs/exploring-linked-data.md"><span class="glyphicon glyphicon-new-window" aria-hidden="true"></span> Exploring Linked Data</a></li>
-									<li><a target="_blank" rel="noopener" href="https://tools.wmflabs.org/wdq2sparql/w2s.php"><span class="glyphicon glyphicon-new-window" aria-hidden="true"></span> WDQ Syntax Translator</a></li>
-									<li><a target="_blank" rel="noopener" href="https://www.mediawiki.org/wiki/Wikidata_query_service/User_Manual#SPARQL_endpoint"><span class="glyphicon glyphicon-new-window" aria-hidden="true"></span> SPARQL REST Endpoint</a></li>
+									<li><a target="_blank" rel="noopener" href="https://www.wikidata.org/wiki/Special:MyLanguage/Wikidata:Request_a_query" data-i18n="wdqs-app-help-request-query"></a></li>
+									<li><a target="_blank" rel="noopener" href="https://www.mediawiki.org/w/index.php?title=Talk:Wikidata_Query_Service&action=edit&section=new" data-i18n="wdqs-app-help-feedback"></a></li>
+									<li><a target="_blank" rel="noopener" id="copyright-link" href="https://www.wikidata.org/wiki/Special:MyLanguage/Wikidata:SPARQL_query_service/Copyright" data-i18n="wdqs-app-help-copy"></a></li>
 								</ul>
 							</div>
 						</li>
 					</ul>
 					<ul class="nav navbar-nav navbar-right" id="right-navbar">
 						<li>
-							<a title="View the code for this site on GitHub" target="_blank" href="https://github.com/sophox/wikidata-query-gui"><img src="github.svg" style="height: 18px;"></a>
+							<a title="View the code for this site on GitHub" target="_blank" rel="noopener" href="https://github.com/sophox/wikidata-query-gui"><img src="github.svg" alt="GitHub" style="height: 18px;"></a>
 						</li>
 						<li>
 							<a href="#" class="uls-trigger" id="language-toggle" data-toggle="tooltip"></a>
@@ -131,11 +110,9 @@
 					<div class="query-main">
 						<div class="toolbar">
 							<div class="toolbar-top">
-<!--
 								<div>
-									<a href="#" class="btn query-helper-trigger" target="_blank" title="Show query explanation"> <span class="fa fa-info-circle" aria-hidden="true"></span></a>
+									<a href="#" class="btn query-helper-trigger" data-toggle="tooltip" data-placement="top" data-i18n="[title]wdqs-app-button-query-helper"> <span class="fa fa-info-circle" aria-hidden="true"></span></a>
 								</div>
--->
 								<div>
 									<a href="#" class="btn fullscreen-toggle" data-toggle="tooltip" data-placement="top" data-i18n="[title]wdqs-app-button-fullscreen-title"> <span class="fa fa-arrows-alt" aria-hidden="true"></span>
 									</a>
@@ -173,8 +150,11 @@
 								</div>
 							</div>
 							<div class="toolbar-bottom">
-								<button type="submit" class="btn btn-info" id="execute-button" data-toggle="tooltip" data-placement="top" data-i18n="[title]wdqs-app-button-run-title">
-									<span class="fa fa-play" aria-hidden="true"></span>
+								<button type="submit" class="cdx-button cdx-button--icon-only cdx-button--size-large cdx-button--action-progressive cdx-button--weight-primary query-action-button" id="execute-button" data-toggle="tooltip" data-placement="top" data-i18n="[title]wdqs-app-button-run-title">
+									<span class="cdx-button__icon cdx-css-icon--play"></span>
+								</button>
+								<button class="cdx-button cdx-button--icon-only cdx-button--size-large cdx-button--action-destructive cdx-button--weight-primary query-action-button" id="cancel-button" data-toggle="tooltip" data-placement="top" data-i18n="[title]wdqs-app-button-cancel-title" disabled>
+									<span class="cdx-button__icon cdx-css-icon--stop"></span>
 								</button>
 							</div>
 						</div>
@@ -182,7 +162,7 @@
 							<div class="query-helper query-helper-hidden">
 								<div class="panel panel-info">
 									<div class="panel-heading">
-										<strong data-i18n="wdqs-app-help-queryhelper"></strong> <a target="_blank" rel="noopener" id="query-helper-help" href="https://www.wikidata.org/wiki/Wikidata:SPARQL_query_service/Query_Helper"><span
+										<strong data-i18n="wdqs-app-help-queryhelper"></strong> <a target="_blank" rel="noopener" id="query-helper-help" href="https://www.wikidata.org/wiki/Special:MyLanguage/Wikidata:SPARQL_query_service/Query_Helper"><span
 											class="glyphicon glyphicon-question-sign"
 										></span></a>
 										<button type="button" class="close" aria-label="Close">
@@ -198,13 +178,8 @@
 							</div>
 						</div>
 					</div>
-					<div class="navbar navbar-default query-helper-tag-cloud query-helper-hidden">
-					</div>
 					<div class="status navbar navbar-default toolbar">
 						<div class="navbar-right">
-							<span class="osmDataUpdated"> </span>
-							<span class="usagestatsUpdated"> </span>
-							<span class="pageviewsUpdated"> </span>
 							<span class="dataUpdated"> </span>
 						</div>
 					</div>
@@ -230,7 +205,7 @@
 								</ul></li>
 							<li>
 							<li>
-								<a target="_blank" class="help" rel="noopener" href="https://wiki.openstreetmap.org/wiki/Sophox"><span class="fa fa-question-circle"></span></a>
+								<a target="_blank" class="help" rel="noopener" href="https://www.wikidata.org/wiki/Special:MyLanguage/Wikidata:SPARQL_query_service/Wikidata_Query_Help/Result_Views"><span class="fa fa-question-circle"></span></a>
 							</li>
 						</ul>
 						<ul class="nav navbar-nav navbar-right">
@@ -264,11 +239,10 @@
 								    <span class="glyphicon glyphicon-link" aria-hidden="true"></span><span data-i18n="wdqs-app-button-link"></span><span class="caret"></span>
 								  </a>
 								  <ul class="dropdown-menu">
+									<li><a href="#" id="shortUrlTrigger-result-query" target="_blank" class="shortUrlTrigger resultQuery" data-i18n="[title]wdqs-app-result-shorturl-query-title" data-toggle="popover"><span data-i18n="wdqs-app-result-shorturl-query"></span></a></li>
 									<li><a href="#" class="shortUrlTrigger result" target="_blank"  data-i18n="[title]wdqs-app-result-shorturl-title" data-toggle="popover"><span data-i18n="wdqs-app-result-shorturl"></span></a></li>
 									<li><a target="_blank" class="queryUri" data-i18n="[title]wdqs-app-result-endpoint-title"><span data-i18n="wdqs-app-result-endpoint"></span></a></li>
 									<li><a href="#" class="embed result" target="_blank" data-toggle="popover" data-i18n="wdqs-app-result-embed"></a></li>
-									<li role="separator" class="divider"></li>
-									<li><a target="_blank" rel="noopener" class="rawGraphsUri" data-i18n="[title]wdqs-app-result-rawgraphs-title"><span class="glyphicon glyphicon-export"></span> <span data-i18n="wdqs-app-result-rawgraphs"></span></a></li>
 								  </ul>
 							</li>
 						</ul>
@@ -351,6 +325,12 @@
 									<kbd><kbd>ctrl</kbd>+<kbd>enter</kbd></kbd>
 								</th>
 								<td data-i18n="wdqs-dialog-key-shortcut-run-query"></td>
+							</tr>
+							<tr>
+								<th scope="row">
+									<kbd><kbd>ctrl</kbd>+<kbd>escape</kbd></kbd>
+								</th>
+								<td data-i18n="wdqs-dialog-key-shortcut-cancel-query"></td>
 							</tr>
 							<tr>
 								<th scope="row">
@@ -477,7 +457,8 @@
 	<script src="node_modules/d3/d3.js"></script>
 	<script src="node_modules/dimple-js/dist/dimple.latest.js"></script>
 	<script src="node_modules/js-cookie/src/js.cookie.js"></script>
-	<script src="node_modules/vis/dist/vis.js"></script>
+	<script src="node_modules/vis-network/dist/vis-network.js"></script>
+	<script src="node_modules/vis-timeline/standalone/umd/vis-timeline-graph2d.js"></script>
 	<script src="node_modules/moment/min/moment-with-locales.js"></script>
 	<script src="node_modules/jqcloud2/dist/jqcloud.js"></script>
 	<script src="node_modules/downloadjs/download.js"></script>
@@ -497,23 +478,26 @@
 	<script src="node_modules/jstree/dist/jstree.js"></script>
 	<script src="node_modules/wellknown/wellknown.js"></script>
 	<script src="node_modules/gijgo/js/gijgo.min.js"></script>
+	<script src="node_modules/mathjax/es5/mml-chtml.js"></script>
 	<script src="vendor/bootstrap-tags/js/bootstrap-tags.min.js"></script>
 	<script src="vendor/sparqljs/dist/sparqljs-browser-min.js"></script>
 	<script src="vendor/bootstrapx-clickover/bootstrapx-clickover.js"></script>
-
 	<script src="node_modules/mustache/mustache.js"></script>
 	<script src="node_modules/x2js/x2js.js"></script>
 	<script src="vendor/osm-auth/osm-auth.iife.js"></script>
+
 	<!-- endbuild -->
 
 	<!-- build:js js/wdqs.min.js -->
 	<script src="wikibase/config.js"></script>
+	<script src="wikibase/queryService/VariableNames.js"></script>
 	<script src="wikibase/queryService/ui/App.js"></script>
 	<script src="wikibase/queryService/ui/toolbar/ActionBar.js"></script>
 	<script src="wikibase/queryService/ui/i18n/LanguageSelector.js"></script>
 	<script src="wikibase/queryService/ui/i18n/getMessage.js"></script>
 	<script src="wikibase/queryService/ui/editor/hint/Sparql.js"></script>
 	<script src="wikibase/queryService/ui/editor/hint/Rdf.js"></script>
+	<script src="wikibase/queryService/ui/editor/tooltip/TooltipRepository.js"></script>
 	<script src="wikibase/queryService/ui/editor/tooltip/Rdf.js"></script>
 	<script src="wikibase/queryService/ui/editor/Editor.js"></script>
 	<script src="wikibase/queryService/ui/queryHelper/QueryHelper.js"></script>
@@ -530,12 +514,9 @@
 	<script src="wikibase/queryService/ui/resultBrowser/AbstractDimpleChartResultBrowser.js"></script>
 	<script src="wikibase/queryService/ui/resultBrowser/ImageResultBrowser.js"></script>
 	<script src="wikibase/queryService/ui/resultBrowser/TableResultBrowser.js"></script>
-
 	<script src="wikibase/queryService/ui/resultBrowser/helper/EditorData.js"></script>
 	<script src="wikibase/queryService/ui/resultBrowser/helper/EditorMarker.js"></script>
 	<script src="wikibase/queryService/ui/resultBrowser/EditorResultBrowser.js"></script>
-	<script src="wikibase/queryService/ui/resultBrowser/MapRegionResultBrowser.js"></script>
-
 	<script src="wikibase/queryService/ui/resultBrowser/CoordinateResultBrowser.js"></script>
 	<script src="wikibase/queryService/ui/resultBrowser/TreeMapResultBrowser.js"></script>
 	<script src="wikibase/queryService/ui/resultBrowser/TreeResultBrowser.js"></script>
@@ -552,9 +533,12 @@
 	<script src="wikibase/queryService/api/Sparql.js"></script>
 	<script src="wikibase/queryService/api/CodeSamples.js"></script>
 	<script src="wikibase/queryService/api/QuerySamples.js"></script>
+	<script src="wikibase/queryService/api/EntityInLanguageCache.js"></script>
 	<script src="wikibase/queryService/api/Wikibase.js"></script>
 	<script src="wikibase/queryService/api/Tracking.js"></script>
+	<script src="wikibase/queryService/api/UrlShortener.js"></script>
 	<script src="wikibase/queryService/RdfNamespaces.js"></script>
+	<script src="wikibase/queryService/ui/Banner.js"></script>
 	<script src="wikibase/init.js"></script>
 	<!-- endbuild -->
 

@@ -32,24 +32,29 @@
 	<script src="../../node_modules/d3/d3.js"></script>
 	<script src="../../node_modules/dimple-js/dist/dimple.latest.js"></script>
 	<script src="../../node_modules/js-cookie/src/js.cookie.js"></script>
-	<script src="../../node_modules/vis/dist/vis.js"></script>
+	<script src="../../node_modules/vis-network/dist/vis-network.js"></script>
+	<script src="../../node_modules/vis-timeline/standalone/umd/vis-timeline-graph2d.js"></script>
 	<script src="../../node_modules/moment/min/moment-with-locales.js"></script>
 	<script src="../../node_modules/jstree/dist/jstree.js"></script>
 	<script src="../../node_modules/wellknown/wellknown.js"></script>
 	<script src="../../node_modules/downloadjs/download.js"></script>
 
+	<script src="../../vendor/bootstrap-tags/js/bootstrap-tags.min.js"></script>
 	<script src="../../node_modules/mustache/mustache.js"></script>
 	<script src="../../node_modules/x2js/x2js.js"></script>
 	<script src="../../vendor/osm-auth/osm-auth.iife.js"></script>
-
-	<script src="../../vendor/bootstrap-tags/js/bootstrap-tags.min.js"></script>
-
 	<!-- wikibase -->
-	<script src="../../wikibase/config.js"></script>
+	<script src="../config.js"></script>
+	<script src="../queryService/VariableNames.js"></script>
+	<script src="../queryService/api/EntityInLanguageCache.js"></script>
 	<script src="../queryService/api/Wikibase.js"></script>
+	<script src="../queryService/api/QuerySamples.js"></script>
 	<script src="../queryService/api/Sparql.js"></script>
 	<script src="../queryService/api/CodeSamples.js"></script>
+	<script src="../queryService/ui/App.js"></script>
+	<script src="../queryService/ui/editor/hint/Sparql.js"></script>
 	<script src="../queryService/ui/editor/hint/Rdf.js"></script>
+	<script src="../queryService/ui/editor/tooltip/TooltipRepository.js"></script>
 	<script src="../queryService/RdfNamespaces.js"></script>
 	<script src="../queryService/ui/i18n/getMessage.js"></script>
 	<script src="../queryService/ui/resultBrowser/helper/FormatterHelper.js"></script>
@@ -62,30 +67,31 @@
 	<script src="../queryService/ui/resultBrowser/BarChartResultBrowser.js"></script>
 	<script src="../queryService/ui/resultBrowser/AreaChartResultBrowser.js"></script>
 	<script src="../queryService/ui/resultBrowser/ScatterChartResultBrowser.js"></script>
-
-	<script src="../queryService/ui/resultBrowser/helper/EditorData.js"></script>
-	<script src="../queryService/ui/resultBrowser/helper/EditorMarker.js"></script>
-	<script src="../queryService/ui/resultBrowser/EditorResultBrowser.js"></script>
-	<script src="../queryService/ui/resultBrowser/MapRegionResultBrowser.js"></script>
-
 	<script src="../queryService/ui/resultBrowser/CoordinateResultBrowser.js"></script>
 	<script src="../queryService/ui/resultBrowser/ImageResultBrowser.js"></script>
 	<script src="../queryService/ui/resultBrowser/TableResultBrowser.js"></script>
+	<script src="../queryService/ui/resultBrowser/helper/EditorData.js"></script>
+	<script src="../queryService/ui/resultBrowser/helper/EditorMarker.js"></script>
+	<script src="../queryService/ui/resultBrowser/EditorResultBrowser.js"></script>
 	<script src="../queryService/ui/resultBrowser/TreeMapResultBrowser.js"></script>
 	<script src="../queryService/ui/resultBrowser/TreeResultBrowser.js"></script>
 	<script src="../queryService/ui/resultBrowser/TimelineResultBrowser.js"></script>
-	<!-- Tests -->
 	<script src="../queryService/ui/resultBrowser/MultiDimensionResultBrowser.js"></script>
 	<script src="../queryService/ui/resultBrowser/GraphResultBrowser.js"></script>
 	<script src="../queryService/ui/resultBrowser/GraphResultBrowserNodeBrowser.js"></script>
-<!-- Tests -->
+	<!-- Tests -->
+	<script src="config.test.js"></script>
 	<script src="queryService/ui/App.test.js"></script>
+	<script src="queryService/ui/editor/hint/Sparql.test.js"></script>
 	<script src="queryService/ui/editor/hint/Rdf.test.js"></script>
+	<script src="queryService/ui/editor/tooltip/TooltipRepository.test.js"></script>
 	<script src="queryService/ui/resultBrowser/helper/FormatterHelper.test.js"></script>
 	<script src="queryService/ui/resultBrowser/helper/Options.test.js"></script>
 	<script src="queryService/ui/resultBrowser/ResultBrowser.test.js"></script>
 	<script src="queryService/ui/resultBrowser/CoordinateResultBrowser.test.js"></script>
 	<script src="queryService/ui/resultBrowser/ImageResultBrowser.test.js"></script>
 	<script src="queryService/api/CodeSamples.test.js"></script>
+	<script src="queryService/api/Wikibase.test.js"></script>
+	<script src="queryService/Sophox.test.js"></script>
 </body>
 </html>

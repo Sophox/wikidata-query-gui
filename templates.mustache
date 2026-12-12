@@ -108,7 +108,7 @@
 
 <script id="button" type="x-tmpl-mustache">
   <button class="mpe-{{btnClass}}-btn" data-action="{{btnClass}}" data-group="{{groupId}}" title="{{title}}">
-    <span class="mpe-{{btnClass}}-status">{{icon}}</span>{{btnLabel}}{{#yeas}}<span class="mpe-yeas-status">+</span>{{/yeas}}{{#nays}}<span class="mpe-nays-status">∗</span>{{/nays}}
+    <span class="mpe-{{btnClass}}-status">{{icon}}</span>{{btnLabel}}
   </button>
 </script>
 
@@ -117,9 +117,6 @@
     {{> lowZoomError }}
     <div class="mpe-buttons">
       {{> button }}
-      {{#no}}
-        {{> button }}
-      {{/no}}
     </div>
   </div>
 </script>
@@ -127,11 +124,6 @@
 <script id="multifooter" type="x-tmpl-mustache">
   <div class="mpe-footer">
     {{> lowZoomError }}
-    <div class="mpe-buttons">
-      {{#no}}
-        {{> button }}
-      {{/no}}
-    </div>
   </div>
 </script>
 
@@ -172,15 +164,9 @@
   {{#result}}
     <div class="mpe-footer mpe-status" title="{{title}}">
       {{#icon}}<span class="mpe-{{btnClass}}-status">{{icon}}</span>{{/icon}}{{resultText}}
-      {{#user}}
-        <a target="_blank" href="{{{mainWebsite}}}/user/{{user}}">{{user}}</a>
-      {{/user}}
       {{#changesetId}}
         {{> changeset }}
       {{/changesetId}}
-      {{#unvote}}
-        {{> button}}
-      {{/unvote}}
     </div>
   {{/result}}
 </script>

@@ -1,4 +1,4 @@
-var wikibase = wikibase || {};
+var wikibase = window.wikibase || {};
 wikibase.queryService = wikibase.queryService || {};
 wikibase.queryService.RdfNamespaces = {};
 
@@ -6,17 +6,16 @@ wikibase.queryService.RdfNamespaces = {};
 	'use strict';
 
 	RdfNamespaces.NAMESPACE_SHORTCUTS = {
-
 		'OSM Data': {
+			osmroot: 'https://www.openstreetmap.org',
 			osmnode: 'https://www.openstreetmap.org/node/',
 			osmway: 'https://www.openstreetmap.org/way/',
 			osmrel: 'https://www.openstreetmap.org/relation/',
 			osmt: 'https://wiki.openstreetmap.org/wiki/Key:',
 			osmm: 'https://www.openstreetmap.org/meta/',
-			pageviews: 'https://dumps.wikimedia.org/other/pageviews/'
+			osmgeom: 'https://www.openstreetmap.org/geom/'
 		},
-
-		'OSM Metadata': {
+		'OSM Wiki': {
 			osmd: 'http://wiki.openstreetmap.org/entity/',
 			osmdt: 'http://wiki.openstreetmap.org/prop/direct/',
 			osmds: 'http://wiki.openstreetmap.org/entity/statement/',
@@ -35,11 +34,11 @@ wikibase.queryService.RdfNamespaces = {};
 			osmdno: 'http://wiki.openstreetmap.org/prop/novalue/',
 			osmdata: 'http://wiki.openstreetmap.org/wiki/Special:EntityData/'
 		},
-
 		Wikidata: {
 			wikibase: 'http://wikiba.se/ontology#',
 			wd: 'http://www.wikidata.org/entity/',
 			wdt: 'http://www.wikidata.org/prop/direct/',
+			wdtn: 'http://www.wikidata.org/prop/direct-normalized/',
 			wds: 'http://www.wikidata.org/entity/statement/',
 			p: 'http://www.wikidata.org/prop/',
 			wdref: 'http://www.wikidata.org/reference/',
@@ -62,21 +61,30 @@ wikibase.queryService.RdfNamespaces = {};
 			owl: 'http://www.w3.org/2002/07/owl#',
 			skos: 'http://www.w3.org/2004/02/skos/core#',
 			xsd: 'http://www.w3.org/2001/XMLSchema#',
-			prov: 'http://www.w3.org/ns/prov#'
+			prov: 'http://www.w3.org/ns/prov#',
+			ontolex: 'http://www.w3.org/ns/lemon/ontolex#'
 		},
 		'Social/Other': {
 			schema: 'http://schema.org/',
 			geo: 'http://www.opengis.net/ont/geosparql#',
-			geof: 'http://www.opengis.net/def/geosparql/function/'
+			// GeoSPARQL 1.1 function namespace, as used by QLever
+			geof: 'http://www.opengis.net/def/function/geosparql/',
+			dct: 'http://purl.org/dc/terms/'
 		},
+		// Still needed to parse and complete Blazegraph-era queries
 		Blazegraph: {
 			bd: 'http://www.bigdata.com/rdf#',
 			bds: 'http://www.bigdata.com/rdf/search#',
 			gas: 'http://www.bigdata.com/rdf/gas#',
 			hint: 'http://www.bigdata.com/queryHints#'
+		},
+		QLever: {
+			ql: 'http://qlever.cs.uni-freiburg.de/builtin-functions/',
+			qlss: 'https://qlever.cs.uni-freiburg.de/spatialSearch/'
 		}
 	};
 
+	// Entity types of the Wikibase that backs the autocompletion: the OSM wiki (see api.wikibase in custom-config.json)
 	RdfNamespaces.ENTITY_TYPES = {
 		'http://wiki.openstreetmap.org/prop/direct/': 'property',
 		'http://wiki.openstreetmap.org/prop/': 'property',
@@ -106,13 +114,21 @@ wikibase.queryService.RdfNamespaces = {};
 		osmrel: 'PREFIX osmrel: <https://www.openstreetmap.org/relation/>',
 		osmt: 'PREFIX osmt: <https://wiki.openstreetmap.org/wiki/Key:>',
 		osmm: 'PREFIX osmm: <https://www.openstreetmap.org/meta/>',
-		pageviews: 'PREFIX pageviews: <https://dumps.wikimedia.org/other/pageviews/>',
-
+		osmgeom: 'PREFIX osmgeom: <https://www.openstreetmap.org/geom/>',
+		geo: 'PREFIX geo: <http://www.opengis.net/ont/geosparql#>',
+		geof: 'PREFIX geof: <http://www.opengis.net/def/function/geosparql/>',
 		osmd: 'PREFIX osmd: <http://wiki.openstreetmap.org/entity/>',
 		osmdt: 'PREFIX osmdt: <http://wiki.openstreetmap.org/prop/direct/>',
 		osmp: 'PREFIX osmp: <http://wiki.openstreetmap.org/prop/>',
 		osmps: 'PREFIX osmps: <http://wiki.openstreetmap.org/prop/statement/>',
 		osmpq: 'PREFIX osmpq: <http://wiki.openstreetmap.org/prop/qualifier/>',
+		wd: 'PREFIX wd: <http://www.wikidata.org/entity/>',
+		wdt: 'PREFIX wdt: <http://www.wikidata.org/prop/direct/>',
+		rdfs: 'PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>'
+	};
+
+	RdfNamespaces.addPrefixes = function ( prefixes ) {
+		$.extend( RdfNamespaces.ALL_PREFIXES, prefixes );
 	};
 
 	RdfNamespaces.getPrefixMap = function ( entityTypes ) {

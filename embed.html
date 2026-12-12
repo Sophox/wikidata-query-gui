@@ -4,7 +4,6 @@
 <meta charset="utf-8">
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
-<title>OSM Sophox Service</title>
 
 <!-- build:css css/embed.style.min.css -->
 <link rel="stylesheet" href="node_modules/bootstrap/dist/css/bootstrap.css">
@@ -14,7 +13,6 @@
 <link rel="stylesheet" href="node_modules/codemirror/addon/display/fullscreen.css">
 <link rel="stylesheet" href="node_modules/bootstrap/dist/css/bootstrap-theme.css">
 <link rel="stylesheet" href="node_modules/select2/dist/css/select2.css">
-<link rel="stylesheet" href="node_modules/vis/dist/vis.css">
 <link rel="stylesheet" href="node_modules/ekko-lightbox/dist/ekko-lightbox.css">
 <link rel="stylesheet" href="node_modules/bootstrap-table/dist/bootstrap-table.css">
 <link rel="stylesheet" href="node_modules/leaflet/dist/leaflet.css">
@@ -185,12 +183,13 @@ body {
 
 .toolbar-right {
 	position: fixed;
-	right: -97px;
+	right: -147px;
 	top: 26vh;
 	z-index: 1000;
 	padding-top: 0.5em;
+	padding-bottom: 0.5em;
 	opacity: 0;
-	width: 150px;
+	width: 200px;
 }
 .toolbar-right:hover, .hovered {
 	transition: 0.4s;
@@ -198,7 +197,11 @@ body {
 	background: #fff;
 	border: #ddd 1px solid;
 	right: 0;
-	z-index: 5000;
+	z-index: 1500; /* needs to be between 1000 (tiny map in map view) and 2000 (value dropdown of edit visually) */
+}
+
+.toolbar-right:not(:hover):not(.hovered) .query-total {
+	visibility: hidden;
 }
 
 .toolbar-right-item {
@@ -313,6 +316,7 @@ body {
 }
 
 </style>
+<style id="MJX-CHTML-styles">/* placeholder for MathJax */</style>
 <body>
 	<div class="logo"></div>
 		<noscript>
@@ -360,11 +364,6 @@ body {
 						<span class="glyphicon glyphicon-link toolbar-right-icon" aria-hidden="true"> </span> <span class="toolbar-right-label" data-i18n="wdqs-app-button-link"></span>
 					</a>
 				</li>
-				<li>
-					<a class="toolbar-right-item" href="#" data-toggle="modal" data-target="#CodeExamples" data-i18n="[title]wdqs-app-button-code-title">
-						<span class="fa fa-code toolbar-right-icon"></span> <span class="toolbar-right-label" data-i18n="wdqs-app-button-code"></span>
-					</a>
-				</li>
 				<li class="download-dropdown">
 					<a id="download-button" href="#" class="toolbar-right-item" data-toggle="dropdown" class="dropdown-toggle" data-placement="top" data-i18n="[title]wdqs-app-button-download-title">
 						<span class="glyphicon glyphicon-download-alt toolbar-right-icon" aria-hidden="true"></span> <span data-i18n="wdqs-app-button-download" class="toolbar-right-label"></span>
@@ -385,7 +384,7 @@ body {
 					</ul>
 				</li>
 				<li>
-					<span class="query-total"><span class="label label-default" id="response-summary"></span></span>
+					<span class="query-total toolbar-right-icon"><span class="label label-default" id="response-summary"></span></span>
 				</li>
 			</ul>
 		</div>
@@ -439,24 +438,6 @@ body {
 		</div>
 	</div>
 
-	<!-- Code Example Modal -->
-	<div class="modal fade CodeExamples" id="CodeExamples" tabindex="-1" role="dialog" aria-labelledby="CodeExamplesModalLabel">
-		<div class="modal-dialog modal-lg" role="document">
-			<div class="modal-content">
-				<div class="modal-body">
-					<div>
-						<!-- Nav tabs -->
-						<ul class="nav nav-tabs" role="tablist">
-						</ul>
-						<!-- Tab panes -->
-						<div class="tab-content">
-						</div>
-					</div>
-				</div>
-			</div>
-		</div>
-	</div>
-
 		<!-- JS files -->
 	<!-- build:js js/embed.vendor.min.js -->
 	<script src="node_modules/jquery/dist/jquery.js"></script>
@@ -493,9 +474,10 @@ body {
 	<script src="node_modules/d3/d3.js"></script>
 	<script src="node_modules/dimple-js/dist/dimple.latest.js"></script>
 	<script src="node_modules/js-cookie/src/js.cookie.js"></script>
-	<script src="node_modules/vis/dist/vis.js"></script>
+	<script src="node_modules/vis-network/dist/vis-network.js"></script>
+	<script src="node_modules/vis-timeline/standalone/umd/vis-timeline-graph2d.js"></script>
 	<script src="node_modules/select2/dist/js/select2.js"></script>
--	<script src="node_modules/moment/min/moment-with-locales.js"></script>
+	<script src="node_modules/moment/min/moment-with-locales.js"></script>
 	<script src="node_modules/wellknown/wellknown.js"></script>
 	<script src="node_modules/downloadjs/download.js"></script>
 	<script src="node_modules/jqcloud2/dist/jqcloud.js"></script>
@@ -515,17 +497,18 @@ body {
 	<script src="node_modules/@wikimedia/jquery.i18n/src/jquery.i18n.parser.js"></script>
 	<script src="node_modules/@wikimedia/jquery.i18n/src/jquery.i18n.emitter.js"></script>
 	<script src="node_modules/@wikimedia/jquery.i18n/src/jquery.i18n.language.js"></script>
+	<script src="node_modules/mathjax/es5/mml-chtml.js"></script>
 	<script src="vendor/bootstrap-tags/js/bootstrap-tags.min.js"></script>
+	<script src="node_modules/mustache/mustache.js"></script>
+	<script src="node_modules/x2js/x2js.js"></script>
+	<script src="vendor/osm-auth/osm-auth.iife.js"></script>
 
-  <script src="node_modules/mustache/mustache.js"></script>
-  <script src="node_modules/x2js/x2js.js"></script>
-  <script src="vendor/osm-auth/osm-auth.iife.js"></script>
-  <!-- endbuild -->
+	<!-- endbuild -->
 
 	<!-- build:js js/embed.wdqs.min.js -->
 	<script src="wikibase/config.js"></script>
+	<script src="wikibase/queryService/VariableNames.js"></script>
 	<script src="wikibase/queryService/ui/i18n/getMessage.js"></script>
-	<script src="wikibase/queryService/ui/dialog/CodeExample.js"></script>
 	<script src="wikibase/queryService/ui/dialog/QueryExampleDialog.js"></script>
 	<script src="wikibase/queryService/ui/ResultView.js"></script>
 	<script src="wikibase/queryService/ui/resultBrowser/helper/FormatterHelper.js"></script>
@@ -535,12 +518,9 @@ body {
 	<script src="wikibase/queryService/ui/resultBrowser/AbstractDimpleChartResultBrowser.js"></script>
 	<script src="wikibase/queryService/ui/resultBrowser/ImageResultBrowser.js"></script>
 	<script src="wikibase/queryService/ui/resultBrowser/TableResultBrowser.js"></script>
-
 	<script src="wikibase/queryService/ui/resultBrowser/helper/EditorData.js"></script>
 	<script src="wikibase/queryService/ui/resultBrowser/helper/EditorMarker.js"></script>
 	<script src="wikibase/queryService/ui/resultBrowser/EditorResultBrowser.js"></script>
-	<script src="wikibase/queryService/ui/resultBrowser/MapRegionResultBrowser.js"></script>
-
 	<script src="wikibase/queryService/ui/resultBrowser/CoordinateResultBrowser.js"></script>
 	<script src="wikibase/queryService/ui/resultBrowser/TreeMapResultBrowser.js"></script>
 	<script src="wikibase/queryService/ui/resultBrowser/TreeResultBrowser.js"></script>
@@ -555,147 +535,19 @@ body {
 	<script src="wikibase/queryService/ui/resultBrowser/GraphResultBrowserNodeBrowser.js"></script>
 	<script src="wikibase/queryService/ui/resultBrowser/PolestarResultBrowser.js"></script>
 	<script src="wikibase/queryService/api/Sparql.js"></script>
-	<script src="wikibase/queryService/api/CodeSamples.js"></script>
 	<script src="wikibase/queryService/api/QuerySamples.js"></script>
+	<script src="wikibase/queryService/api/EntityInLanguageCache.js"></script>
 	<script src="wikibase/queryService/api/Wikibase.js"></script>
 	<script src="wikibase/queryService/api/Tracking.js"></script>
+	<script src="wikibase/queryService/api/UrlShortener.js"></script>
 	<script src="wikibase/queryService/RdfNamespaces.js"></script>
+	<script src="wikibase/queryService/ui/Banner.js"></script>
 	<script src="wikibase/queryService/ui/queryHelper/QueryHelper.js"></script>
 	<script src="wikibase/queryService/ui/queryHelper/SparqlQuery.js"></script>
 	<script src="wikibase/queryService/ui/queryHelper/SelectorBox.js"></script>
 	<script src="wikibase/queryService/ui/queryHelper/QueryTemplate.js"></script>
 	<script src="wikibase/queryService/ui/toolbar/ActionBar.js"></script>
+	<script src="wikibase/embedInit.js"></script>
 	<!-- endbuild -->
-
-	<script type="text/javascript">
-		function renderEdit( qh, query, $editor, callback ) {
-			qh.setChangeListener( _.debounce( function( v ) {
-				callback( v.getQuery() );
-			}, 1500 ) );
-			try {
-				qh.setQuery( query );
-				qh.draw( $editor );
-			} catch ( e ) {
-				return;
-			}
-			if ( /^#TEMPLATE=/m.test( query ) ) {
-				// expand query template popover after allowing some time for labels to load
-				setTimeout( function() { $( '.edit' ).click(); }, 500 );
-			}
-		}
-
-		function setBrand( config ) {
-			$( '.brand img' ).attr( 'src', config.brand.logo );
-			$( '.brand > span' ).text( config.brand.title );
-		}
-
-		function initToolbarVisibilityHandler() {
-			$( 'body' ).mousemove( function( event ) {
-				var timer;
-
-				clearTimeout( timer );
-				$( '.toolbar-right' ).addClass( 'toolbar-visible' );
-				$( '.header-toolbar' ).addClass( 'toolbar-visible' );
-
-				timer = window.setTimeout( function() {
-					$( '.toolbar-right' ).removeClass( 'toolbar-visible' );
-					$( '.header-toolbar' ).removeClass( 'toolbar-visible' );
-				}, 1000 );
-			} );
-		}
-
-		$( document ).ready( function() {
-			var config = CONFIG,
-				lang = Cookies.get( 'lang' ) ? Cookies.get( 'lang' ) : config.language,
-				api = new wikibase.queryService.api.Wikibase( config.api.wikibase.uri, lang ),
-				sparqlApi = new wikibase.queryService.api.Sparql( config.api.sparql.uri, lang ),
-				codeSamplesApi = new wikibase.queryService.api.CodeSamples(
-					config.api.sparql.uri,
-					config.location.root,
-					config.location.index
-				),
-				resultView = new wikibase.queryService.ui.ResultView( sparqlApi, codeSamplesApi ),
-				query = decodeURIComponent( window.location.hash.substr( 1 ) ),
-				qh = new wikibase.queryService.ui.queryHelper.QueryHelper( api, sparqlApi ),
-				$editor = $( '<div>' );
-
-			resultView.trackingNamespace = 'wikibase.queryService.ui.embed.';
-
-			setBrand( config );
-			$.i18n().locale = lang;
-			$.when(
-				config.i18nLoad( lang )
-			).done( function() {
-				$( 'body' ).i18n();
-				$( 'html' ).attr( { lang: lang, dir: $.uls.data.getDir( lang ) } );
-
-				resultView.draw( query ).then( function() {
-					$( '.logo' ).hide();
-				} )
-				renderEdit( qh, query, $editor, function( q ) {
-					resultView.draw( q );
-					window.location.hash = '#' + encodeURIComponent( q );
-					$( '.edit-link' ).attr( 'href', config.location.index + window.location.hash );
-				} );
-				$( '.edit-link' ).attr( 'href', config.location.index + window.location.hash )
-
-			} );
-
-			$( '#display-button' ).closest( '.navbar' ).addClass( 'dropup' );
-
-			$( '#expand-type-switch' ).change( function() {
-				if( $( this ).prop( 'checked' ) ) {
-					$( '.expand-type' ).attr( 'title', $.i18n( 'wdqs-embed-explorer-button-incoming' ) );
-				}
-				else {
-					$( '.expand-type' ).attr( 'title', $.i18n( 'wdqs-embed-explorer-button-outgoing' ) );
-				}
-			})
-
-			$( 'a.result-browser' ).click( function( e ) {
-				if ( $( this ).text() != 'Graph' ) {
-					$( '.expand-type' ).hide();
-				} else {
-					$( '.expand-type' ).show();
-				}
-
-			} );
-
-			initToolbarVisibilityHandler();
-			$( '.header-toolbar' ).hover( function() {
-				$( '.header-toolbar' ).addClass( 'hovered' );
-				$( '.toolbar-label' ).css( 'display', 'block' );
-				}, function() {
-					$( '.toolbar-label' ).css( 'display', 'none' );
-					$( '.header-toolbar' ).removeClass( 'hovered' );
-			});
-
-			$( window ).on( 'hashchange', function( e ) {
-				$( '.edit-link' ).attr( 'href', config.location.index + window.location.hash );
-				query = decodeURIComponent( window.location.hash.substr( 1 ) );
-				qh.setQuery( query );
-				qh.draw( $editor );
-			});
-
-			$( '.edit' ).on( 'click', function( e ) {
-				e.preventDefault();
-				$( '.toolbar-right' ).toggleClass( 'hovered' );
-			}).popover({
-					placement: 'bottom',
-					'html': true,
-					'content': $editor,
-			});
-
-			$('.download-dropdown').on( 'show.bs.dropdown', function () {
-				$( '.toolbar-right' ).toggleClass( 'hovered' );
-			})
-
-			$('.download-dropdown').on( 'hide.bs.dropdown', function () {
-				$( '.toolbar-right' ).toggleClass( 'hovered' );
-			})
-
-		} );
-
-	</script>
 </body>
 </html>

@@ -1,12 +1,12 @@
 {
 	"@metadata": {
 		"authors": [
+			"Pacha Tchernof",
 			"פוילישער"
 		]
 	},
 	"wdqs-app-button-examples": "ביישפילן",
 	"wdqs-app-button-prefixes": "פרעפֿיקסן",
-	"wdqs-app-button-tools": "געצייג",
 	"wdqs-app-button-help": "הילף",
 	"wdqs-app-button-run": "אויספֿירן",
 	"wdqs-app-button-clear": "רייניקן",
@@ -34,7 +34,7 @@
 	"wdqs-ve-any": "אַלע",
 	"wdqs-ve-or": "אדער",
 	"wdqs-ve-subtype": "אונטערטיפ",
-	"wdqs-ve-sb-suggestions": "הצעות",
+	"wdqs-ve-sb-suggestions": "פֿאָרשלאָגן",
 	"wdqs-ve-sb-other": "אַנדער",
 	"wdqs-action-render": "רענדער רעזולטאַט",
 	"wdqs-result-map-layers-all": "אלע שיכטעס"

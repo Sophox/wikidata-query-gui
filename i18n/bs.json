@@ -1,19 +1,24 @@
 {
 	"@metadata": {
 		"authors": [
+			"Acamicamacaraca",
+			"Palapa",
+			"Semso98",
 			"Srdjan m",
-			"Acamicamacaraca"
+			"Srđan"
 		]
 	},
 	"wdqs-app-button-examples": "Primjeri",
 	"wdqs-app-button-prefixes": "Prefiksi",
-	"wdqs-app-button-tools": "Alati",
+	"wdqs-app-button-more-tools": "Više alata",
 	"wdqs-app-button-help": "Pomoć",
 	"wdqs-app-button-run": "Pokreni",
-	"wdqs-app-button-run-title": "Izvrši upit (<CTRL> + <ENTER>)",
+	"wdqs-app-button-run-title": "Izvrši upit (CTRL + ENTER)",
 	"wdqs-app-button-clear": "Očisti",
 	"wdqs-app-button-clear-title": "Očisti upit",
 	"wdqs-app-button-restore-title": "Vrati prethodni upit",
+	"wdqs-app-button-format-title": "Formatiraj upit",
+	"wdqs-app-button-query-helper": "Pokaži objašnjenje upita",
 	"wdqs-app-button-fullscreen-title": "Uključi/isključi režim cijelog ekrana uređivača",
 	"wdqs-app-button-display": "Prikaži",
 	"wdqs-app-button-display-title": "Prikaži rezultat kao tabelu, sliku, ...",
@@ -22,6 +27,7 @@
 	"wdqs-app-button-link": "Link",
 	"wdqs-app-button-link-title": "Daj link ka upitu",
 	"wdqs-app-button-code": "Kôd",
+	"wdqs-app-button-code-title": "Vidi primjere kodova",
 	"wdqs-app-help-feedback": "Pošaljite povratne informacije!",
 	"wdqs-app-help-request-query": "Postavi upit",
 	"wdqs-app-help-portal": "Portal za pomoć",
@@ -31,7 +37,11 @@
 	"wdqs-app-help-prefixes": "Spisak prefiksa",
 	"wdqs-app-help-copy": "Informacije o licenciranju",
 	"wdqs-app-help-queryhelper": "Pomoć za upit",
+	"wdqs-app-logout": "Odjavi me",
+	"wdqs-app-tools-edit-items": "Uredi stavke",
+	"wdqs-app-tools-for-programmers": "Za programere",
 	"wdqs-app-footer-help": "Pritisnite <i>[CTRL-SPACE]</i> da uključite automatsko dovršavanje.",
+	"wdqs-app-footer-updated-ago": "Podaci ažurirani $1",
 	"wdqs-app-result-shorturl": "Kratki URL na rezultate",
 	"wdqs-app-result-shorturl-title": "Kratki URL na ovaj rezultat",
 	"wdqs-app-result-rawgraphs": "Otvori u RAWGraphs.io",
@@ -46,6 +56,7 @@
 	"wdqs-app-result-tsv-verbose": "TSV datoteka (opširna)",
 	"wdqs-app-result-csv": "CSV datoteka",
 	"wdqs-app-result-svg": "SVG slika",
+	"wdqs-app-result-html": "HTML tabela",
 	"wdqs-app-shorturl-page-title": "Kratki URL na ovu stranicu",
 	"wdqs-app-editor-placeholder": "(Upišite upit za SPARQL ili izaberite primjer)",
 	"wdqs-app-editor-addprefixes": "Dodaj standardne prefikse",
@@ -53,7 +64,11 @@
 	"wdqs-app-resultbrowser-hierarchical-lr": "Hijerarhijski raspored slijeva nadesno",
 	"wdqs-app-resultbrowser-hierarchical-ud": "Hijerarhijski raspored odozgo nadolje",
 	"wdqs-app-resultbrowser-hierarchical-rl": "Hijerarhijski raspored zdesna nalijevo",
+	"wdqs-app-resultbrowser-table": "Tabela",
+	"wdqs-app-resultbrowser-map": "Karta",
+	"wdqs-app-resultbrowser-dimensions": "Dimenzije",
 	"wdqs-app-toast-leave-fullscreen": "Pritisnite [esc] da napustite prikaz preko cijelog ekrana",
+	"wdqs-app-urlshortener-loading": "Učitavam...",
 	"wdqs-dialog-examples-preview-query": "Pregledaj upit",
 	"wdqs-dialog-examples-preview-result": "Pregledaj rezultat",
 	"wdqs-ve-filter": "Filter",
@@ -75,6 +90,6 @@
 	"wdqs-action-unknow-error": "Nepoznata greška",
 	"wdqs-action-preview": "Pregled rezultata",
 	"wdqs-result-map-layers-all": "Svi slojevi",
-	"wdqs-embed-button-edit-query": "Uredi ovaj upit",
-	"wdqs-embed-button-edit-query-title": "Uredi ovaj upit pomoću uređivača SPARQL"
+	"wdqs-embed-button-edit-query": "Uredi vizualno",
+	"wdqs-embed-button-edit-query-title": "Uredi ovaj upit pomoću pomoćnika za upite"
 }

@@ -1,9 +1,9 @@
-var wikibase = wikibase || {};
+var wikibase = window.wikibase || {};
 wikibase.queryService = wikibase.queryService || {};
 wikibase.queryService.ui = wikibase.queryService.ui || {};
 wikibase.queryService.ui.resultBrowser = wikibase.queryService.ui.resultBrowser || {};
 
-wikibase.queryService.ui.resultBrowser.TableResultBrowser = ( function( $, window ) {
+wikibase.queryService.ui.resultBrowser.TableResultBrowser = ( function ( $, window ) {
 	'use strict';
 
 	/**
@@ -56,9 +56,9 @@ wikibase.queryService.ui.resultBrowser.TableResultBrowser = ( function( $, windo
 	SELF.prototype._tableNumber = false;
 
 	/**
- 	 * @property {boolean}
- 	 * @private
- 	 */
+	 * @property {boolean}
+	 * @private
+	 */
 	SELF.prototype._pageLoading = true;
 
 	/**
@@ -66,11 +66,11 @@ wikibase.queryService.ui.resultBrowser.TableResultBrowser = ( function( $, windo
 	 * @private
 	 */
 	SELF.prototype._sorter = {
-		string: function( val1, val2 ) {
+		string: function ( val1, val2 ) {
 			return val1.localeCompare( val2 );
 		},
 
-		number: function( val1, val2 ) {
+		number: function ( val1, val2 ) {
 			if ( val1 >= val2 ) {
 				return -1;
 			}
@@ -78,7 +78,7 @@ wikibase.queryService.ui.resultBrowser.TableResultBrowser = ( function( $, windo
 			return 1;
 		},
 
-		generic: function( data1, data2 ) {
+		generic: function ( data1, data2 ) {
 			if ( !data2 ) {
 				return 1;
 			}
@@ -93,7 +93,7 @@ wikibase.queryService.ui.resultBrowser.TableResultBrowser = ( function( $, windo
 
 			if ( f.isEntityUri( data1.value ) && f.isEntityUri( data2.value ) ) {
 				return this._sorter.number( Number( data1.value.replace( /[^0-9]/gi, '' ) ),
-						Number( data2.value.replace( /[^0-9]/gi, '' ) ) );
+					Number( data2.value.replace( /[^0-9]/gi, '' ) ) );
 			}
 
 			// default is string sorter
@@ -106,7 +106,7 @@ wikibase.queryService.ui.resultBrowser.TableResultBrowser = ( function( $, windo
 	 *
 	 * @param {jQuery} $element to draw at
 	 */
-	SELF.prototype.draw = function( $element ) {
+	SELF.prototype.draw = function ( $element ) {
 		var data = this._result;
 
 		if ( typeof data.boolean !== 'undefined' ) {
@@ -134,11 +134,11 @@ wikibase.queryService.ui.resultBrowser.TableResultBrowser = ( function( $, windo
 	 *
 	 * @param {jQuery} $element to draw at
 	 */
-	SELF.prototype.drawBootstrapTable = function( $element ) {
+	SELF.prototype.drawBootstrapTable = function ( $element ) {
 		var self = this,
 			showPagination = ( this.rows.length > TABLE_PAGE_SIZE );
 
-		jQuery.fn.bootstrapTable.columnDefaults.formatter = function( data, row, index ) {
+		jQuery.fn.bootstrapTable.columnDefaults.formatter = function ( data, row, index ) {
 			if ( !data ) {
 				return '';
 			}
@@ -152,7 +152,7 @@ wikibase.queryService.ui.resultBrowser.TableResultBrowser = ( function( $, windo
 		};
 
 		$element.bootstrapTable( {
-			columns: this.columns.map( function( column ) {
+			columns: this.columns.map( function ( column ) {
 				return {
 					title: column,
 					field: column,
@@ -173,7 +173,7 @@ wikibase.queryService.ui.resultBrowser.TableResultBrowser = ( function( $, windo
 			cookieIdTable: '1',
 			cookieExpire: '1y',
 			cookiesEnabled: [ 'bs.table.pageList' ],
-			onResetView: function( name, args ) {
+			onResetView: function ( name, args ) {
 				if ( typeof window._currentTableNumber === 'undefined' ) {
 					window._currentTableNumber = 0;
 				}
@@ -184,16 +184,16 @@ wikibase.queryService.ui.resultBrowser.TableResultBrowser = ( function( $, windo
 				self.selectFirstCell( $element );
 				$( 'button:focus' ).blur();
 			},
-			onClickCell: function( field, value, row, $cell ) {
+			onClickCell: function ( field, value, row, $cell ) {
 				self._selectedCellHighlighted = true;
 				self.selectCell( $cell );
 			}
 
 		} );
-		$( document ).keydown( function( e ) {
+		$( document ).keydown( function ( e ) {
 			self.keyPressed( e );
 		} );
-		$( '#result-browser-menu a' ).on( 'click', function() {
+		$( '#result-browser-menu a' ).on( 'click', function () {
 			if ( typeof window._currentTableNumber === 'undefined' ) {
 				window._currentTableNumber = 0;
 			}
@@ -207,7 +207,7 @@ wikibase.queryService.ui.resultBrowser.TableResultBrowser = ( function( $, windo
 	 * @private
 	 * @param {jQuery} $table in which to select the first cell
 	 */
-	SELF.prototype.selectFirstCell = function( $table ) {
+	SELF.prototype.selectFirstCell = function ( $table ) {
 		var $cell = $table.find( 'td' ).first();
 		this.selectCell( $cell );
 	};
@@ -218,15 +218,15 @@ wikibase.queryService.ui.resultBrowser.TableResultBrowser = ( function( $, windo
 	 * @private
 	 * @param {jQuery} $cell to be highlighted
 	 */
-	SELF.prototype.selectCell = function( $cell ) {
+	SELF.prototype.selectCell = function ( $cell ) {
 		if ( this._selectedCellHighlighted !== true ) {
 			this._$selectedCell = $cell;
 			return;
 		}
-		if ( $cell.length ) { //if cell actually exists
+		if ( $cell.length ) { // if cell actually exists
 			$( '.table-cell-selected' ).removeClass( 'table-cell-selected' );
 			this._$selectedCell = $cell;
-			if ( !this._$selectedCell.parent().hasClass( 'no-records-found' ) ) { //make sure that the cell chosen isn't a 'No Matching Records Found' cell
+			if ( !this._$selectedCell.parent().hasClass( 'no-records-found' ) ) { // make sure that the cell chosen isn't a 'No Matching Records Found' cell
 				this._$selectedCell.addClass( 'table-cell-selected' );
 			}
 		}
@@ -238,7 +238,7 @@ wikibase.queryService.ui.resultBrowser.TableResultBrowser = ( function( $, windo
 	 * @private
 	 * @param {jQuery} $cell to scroll to
 	 */
-	SELF.prototype.scrollToCell = function( $cell ) {
+	SELF.prototype.scrollToCell = function ( $cell ) {
 		var offset = $cell.offset().top;
 		$( 'html, body' ).scrollTop( offset - window.innerHeight / 3 );
 	};
@@ -249,7 +249,7 @@ wikibase.queryService.ui.resultBrowser.TableResultBrowser = ( function( $, windo
 	 * @private
 	 * @param {KeyboardEvent} e event element
 	 */
-	SELF.prototype.keyPressed = function( e ) {
+	SELF.prototype.keyPressed = function ( e ) {
 		if ( window._currentTableNumber !== this._tableNumber ) {
 			return;
 		}
@@ -259,7 +259,7 @@ wikibase.queryService.ui.resultBrowser.TableResultBrowser = ( function( $, windo
 		if ( this._$selectedCell.length === 0 ) {
 			return;
 		}
-		if ( this._selectedCellHighlighted !== true ) { //activate highlighting for the selected cell only when one of the arrow keys is pressed
+		if ( this._selectedCellHighlighted !== true ) { // activate highlighting for the selected cell only when one of the arrow keys is pressed
 			if ( e.key === 'ArrowLeft' || e.key === 'ArrowUp' || e.key === 'ArrowRight' || e.key === 'ArrowDown' ) {
 				this._selectedCellHighlighted = true;
 				this.selectCell( this._$selectedCell );
@@ -268,7 +268,7 @@ wikibase.queryService.ui.resultBrowser.TableResultBrowser = ( function( $, windo
 			e.stopImmediatePropagation();
 			return;
 		}
-		if ( ( e.ctrlKey || e.metaKey ) && ( e.key === 'c' || e.key === 'C' ) ) { //if Ctrl + C is pressed
+		if ( ( e.ctrlKey || e.metaKey ) && ( e.key === 'c' || e.key === 'C' ) ) { // if Ctrl + C is pressed
 			if ( window.getSelection().toString() !== '' ) {
 				// let normal copy operation happen
 				return;
@@ -284,8 +284,8 @@ wikibase.queryService.ui.resultBrowser.TableResultBrowser = ( function( $, windo
 		}
 
 		switch ( e.key ) {
-			case 'Enter': //When the enter key is pressed, click on the first link with non-empty text. Links with empty text open the item explorer and do not link to another site
-				this._$selectedCell.find( 'a' ).each( function() {
+			case 'Enter': // When the enter key is pressed, click on the first link with non-empty text. Links with empty text open the item explorer and do not link to another site
+				this._$selectedCell.find( 'a' ).each( function () {
 					if ( $( this ).text().trim().length ) {
 						window.open( $( this ).prop( 'href' ) );
 						return false;
@@ -295,7 +295,7 @@ wikibase.queryService.ui.resultBrowser.TableResultBrowser = ( function( $, windo
 				break;
 			case 'ArrowLeft':
 				var $leftCell = this._$selectedCell.prev();
-				if ( $leftCell.length === 0 ) { //if leftmost cell, go to the previous page
+				if ( $leftCell.length === 0 ) { // if leftmost cell, go to the previous page
 					if ( this._pageLoading === false ) {
 						this._pageLoading = true;
 						$( '.page-pre a' ).click();
@@ -332,12 +332,12 @@ wikibase.queryService.ui.resultBrowser.TableResultBrowser = ( function( $, windo
 	};
 
 	/**
- 	 * Copies the text of an element to clipboard
+	 * Copies the text of an element to clipboard
 	 *
- 	 * @private
- 	 * @param {jQuery} $element whose text to copy
- 	 */
-	SELF.prototype.copyToClipboard = function( $element ) {
+	 * @private
+	 * @param {jQuery} $element whose text to copy
+	 */
+	SELF.prototype.copyToClipboard = function ( $element ) {
 		var $temp = $( '<input>' );
 		$( 'body' ).append( $temp );
 		$temp.val( $element.text().trim() ).select();
@@ -350,7 +350,7 @@ wikibase.queryService.ui.resultBrowser.TableResultBrowser = ( function( $, windo
 	 *
 	 * @return {boolean}
 	 */
-	SELF.prototype.isDrawable = function() {
+	SELF.prototype.isDrawable = function () {
 		return true;
 	};
 
@@ -360,7 +360,7 @@ wikibase.queryService.ui.resultBrowser.TableResultBrowser = ( function( $, windo
 	 * @param {Object} data
 	 * @return {boolean} false if there is no revisit needed
 	 */
-	SELF.prototype.visit = function( data ) {
+	SELF.prototype.visit = function ( data ) {
 		return false;
 	};
 

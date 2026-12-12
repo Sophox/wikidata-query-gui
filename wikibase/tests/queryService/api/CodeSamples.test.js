@@ -1,4 +1,4 @@
-( function( $, QUnit, sinon, wb ) {
+( function ( $, QUnit, sinon, wb ) {
 	'use strict';
 
 	QUnit.module( 'wikibase.queryService.api.CodeSamples' );
@@ -20,47 +20,40 @@
 		}
 	];
 
-	$.each( tests, function( index, test ) {
-		QUnit.test( test.name, function( assert ) {
-			if ( navigator.userAgent.indexOf( 'PhantomJS' ) === -1 ) {
-				// cannot load code examples in browser
-				assert.expect( 0 );
-				return;
-			}
+	$.each( tests, function ( index, test ) {
+		QUnit.test( test.name, function ( assert ) {
 			var done = assert.async();
+
+			function handleError( part ) {
+				return function () {
+					assert.ok( false, 'could not load ' + part );
+					done();
+				};
+			}
+
 			$.get(
 				'queryService/api/code-examples/' + test.name + '/query.sparql',
-				function( query ) {
+				function ( query ) {
 					new CodeSamples( test.endpoint, test.root, test.index )
 						.getExamples( query )
-						.then( function( examples ) {
+						.then( function ( examples ) {
 							var promises = [];
-							$.each( examples, function( lang, data ) {
+							$.each( examples, function ( lang, data ) {
 								promises.push( $.get(
 									'queryService/api/code-examples/' + test.name + '/' + lang + '.txt',
-									function( expected ) {
-										assert.strictEqual( data.code, expected );
+									function ( expected ) {
+										assert.strictEqual( data.code, expected, lang );
 									},
 									'text'
 								) );
 							} );
-							$.when.apply( $, promises ).then(
-								done,
-								function( e ) {
-									assert.ok( false, 'could not load expected code' );
-									done();
-								}
-							);
-						} ).fail( function() {
-							assert.ok( false, 'could not load code samples' );
-							done();
-						} );
+							$.when.apply( $, promises )
+								.then( done )
+								.fail( handleError( 'expected code' ) );
+						} ).fail( handleError( 'code samples' ) );
 				},
 				'text'
-			).fail( function() {
-				assert.ok( false, 'could not load query' );
-				done();
-			} );
+			).fail( handleError( 'query' ) );
 		} );
 	} );
 

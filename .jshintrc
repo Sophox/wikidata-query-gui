@@ -1,4 +1,5 @@
 {
+	// When you change this file, then also change the file in wikibase/tests/.jshintrc
 	"camelcase": true,
 	"curly": true,
 	"eqeqeq": true,
@@ -46,6 +47,7 @@
 		"moment": false,
 		"dimple": false,
 		"wellknown": false,
-		"Map": false
+		"Map": false,
+		"MathJax": false
 	}
 }

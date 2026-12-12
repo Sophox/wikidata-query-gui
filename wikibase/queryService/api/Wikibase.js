@@ -1,39 +1,46 @@
-var wikibase = wikibase || {};
+var wikibase = window.wikibase || {};
 wikibase.queryService = wikibase.queryService || {};
 wikibase.queryService.api = wikibase.queryService.api || {};
 
-wikibase.queryService.api.Wikibase = ( function( $ ) {
+wikibase.queryService.api.Wikibase = ( function ( $ ) {
 	'use strict';
 
 	var API_ENDPOINT = 'https://www.wikidata.org/w/api.php';
 	var LANGUAGE = 'en';
 
 	var SEARCH_ENTITES = {
-		action: 'wbsearchentities',
-		format: 'json',
-		limit: 50,
-		continue: 0,
-		language: LANGUAGE,
-		uselang: LANGUAGE
-	},
-	QUERY_LANGUGES = {
-		action: 'query',
-		meta: 'siteinfo',
-		format: 'json',
-		siprop: 'languages'
-	},
-	QUERY_LABELS = {
-		action: 'wbgetentities',
-		props: 'labels',
-		format: 'json',
-		languages: LANGUAGE,
-		languagefallback: '1'
-	},
-	QUERY_DATATYPE = {
-		action: 'wbgetentities',
-		props: 'datatype',
-		format: 'json'
-	};
+			action: 'wbsearchentities',
+			format: 'json',
+			limit: 50,
+			continue: 0,
+			language: LANGUAGE,
+			uselang: LANGUAGE
+		},
+		QUERY_LANGUGES = {
+			action: 'query',
+			meta: 'siteinfo',
+			format: 'json',
+			siprop: 'languages'
+		},
+		QUERY_ENTITIES_DATA = {
+			action: 'wbgetentities',
+			props: 'labels|descriptions',
+			format: 'json',
+			languages: LANGUAGE,
+			languagefallback: '1'
+		},
+		QUERY_LABELS = {
+			action: 'wbgetentities',
+			props: 'labels',
+			format: 'json',
+			languages: LANGUAGE,
+			languagefallback: '1'
+		},
+		QUERY_DATATYPE = {
+			action: 'wbgetentities',
+			props: 'datatype',
+			format: 'json'
+		};
 
 	/**
 	 * API for the Wikibase API
@@ -55,7 +62,15 @@ wikibase.queryService.api.Wikibase = ( function( $ ) {
 		if ( defaultLanguage ) {
 			this._language = defaultLanguage;
 		}
+
+		this._entitiesDataCache = wikibase.queryService.api.EntityInLanguageCache();
 	}
+
+	/**
+	 * @property {wikibase.queryService.api.EntityInLanguageCache}
+	 * @private
+	 */
+	SELF.prototype._entitiesDataCache = null;
 
 	/**
 	 * @property {string}
@@ -78,7 +93,7 @@ wikibase.queryService.api.Wikibase = ( function( $ ) {
 	 *
 	 * @return {jQuery.Promise}
 	 */
-	SELF.prototype.searchEntities = function( term, type, language ) {
+	SELF.prototype.searchEntities = function ( term, type, language ) {
 		var query = SEARCH_ENTITES;
 		query.search = term;
 
@@ -97,11 +112,50 @@ wikibase.queryService.api.Wikibase = ( function( $ ) {
 	};
 
 	/**
+	 * Get some data of entities with using wbgetentities
+	 *
+	 * @param {string[]} ids ids to search for
+	 * @param {string} language of search string default:en
+	 *
+	 * @return {jQuery.Promise<Map>} Map with id as key and the api response as value
+	 */
+	SELF.prototype.getEntitiesData = function ( ids, language ) {
+		var self = this;
+		var lang = language || this._language;
+		var uncachedIds = ids.filter( function ( id ) {
+			return !self._entitiesDataCache.hasKeyInLanguage( id, lang );
+		} );
+		var deferred = $.Deferred();
+
+		if ( uncachedIds.length !== 0 ) {
+			var query = QUERY_ENTITIES_DATA;
+			query.ids = uncachedIds.join( '|' );
+			query.languages = lang;
+
+			this._query( query ).then(
+				function ( data ) {
+					if ( data.entities ) {
+						Object.keys( data.entities ).forEach( function ( id ) {
+							self._entitiesDataCache.setKeyInLanguage( id, lang, data.entities[id] );
+						} );
+						deferred.resolve( self._entitiesDataCache.getDataForKeysInLanguage( ids, lang ) );
+					} else {
+						deferred.reject();
+					}
+				}
+			).catch( deferred.reject );
+			return deferred.promise();
+		}
+
+		return deferred.resolve( this._entitiesDataCache.getDataForKeysInLanguage( ids, lang ) );
+	};
+
+	/**
 	 * List of supported languages
 	 *
 	 * @return {jQuery.Promise}
 	 */
-	SELF.prototype.getLanguages = function() {
+	SELF.prototype.getLanguages = function () {
 		return this._query( QUERY_LANGUGES );
 	};
 
@@ -111,7 +165,7 @@ wikibase.queryService.api.Wikibase = ( function( $ ) {
 	 * @param {string|string[]} ids entity IDs
 	 * @return {jQuery.Promise}
 	 */
-	SELF.prototype.getLabels = function( ids ) {
+	SELF.prototype.getLabels = function ( ids ) {
 
 		if ( typeof ids === 'string' ) {
 			ids = [ ids ];
@@ -120,7 +174,7 @@ wikibase.queryService.api.Wikibase = ( function( $ ) {
 		var query = QUERY_LABELS;
 		query.ids = ids.join( '|' );
 
-		if ( this._language  ) {
+		if ( this._language ) {
 			query.languages = this._language;
 		}
 
@@ -133,13 +187,13 @@ wikibase.queryService.api.Wikibase = ( function( $ ) {
 	 * @param {string} id property ID
 	 * @return {jQuery.Promise}
 	 */
-	SELF.prototype.getDataType = function( id ) {
+	SELF.prototype.getDataType = function ( id ) {
 		var query = QUERY_DATATYPE,
 			deferred = $.Deferred();
 
 		query.ids = id;
 
-		this._query( query ).done( function( data ) {
+		this._query( query ).done( function ( data ) {
 			if ( data.entities && data.entities[id] && data.entities[id].datatype ) {
 				deferred.resolve( data.entities[id].datatype );
 			}
@@ -153,10 +207,9 @@ wikibase.queryService.api.Wikibase = ( function( $ ) {
 	/**
 	 * @private
 	 */
-	SELF.prototype._query = function( query ) {
+	SELF.prototype._query = function ( query ) {
 		return $.ajax( {
-			url: this._endpoint + '?' + jQuery.param( query ),
-			dataType: 'jsonp'
+			url: this._endpoint + '?origin=*&' + jQuery.param( query )
 		} );
 	};
 
@@ -165,7 +218,7 @@ wikibase.queryService.api.Wikibase = ( function( $ ) {
 	 *
 	 * @param {string} language of search string default:en
 	 */
-	SELF.prototype.setLanguage = function( language ) {
+	SELF.prototype.setLanguage = function ( language ) {
 		this._language = language;
 	};
 
@@ -173,66 +226,69 @@ wikibase.queryService.api.Wikibase = ( function( $ ) {
 
 }( jQuery ) );
 
+// Sophox: labels for OpenStreetMap identifiers (osmnode:, osmt:, osmm:, ...), which the OSM wiki's
+// Wikibase doesn't know. Real entity IDs (Q123, P12) are still looked up on the wiki.
+( function ( $, SELF ) {
+	'use strict';
 
+	var KNOWN_LABELS = {
+		'osmm:type': 'object type',
+		'osmm:version': 'object version',
+		'osmm:loc': 'center point',
+		'osmm:user': 'last edited by',
+		'osmm:isClosed': 'is way an area or a line',
+		'osmm:has': 'relation member',
+		'osmm:changeset': 'changeset id'
+	};
 
+	function getOsmLabel( id ) {
+		if ( Object.prototype.hasOwnProperty.call( KNOWN_LABELS, id ) ) {
+			return KNOWN_LABELS[id];
+		}
+		var match = /^(osmt|osmway|osmnode|osmrel):(.*)$/.exec( id );
+		if ( !match ) {
+			return '';
+		}
+		switch ( match[1] ) {
+			case 'osmt':
+				return match[2] + ' tag';
+			case 'osmway':
+				return 'way #' + match[2];
+			case 'osmnode':
+				return 'node #' + match[2];
+			default:
+				return 'relation #' + match[2];
+		}
+	}
 
-// Override default class with OSM+Wikidata custom one
-wikibase.queryService.api.Wikibase = ( function () {
-  "use strict";
+	var originalGetLabels = SELF.prototype.getLabels;
 
-  // $HACK$: the parent class hasn't been overridden yet, store it for the future use
-  const SuperClass = wikibase.queryService.api.Wikibase;
+	/**
+	 * @param {string|string[]} ids entity IDs
+	 * @return {jQuery.Promise}
+	 */
+	SELF.prototype.getLabels = function ( ids ) {
+		if ( typeof ids === 'string' ) {
+			ids = [ ids ];
+		}
 
-  const knownLabels = {
-    'osmm:type': 'object type',
-    'osmm:version': 'object version',
-    'osmm:loc': 'center point',
-    'osmm:user': 'last edited by',
-    'osmm:isClosed': 'is way an area or a line',
-    'osmm:has': 'relation member',
-    'osmm:changeset': 'changeset id',
+		var osmEntities = {},
+			wikibaseIds = ids.filter( function ( id ) {
+				var isWikibaseId = /^[PQ][0-9]+$/.test( id );
+				if ( !isWikibaseId ) {
+					osmEntities[id] = { labels: { en: { value: getOsmLabel( id ) } } };
+				}
+				return isWikibaseId;
+			} );
 
-    'osmmeta:type': 'object type',
-    'osmmeta:version': 'object version',
-    'osmmeta:loc': 'center point',
-    'osmmeta:user': 'last edited by',
-    'osmmeta:isClosed': 'is way an area or a line',
-    'osmmeta:has': 'relation member',
-    'osmmeta:changeset': 'changeset id',
+		var result = wikibaseIds.length > 0 ?
+			originalGetLabels.call( this, wikibaseIds ) :
+			$.Deferred().resolve( { entities: {} } ).promise();
 
-    'pageviews:': 'page views',
-  };
+		return result.then( function ( data ) {
+			var entities = $.extend( {}, data && data.entities, osmEntities );
+			return $.extend( {}, data, { entities: entities } );
+		} );
+	};
 
-  return class extends SuperClass {
-
-    async getLabels( ids ) {
-
-      if ( typeof ids === 'string' ) {
-        ids = [ ids ];
-      }
-
-      const osmTags = {};
-      ids = ids.filter( id => {
-        const isWikidataTag = /^[PQ][0-9]+$/.test(id);
-        if (!isWikidataTag) {
-          const label = knownLabels[id] ||
-            (id.startsWith('osmt:') && id.slice('osmt:'.length) + ' tag') ||
-            (id.startsWith('osmtag:') && id.slice('osmtag:'.length) + ' tag') ||
-            (id.startsWith('osmway:') && 'way #' + id.slice('osmway:'.length)) ||
-            (id.startsWith('osmnode:') && 'node #' + id.slice('osmnode:'.length)) ||
-            (id.startsWith('osmrel:') && 'relation #' + id.slice('osmrel:'.length)) ||
-            '';
-          osmTags[id] = {
-            labels: {en: {value: label}}
-          };
-        }
-        return isWikidataTag;
-      } );
-
-      const result = ids.length > 0 ? await SuperClass.prototype.getLabels.call( this, ids ) : {entities: {}};
-      Object.assign(result.entities, osmTags);
-      return result;
-    }
-  };
-
-}() );
+}( jQuery, wikibase.queryService.api.Wikibase ) );

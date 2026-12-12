@@ -1,14 +1,15 @@
 {
 	"@metadata": {
 		"authors": [
-			"MaGa",
+			"Bugoslav",
 			"Ex13",
-			"Ivi104"
+			"Ivi104",
+			"MaGa",
+			"Ponor"
 		]
 	},
 	"wdqs-app-button-examples": "Primjeri",
 	"wdqs-app-button-prefixes": "Prefiksi",
-	"wdqs-app-button-tools": "Alati",
 	"wdqs-app-button-help": "Pomoć",
 	"wdqs-app-button-run": "Pokreni",
 	"wdqs-app-button-run-title": "Izvršavanje upita (<CTRL> + <ENTER>)",
@@ -23,6 +24,7 @@
 	"wdqs-app-help-examples": "Primjeri upita",
 	"wdqs-app-help-datamodel": "RDF model podataka",
 	"wdqs-app-help-prefixes": "Popis prefiksa",
+	"wdqs-app-logout": "Odjavi se",
 	"wdqs-app-footer-help": "Pritisnite <i>[CTRL-SPACE]</i> za uporabu auto-dopuna.",
 	"wdqs-app-result-shorturl": "Kratki link na rezultate",
 	"wdqs-app-result-shorturl-title": "Kratki link na ovaj rezultat",
@@ -45,7 +47,7 @@
 	"wdqs-action-error-display": "Nije moguće prikazati rezultat",
 	"wdqs-action-timeout": "Dosegnuto je vremensko ograničenje za upit",
 	"wdqs-action-malformed-query": "Upit je unesen u pogrešnom formatu",
-	"wdqs-action-server-error": "Pogrješka servera",
-	"wdqs-action-unknow-error": "Nepoznata pogrješka",
+	"wdqs-action-server-error": "Pogreška servera",
+	"wdqs-action-unknow-error": "Nepoznata pogreška",
 	"wdqs-result-map-layers-all": "Svi slojevi"
 }

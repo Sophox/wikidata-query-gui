@@ -1,41 +1,29 @@
-//https://github.com/BorderCloud/SPARQL-JAVA
-import com.bordercloud.sparql.Endpoint;
-import java.util.ArrayList;
-import java.util.HashMap;
+// https://github.com/eclipse/rdf4j
+import org.eclipse.rdf4j.query.resultio.sparqljson.SPARQLResultsJSONWriter;
+import org.eclipse.rdf4j.repository.RepositoryException;
+import org.eclipse.rdf4j.repository.sparql.SPARQLRepository;
+import java.util.Collections;
 
-public class Main {
+/**
+ * Wikidata RDF4J SPARQL example
+ */
+public class App
+{
+    public static void main( String[] args )
+    {
+        String sparqlEndpoint = "";
+        SPARQLRepository repo = new SPARQLRepository(sparqlEndpoint);
 
-    public static void main(String[] args) {
-        try {
-            Endpoint sp = new Endpoint("", false);
+        String userAgent = "Wikidata RDF4J Java Example/0.1 (https://query.wikidata.org/)";
+        repo.setAdditionalHttpHeaders( Collections.singletonMap("User-Agent", userAgent ) );
 
-            String querySelect = "";
+        String querySelect = "";
 
-            HashMap rs = sp.query(querySelect);
-            printResult(rs,30);
-
-        }catch(EndpointException eex) {
-            System.out.println(eex);
-            eex.printStackTrace();
+        try{
+            repo.getConnection().prepareTupleQuery(querySelect).evaluate(new SPARQLResultsJSONWriter(System.out));
+        } catch ( Exception exception ) {
+            exception.printStackTrace();
         }
-    }
 
-    public static void printResult(HashMap rs , int size) {
-
-      for (String variable : (ArrayList) rs.get("result").get("variables")) {
-        System.out.print(String.format("%-"+size+"."+size+"s", variable ) + " | ");
-      }
-      System.out.print("\n");
-      for (HashMap value : (ArrayList>) rs.get("result").get("rows")) {
-        //System.out.print(value);
-        /* for (String key : value.keySet()) {
-         System.out.println(value.get(key));
-         }*/
-        for (String variable : (ArrayList) rs.get("result").get("variables")) {
-          //System.out.println(value.get(variable));
-          System.out.print(String.format("%-"+size+"."+size+"s", value.get(variable)) + " | ");
-        }
-        System.out.print("\n");
-      }
     }
 }

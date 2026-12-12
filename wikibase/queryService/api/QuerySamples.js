@@ -1,4 +1,4 @@
-var wikibase = wikibase || {};
+var wikibase = window.wikibase || {};
 wikibase.queryService = wikibase.queryService || {};
 wikibase.queryService.api = wikibase.queryService.api || {};
 
@@ -15,12 +15,16 @@ wikibase.queryService.api.QuerySamples = ( function ( $ ) {
 	 * @author Jonas Kress
 	 * @constructor
 	 */
-	function SELF( language ) {
+	function SELF( language, settings ) {
 		this._language = language;
-		this._apiServer = 'https://www.wikidata.org/';
-		this._apiEndpoint = this._apiServer + 'api/rest_v1/page/html/';
-		this._pageTitle = 'Wikidata:SPARQL_query_service/queries/examples';
-		this._pageUrl = this._apiServer + 'wiki/' + this._pageTitle;
+
+		if ( !settings ) {
+			throw new Error( 'Invalid method call: query sample settings are missing!' );
+		}
+		this._apiServer = settings.server;
+		this._apiUrl = this._apiServer + settings.apiPath;
+		this._pageTitle = settings.pageTitle;
+		this._pageUrl = this._apiServer + settings.pagePathElement + 'Special:MyLanguage/' + this._pageTitle;
 	}
 
 	/**
@@ -35,17 +39,56 @@ wikibase.queryService.api.QuerySamples = ( function ( $ ) {
 	SELF.prototype.getExamples = function () {
 		var self = this;
 
-		return $.ajax( {
-			url: self._apiEndpoint + encodeURIComponent( self._pageTitle + '/' + self._language ) + '?redirect=false',
-			dataType: 'html'
-		} ).catch( function() {
+		return self._parsePage(
+			self._pageTitle + '/' + self._language
+		).catch( function () {
 			// retry without language
-			return $.ajax( {
-				url: self._apiEndpoint + encodeURIComponent( self._pageTitle ) + '?redirect=false',
-				dataType: 'html'
-			} );
-		} ).then( function ( data ) {
-			return self._parseHTML( data );
+			return self._parsePage( self._pageTitle );
+		} ).then( function ( response ) {
+			return self._parseHTML( response.parse.text );
+		} );
+	};
+
+	/**
+	 * Parse the contents of a page using the API.
+	 *
+	 * @param {string} title page title
+	 * @return {jQuery.Promise}
+	 */
+	SELF.prototype._parsePage = function ( title ) {
+		return this._apiGet( {
+			action: 'parse',
+			page: title,
+			redirects: '1',
+			prop: 'text',
+			wrapoutputclass: '',
+			disableeditsection: '1',
+			smaxage: '600',
+			maxage: '600',
+			disabletoc: '1'
+			// DO NOT SET any of the following, as they unshare parser cache
+			// (compare ApiParse::makeParserOptions): disablelimitreport/disablepp,
+			// (section)preview, disabletidy, and wrapoutputclass != ''.
+		} );
+	};
+
+	/**
+	 * Make an anonymous GET request to the API,
+	 * using version 2 of the JSON response format.
+	 *
+	 * @param {Object} params request parameters
+	 * @return {jQuery.Promise}
+	 */
+	SELF.prototype._apiGet = function ( params ) {
+		return $.getJSON( this._apiUrl, $.extend( {}, params, {
+			format: 'json',
+			formatversion: 2,
+			origin: '*'
+		} ) ).then( function ( response ) {
+			if ( 'error' in response ) {
+				throw response.error;
+			}
+			return response;
 		} );
 	};
 
@@ -54,14 +97,14 @@ wikibase.queryService.api.QuerySamples = ( function ( $ ) {
 	 *
 	 * @param {Element} element Header element
 	 * @return {null|Element} Header element
-     * @private
-     */
+	 * @private
+	 */
 	SELF.prototype._findPrevHeader = function ( element ) {
-		var tag = element.prop( 'tagName' );
+		var tag = element.children( ':first' ).prop( 'tagName' );
 		if ( tag[0] !== 'H' && tag[0] !== 'h' ) {
 			return null;
 		}
-		return this._findPrev( element, 'h' + ( tag.substr( 1 ) - 1 ) );
+		return this._findPrev( element, '.mw-heading' + ( tag.substr( 1 ) - 1 ) );
 	};
 
 	/**
@@ -70,8 +113,8 @@ wikibase.queryService.api.QuerySamples = ( function ( $ ) {
 	 * @param {Element} element
 	 * @param {string} selector
 	 * @return {Element}
-     * @private
-     */
+	 * @private
+	 */
 	SELF.prototype._findPrev = function ( element, selector ) {
 		var prev = element.prev().filter( selector );
 		if ( prev.length > 0 ) {
@@ -81,62 +124,44 @@ wikibase.queryService.api.QuerySamples = ( function ( $ ) {
 		if ( prev.length > 0 ) {
 			return prev;
 		}
-		prev = element.parent().prev().filter( selector );
-		return prev;
+
+		prev = element.parent();
+		if ( prev.length === 0 ) {
+			return prev;
+		}
+		return this._findPrev( prev, selector );
 	};
 
 	SELF.prototype._extractTagsFromSPARQL = function ( sparql ) {
-		var tags = sparql.match( /\b[QP]\d+\b/g );
+		var tags = sparql.match( /\b[QP]\d+\b/g ) || [];
 
-		if ( !tags ) {
-			return [];
-		}
-
-		return tags;
+		// Sophox: also OSM keys and metadata predicates (osmt:name, osmm:loc), labeled by api.Wikibase
+		return tags.concat( sparql.match( /\bosm[mt]:[-_A-Za-z0-9]+/g ) || [] );
 	};
 
 	SELF.prototype._parseHTML = function ( html ) {
-		var div = document.createElement( 'div' ),
+		// Sophox: parse in an inert document so the wiki page's relative <img> URLs aren't requested from our own host
+		var div = document.implementation.createHTMLDocument( '' ).createElement( 'div' ),
 			self = this;
 		div.innerHTML = html;
 		// Find all SPARQL Templates
-		var examples = $( div ).find( '[data-mw]' ).map( function() {
-			var $this = $( this ),
-				dataMW = $this.attr( 'data-mw' );
-			if ( !dataMW ) {
-				return;
-			}
+		var examples = $( div ).find( '.mw-highlight' ).map( function () {
+			var $this = $( this );
 
-			var data = JSON.parse( dataMW ),
-				templateHref,
-				query;
+			$this.find( '.lineno' ).remove();
 
-			if ( data.parts && data.parts[0].template ) {
-				templateHref = data.parts[0].template.target.href;
-				if ( templateHref === './Template:Sophox' || templateHref === './Template:SPARQL' || templateHref === './Template:SPARQL2' ) {
-					// SPARQL/SPARQL2 template
-					query = data.parts[0].template.params.query.wt;
-				} else {
-					return null;
-				}
-			} else {
-				return null;
-			}
-			// Fix {{!}} hack
-			query = query.replace( /\{\{!}}/g, '|' );
-
+			var query = $this.text().trim();
 			// Find preceding title element
-			var titleEl = self._findPrev( $this, 'h2,h3,h4,h5,h6,h7' );
+			var titleEl = self._findPrev( $this, '.mw-heading2,.mw-heading3,.mw-heading4,.mw-heading5,.mw-heading6,.mw-heading7' );
 			if ( !titleEl || !titleEl.length ) {
 				return null;
 			}
-			var title = titleEl.text().trim();
-
+			var title = titleEl.children( ':first' ).text().trim();
 			return {
-				title:    title,
-				query:    query,
-				href:     self._pageUrl + '#' + encodeURIComponent( title.replace( / /g, '_' ) ).replace( /%/g, '.' ),
-				tags:     self._extractTagsFromSPARQL( query ),
+				title: title,
+				query: query,
+				href: self._pageUrl + '#' + encodeURIComponent( title.replace( / /g, '_' ) ).replace( /%/g, '.' ),
+				tags: self._extractTagsFromSPARQL( query ),
 				category: self._findPrevHeader( titleEl ).text().trim()
 			};
 		} ).get();
@@ -149,7 +174,7 @@ wikibase.queryService.api.QuerySamples = ( function ( $ ) {
 	 *
 	 * @param {string} language
 	 */
-	SELF.prototype.setLanguage = function( language ) {
+	SELF.prototype.setLanguage = function ( language ) {
 		this._language = language;
 	};
 
@@ -158,46 +183,19 @@ wikibase.queryService.api.QuerySamples = ( function ( $ ) {
 	 *
 	 * @return {string} language
 	 */
-	SELF.prototype.getLanguage = function() {
+	SELF.prototype.getLanguage = function () {
 		return this._language;
 	};
+
+	/**
+	 * Get the URL of the page where query examples are defined.
+	 *
+	 * @return {string} URL
+	 */
+	SELF.prototype.getExamplesPageUrl = function () {
+		return this._pageUrl;
+	};
+
 	return SELF;
-
-}( jQuery ) );
-
-
-
-
-// Override default class with OSM+Wikidata custom one
-wikibase.queryService.api.QuerySamples = ( function ( $ ) {
-  "use strict";
-
-// $HACK$: the parent class hasn't been overridden yet, store it for the future use
-const SuperClass = wikibase.queryService.api.QuerySamples;
-
-return class extends SuperClass {
-
-  constructor(lang) {
-    super(lang);
-    this._apiServer = 'https://wiki.openstreetmap.org/';
-    this._apiEndpoint = this._apiServer + 'w/api.php';
-    this._pageTitle = encodeURIComponent('Sophox/Example_queries/Raw');
-    this._pageUrl = this._apiServer + 'wiki/' + this._pageTitle;
-  }
-
-  async getExamples() {
-    const data = await $.ajax({
-      url: `${this._apiEndpoint}?action=visualeditor&format=json&paction=parse&page=${this._pageTitle}&uselang=${this._language || 'en'}`,
-      dataType: 'jsonp'
-    });
-    if (!data.visualeditor || !data.visualeditor.content) throw new Error(data);
-    return this._parseHTML(data.visualeditor.content);
-  }
-
-  _extractTagsFromSPARQL( sparql ) {
-    const wdTags = SuperClass.prototype._extractTagsFromSPARQL.call( this, sparql );
-    return wdTags.concat( sparql.replace( /\n/g, '' ).match( /osm(m|t|meta|tag|way|node|rel):[-_A-Za-z0-9]+/g ) || [] );
-  }
-};
 
 }( jQuery ) );
