@@ -187,6 +187,18 @@ export const FormatterHelper = ( function ( $, moment ) {
 					if ( this.isEntityUri( value ) ) {
 						$html.prepend( this.createExploreButton( value ), ' ' );
 					}
+
+					// Sophox: link OSM objects to the iD editor
+					const osmObject = /^https:\/\/www\.openstreetmap\.org\/(node|way|relation)\/([0-9]+)$/.exec( value );
+					if ( osmObject ) {
+						$html.append( ' ', $( '<a>' ).attr( {
+							title: 'Edit this OSM object in iD',
+							href: 'https://www.openstreetmap.org/edit?editor=id&' + osmObject[1] + '=' + osmObject[2],
+							target: '_blank',
+							rel: 'noopener',
+							class: 'label label-default'
+						} ).text( 'edit' ) );
+					}
 				}
 				break;
 			case DATATYPE_DATETIME:

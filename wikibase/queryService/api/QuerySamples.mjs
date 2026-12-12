@@ -128,11 +128,16 @@ export const QuerySamples = ( function ( $ ) {
 	};
 
 	SELF.prototype._extractTagsFromSPARQL = function ( sparql ) {
-		return sparql.match( /\b[QP]\d+\b/g ) || [];
+		const tags = sparql.match( /\b[QP]\d+\b/g ) || [];
+
+		// Sophox: also OSM keys and metadata predicates (osmt:name, osmm:loc), labeled by api.Wikibase
+		return tags.concat( sparql.match( /\bosm[mt]:[-_A-Za-z0-9]+/g ) || [] );
 	};
 
 	SELF.prototype._parseHTML = function ( html ) {
-		const div = document.createElement( 'div' );
+		// Sophox: parse in an inert document so the wiki page's <img> URLs are not requested
+		// (relative ones would hit our own host, and the Content Security Policy blocks the others)
+		const div = document.implementation.createHTMLDocument( '' ).createElement( 'div' );
 		const self = this;
 		div.innerHTML = html;
 		// Find all SPARQL Templates
@@ -148,12 +153,14 @@ export const QuerySamples = ( function ( $ ) {
 				return null;
 			}
 			const title = titleEl.children( ':first' ).text().trim();
+			// Sophox: the category is the heading itself, not the edit links next to it; no category for top-level headings
+			const categoryEl = self._findPrevHeader( titleEl );
 			return {
 				title,
 				query,
 				href: self._pageUrl + '#' + encodeURIComponent( title.replace( / /g, '_' ) ).replace( /%/g, '.' ),
 				tags: self._extractTagsFromSPARQL( query ),
-				category: self._findPrevHeader( titleEl ).text().trim()
+				category: categoryEl ? categoryEl.children( ':first' ).text().trim() : ''
 			};
 		} ).get();
 		// group by category

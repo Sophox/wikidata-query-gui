@@ -246,7 +246,9 @@ export const QueryExampleDialog = ( function ( $ ) {
 			.getLabels( tagCloud.map( ( v ) => v.id ) )
 			.then( function ( data ) {
 				for ( const tag of tagCloud ) {
-					tag.label = _.compact( data.entities[tag.id].labels )[0].value;
+					// Sophox: IDs that the wiki doesn't know (e.g. Wikidata Q-IDs in OSM queries) have no labels
+					const label = data.entities[tag.id] && _.compact( data.entities[tag.id].labels )[0];
+					tag.label = label ? label.value : tag.id;
 				}
 				return tagCloud;
 			} );

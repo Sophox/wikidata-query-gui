@@ -6,6 +6,40 @@ export const Wikibase = ( function ( $ ) {
 	const API_ENDPOINT = 'https://www.wikidata.org/w/api.php';
 	const LANGUAGE = 'en';
 
+	const OSM_KNOWN_LABELS = {
+		'osmm:type': 'object type',
+		'osmm:version': 'object version',
+		'osmm:loc': 'center point',
+		'osmm:user': 'last edited by',
+		'osmm:isClosed': 'is way an area or a line',
+		'osmm:has': 'relation member',
+		'osmm:changeset': 'changeset id'
+	};
+
+	/**
+	 * @param {string} id prefixed OSM identifier, e.g. osmt:name
+	 * @return {string} label, empty if the identifier is not an OSM one
+	 */
+	function getOsmLabel( id ) {
+		if ( Object.prototype.hasOwnProperty.call( OSM_KNOWN_LABELS, id ) ) {
+			return OSM_KNOWN_LABELS[id];
+		}
+		const match = /^(osmt|osmway|osmnode|osmrel):(.*)$/.exec( id );
+		if ( !match ) {
+			return '';
+		}
+		switch ( match[1] ) {
+			case 'osmt':
+				return match[2] + ' tag';
+			case 'osmway':
+				return 'way #' + match[2];
+			case 'osmnode':
+				return 'node #' + match[2];
+			default:
+				return 'relation #' + match[2];
+		}
+	}
+
 	const SEARCH_ENTITES = {
 		action: 'wbsearchentities',
 		format: 'json',
@@ -166,14 +200,35 @@ export const Wikibase = ( function ( $ ) {
 			ids = [ ids ];
 		}
 
-		const query = QUERY_LABELS;
-		query.ids = ids.join( '|' );
+		// Sophox: OpenStreetMap identifiers (osmnode:, osmt:, osmm:, ...) are not known to the OSM wiki's
+		// Wikibase and are labeled locally. Real entity IDs (Q123, P12) are still looked up on the wiki.
+		const osmEntities = {};
+		const wikibaseIds = ids.filter( function ( id ) {
+			const isWikibaseId = /^[PQ][0-9]+$/.test( id );
+			if ( !isWikibaseId ) {
+				osmEntities[id] = { labels: { en: { value: getOsmLabel( id ) } } };
+			}
+			return isWikibaseId;
+		} );
 
-		if ( this._language ) {
-			query.languages = this._language;
+		let result;
+		if ( wikibaseIds.length > 0 ) {
+			const query = QUERY_LABELS;
+			query.ids = wikibaseIds.join( '|' );
+
+			if ( this._language ) {
+				query.languages = this._language;
+			}
+
+			result = this._query( query );
+		} else {
+			result = $.Deferred().resolve( { entities: {} } ).promise();
 		}
 
-		return this._query( query );
+		return result.then( function ( data ) {
+			const entities = $.extend( {}, data && data.entities, osmEntities );
+			return $.extend( {}, data, { entities } );
+		} );
 	};
 
 	/**

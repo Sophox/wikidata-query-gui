@@ -1,4 +1,5 @@
 import { App } from '../../../queryService/ui/App.mjs';
+import { RdfNamespaces } from '../../../queryService/RdfNamespaces.mjs';
 
 ( function ( $, QUnit, sinon, download ) {
 	'use strict';
@@ -74,9 +75,16 @@ import { App } from '../../../queryService/ui/App.mjs';
 			.addClass( 'namespace-shortcuts' )
 			.appendTo( 'body' );
 
+		// Derived from the configured namespaces, so that adding a namespace category (e.g. Sophox's OSM ones) does not break this test
+		const expectedCounts = ( isBlazegraphCompatible ) => {
+			const categories = Object.keys( RdfNamespaces.NAMESPACE_SHORTCUTS )
+				.filter( ( category ) => isBlazegraphCompatible || category !== 'Blazegraph' );
+			const options = categories.reduce( ( sum, category ) => sum + 1 + Object.keys( RdfNamespaces.NAMESPACE_SHORTCUTS[category] ).length, 0 );
+			return [ isBlazegraphCompatible, categories.length, options ];
+		};
 		const testCases = [
-			[ true, 4, 40 ],
-			[ false, 3, 35 ]
+			expectedCounts( true ),
+			expectedCounts( false )
 		];
 		for ( const [ isBlazegraphCompatible, expectedSelects, expectedOptions ] of testCases ) {
 			$container.empty();
