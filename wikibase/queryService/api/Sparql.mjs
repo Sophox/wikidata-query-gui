@@ -411,6 +411,19 @@ export const Sparql = ( function ( $ ) {
 			};
 		}
 
+		// the proxy may also pass QLever's own error body through: `{ exception, query, metadata }`
+		if ( response && typeof response.exception === 'string' ) {
+			const { message, debug, token } = unwrapQleverError( body );
+			let code = fallbackErrorCode( request.status );
+			if ( request.status === 400 ) {
+				code = ERROR_CODES.MALFORMED;
+			} else if ( request.status === 429 ) {
+				// QLever answers a timeout with 429
+				code = ERROR_CODES.TIMEOUT;
+			}
+			return { code, message, debug, token };
+		}
+
 		// for errors the proxy does not map, it falls back to the Quarkus body
 		// `{ details, stack }`, where `details` is an error id, the key to the proxy log
 		// TODO: remove once the proxy always sends its own envelope T433841

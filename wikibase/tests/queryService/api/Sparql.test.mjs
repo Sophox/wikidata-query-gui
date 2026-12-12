@@ -141,6 +141,30 @@ import { Sparql } from '../../../queryService/api/Sparql.mjs';
 			assert.strictEqual( error.debug, message );
 		} );
 
+		QUnit.test( 'unwraps QLever\'s own error body, as Sophox\'s proxy passes it through', ( assert ) => {
+			const exception = 'Invalid SPARQL query: Prefix foo was not registered using a PREFIX declaration';
+			const query = 'SELECT ?x WHERE {\n  ?x foo:bar ?y\n}';
+			const body = {
+				exception,
+				metadata: { line: 2, positionInLine: 5, startIndex: 23, stopIndex: 29 },
+				query,
+				status: 'ERROR'
+			};
+
+			const malformed = parseError( 'qlever', qleverRequest( 400, body ) );
+			assert.strictEqual( malformed.code, ERROR_CODES.MALFORMED );
+			assert.strictEqual( malformed.message, exception );
+			assert.deepEqual( malformed.token, { text: 'foo:bar', index: 0, count: 1 } );
+			assert.ok( malformed.debug.includes( query ) );
+
+			const timeout = parseError( 'qlever', qleverRequest( 429, { exception: 'Query timed out', status: 'ERROR' } ) );
+			assert.strictEqual( timeout.code, ERROR_CODES.TIMEOUT );
+			assert.strictEqual( timeout.message, 'Query timed out' );
+
+			const server = parseError( 'qlever', qleverRequest( 500, { exception: 'Boom' } ) );
+			assert.strictEqual( server.code, ERROR_CODES.SERVER );
+		} );
+
 		QUnit.test( 'unwraps a backend error relayed inside the proxy message', ( assert ) => {
 			const backendMessage = 'Invalid SPARQL query: Prefix foo was not registered using a PREFIX declaration';
 			// Jena re-serialises the query, so what QLever parsed is never what the user typed.
