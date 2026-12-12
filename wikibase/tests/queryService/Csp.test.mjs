@@ -1,14 +1,14 @@
 ( function ( $, QUnit ) {
 	'use strict';
 
-	QUnit.module( 'Content Security Policy (production/service-vhost.conf)' );
+	QUnit.module( 'Content Security Policy (production/nginx.conf)' );
 
 	/**
 	 * @return {Promise<Object.<string,string[]>>} directive name => sources
 	 */
 	async function getPolicy() {
-		const conf = await ( await fetch( '../../production/service-vhost.conf' ) ).text();
-		const header = /Header always set Content-Security-Policy "([^"]+)"/.exec( conf );
+		const conf = await ( await fetch( '../../production/nginx.conf' ) ).text();
+		const header = /default "(default-src [^"]+)"/.exec( conf );
 		const policy = {};
 		for ( const directive of header[1].split( ';' ) ) {
 			const [ name, ...sources ] = directive.trim().split( /\s+/ );
@@ -33,10 +33,26 @@
 		assert.ok( policy['connect-src'].includes( '\'self\'' ), '/sparql is same origin' );
 	} );
 
-	QUnit.test( 'allows the map tiles', async ( assert ) => {
+	QUnit.test( 'allows the map tiles and the URL shortener frame', async ( assert ) => {
 		const policy = await getPolicy();
 		assert.ok( policy['img-src'].includes( 'https://tile.openstreetmap.org' ) );
-		assert.ok( policy['img-src'].includes( 'https://maps.wikimedia.org' ) );
+		assert.ok( policy['frame-src'].includes( 'https://tinyurl.com' ) );
+	} );
+
+	QUnit.test( 'only the embeddable page may be framed by other sites', async ( assert ) => {
+		const policy = await getPolicy();
+		assert.deepEqual( policy['frame-ancestors'], [ '$sophox_frame_ancestors' ] );
+		const conf = await ( await fetch( '../../production/nginx.conf' ) ).text();
+		assert.ok( /default "'self'";\s+\/embed\.html "\*";/.test( conf ) );
+	} );
+
+	QUnit.test( 'every location sends the policy', async ( assert ) => {
+		const conf = await ( await fetch( '../../production/nginx.conf' ) ).text();
+		const locations = conf.split( /^\s+location /m ).slice( 1 );
+		assert.ok( locations.length >= 3 );
+		for ( const location of locations ) {
+			assert.ok( location.includes( 'add_header Content-Security-Policy $sophox_csp always;' ), location.split( '\n' )[0] );
+		}
 	} );
 
 	QUnit.test( 'has nothing Wikidata specific', async ( assert ) => {

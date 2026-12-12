@@ -43,9 +43,12 @@ Empty values, falsy values and undefined banner keys will result in the banner n
 
 ## Content Security Policy
 
-The GUI ships an enforcing `Content-Security-Policy` header from Apache via `production/service-vhost.conf`;
-violations are blocked. The policy lists what Sophox needs and nothing from Wikidata or Wikimedia that it does not call.
-Any other web server in front of the built GUI must send the same header.
+The built site is served by nginx via `production/nginx.conf` (a `server` block, copied to `/etc/nginx/conf.d/default.conf` of
+`nginxinc/nginx-unprivileged` by `docker/gui.Dockerfile` in the Sophox repository). It sends an enforcing `Content-Security-Policy`
+header from every location; violations are blocked. The same file serves `.mjs` as `text/javascript` (nginx's mime.types lacks it)
+and allows framing only for `/embed.html` (`frame-ancestors *`, `'self'` elsewhere).
+The policy lists what Sophox needs and nothing from Wikidata or Wikimedia that it does not call.
+`production/service-vhost.conf` is upstream's Wikimedia Apache file; Sophox does not use it.
 
 **If you add code that loads a new external resource, update the CSP allowlist in the same change.** Otherwise the browser blocks the resource and the feature does not work.
 
@@ -67,13 +70,14 @@ What Sophox allows, besides its own origin (the page, `/sparql`, `templates.must
 | `connect-src` | `https://www.openstreetmap.org` | Map Editor: OAuth 2.0 authorization and token endpoint (`api.osm.baseurl`) |
 | `connect-src` | `https://api.openstreetmap.org` | Map Editor: the OSM API, for reading and saving objects (`api.osm.apiurl`) |
 | `connect-src` | `https://commons.wikimedia.org` | Map view: Commons `.map` data in the Map view |
-| `connect-src` | `https://tinyurl.com` | "Short URL to this query" (`api.urlShortener`) |
-| `img-src` | `https://tile.openstreetmap.org`, `https://maps.wikimedia.org` | Map and Map Editor tiles |
-| `img-src` | `https://commons.wikimedia.org`, `https://upload.wikimedia.org`, `https://thumb.wikimedia.org` | Images in query results (`commons:Special:FilePath` links redirect to `upload.wikimedia.org`) |
+| `frame-src` | `https://tinyurl.com` | "Short URL to this query": the shortener runs in an iframe (`api.urlShortener`) |
+| `img-src` | `https://tile.openstreetmap.org` | Map and Map Editor tiles (the Map view uses OSM tiles on every host except Wikimedia's) |
+| `img-src` | `https://commons.wikimedia.org`, `https://upload.wikimedia.org` | Images in query results (`commons:Special:FilePath` links redirect to `upload.wikimedia.org`) |
 
-Not allowed anymore, compared to upstream: `query.wikidata.org`, `www.wikidata.org`, `www.mediawiki.org`, `en.wikipedia.org`, `meta.wikimedia.org`
-and the Wikimedia CSP report endpoint (Sophox has no `csp` channel).
-When `api.osm.baseurl` and `api.osm.apiurl` in `custom-config.json` point to another OSM server, change both `connect-src` entries.
+Not allowed anymore, compared to upstream: `query.wikidata.org`, `www.wikidata.org`, `www.mediawiki.org`, `en.wikipedia.org`, `meta.wikimedia.org`,
+`maps.wikimedia.org` (answers 403 to other sites), `thumb.wikimedia.org` and the Wikimedia CSP report endpoint (Sophox has no `csp` channel).
+The Polestar "Graph builder" view is switched off (`disabledResultBrowsers` in `custom-config.json`): its bundle uses `eval`.
+When `api.osm.baseurl` and `api.osm.apiurl` in `custom-config.json` point to another OSM server, change both `connect-src` entries in `production/nginx.conf`.
 The OSM development server (`https://master.apis.dev.openstreetmap.org`, see `localOverrides`) is only used when the GUI is served from `localhost` or `127.0.0.1`, where this header is not in play;
 a staging site that uses it needs it in `connect-src`.
 

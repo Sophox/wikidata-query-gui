@@ -18,7 +18,7 @@ jobs:
     timeout-minutes: 15
     env:
       # The QUnit suite runs in the Chrome that the runner already has; no download needed.
-      PUPPETEER_SKIP_CHROMIUM_DOWNLOAD: "true"
+      PUPPETEER_SKIP_DOWNLOAD: "true"
       CHROME_BIN: /usr/bin/google-chrome
     steps:
       - uses: actions/checkout@v4
@@ -34,7 +34,7 @@ jobs:
     timeout-minutes: 15
     env:
       # Only the unit tests need a browser.
-      PUPPETEER_SKIP_CHROMIUM_DOWNLOAD: "true"
+      PUPPETEER_SKIP_DOWNLOAD: "true"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
