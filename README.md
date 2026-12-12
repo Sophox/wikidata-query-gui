@@ -1,6 +1,10 @@
-# Wikibase Query Service GUI
+# Sophox GUI (Wikibase Query Service GUI)
 
-This repository contains the GUI for the [Wikidata Query Service](https://query.wikidata.org/).
+This repository contains the GUI of [Sophox](https://sophox.org/), a SPARQL query service for OpenStreetMap data.
+It is a fork of the GUI of the [Wikidata Query Service](https://query.wikidata.org/); the upstream project lives at
+https://gitlab.wikimedia.org/repos/wmde/wikidata-query-gui (it used to be on Gerrit). Sophox's changes are kept small and
+are re-applied on top of upstream's `main` branch from time to time.
+See [Sophox configuration and Map Editor](#sophox-configuration-and-map-editor) for what is different.
 
 Please see more details about the service in the [User Manual](https://www.mediawiki.org/wiki/Special:MyLanguage/Wikidata_Query_Service/User_Manual).
 
@@ -9,9 +13,9 @@ Please see more details about the service in the [User Manual](https://www.media
 Clone git repo, go into created folder and then pull all dependencies via npm package manager.
 
 ```bash
-$ git clone https://gitlab.wikimedia.org/repos/wmde/wikidata-query-gui.git gui
+$ git clone https://github.com/sophox/wikidata-query-gui.git gui
 $ cd gui
-$ npm install
+$ npm ci
 ```
 
 Alternatively, use `npm install`.
@@ -39,13 +43,15 @@ Empty values, falsy values and undefined banner keys will result in the banner n
 
 ## Content Security Policy
 
-The GUI ships a Content Security Policy header from Apache via `production/service-vhost.conf`. It is currently enforcing `Content-Security-Policy` — violations are blocked.
+The GUI ships an enforcing `Content-Security-Policy` header from Apache via `production/service-vhost.conf`;
+violations are blocked. The policy lists what Sophox needs and nothing from Wikidata or Wikimedia that it does not call.
+Any other web server in front of the built GUI must send the same header.
 
 **If you add code that loads a new external resource, update the CSP allowlist in the same change.** Otherwise the browser blocks the resource and the feature does not work.
 
 | Loading | Directive |
 | --- | --- |
-| `<script src="…">` | `script-src` |
+| `<script src="…">` | `script-src` (only `'self'`: no inline scripts, which is why `land.html` loads `land.js`) |
 | stylesheet, `<style>` | `style-src` |
 | `<img src="…">` | `img-src` |
 | font, `@font-face` | `font-src` |
@@ -53,19 +59,64 @@ The GUI ships a Content Security Policy header from Apache via `production/servi
 | `<iframe src="…">` | `frame-src` |
 | `<form action="…">` | `form-action` |
 
+What Sophox allows, besides its own origin (the page, `/sparql`, `templates.mustache`, the config files):
+
+| Directive | Origin | Used for |
+| --- | --- | --- |
+| `connect-src` | `https://wiki.openstreetmap.org` | `api.examples` (example queries) and `api.wikibase` (labels and autocompletion) |
+| `connect-src` | `https://www.openstreetmap.org` | Map Editor: OAuth 2.0 authorization and token endpoint (`api.osm.baseurl`) |
+| `connect-src` | `https://api.openstreetmap.org` | Map Editor: the OSM API, for reading and saving objects (`api.osm.apiurl`) |
+| `connect-src` | `https://commons.wikimedia.org` | Map view: Commons `.map` data in the Map view |
+| `connect-src` | `https://tinyurl.com` | "Short URL to this query" (`api.urlShortener`) |
+| `img-src` | `https://tile.openstreetmap.org`, `https://maps.wikimedia.org` | Map and Map Editor tiles |
+| `img-src` | `https://commons.wikimedia.org`, `https://upload.wikimedia.org`, `https://thumb.wikimedia.org` | Images in query results (`commons:Special:FilePath` links redirect to `upload.wikimedia.org`) |
+
+Not allowed anymore, compared to upstream: `query.wikidata.org`, `www.wikidata.org`, `www.mediawiki.org`, `en.wikipedia.org`, `meta.wikimedia.org`
+and the Wikimedia CSP report endpoint (Sophox has no `csp` channel).
+When `api.osm.baseurl` and `api.osm.apiurl` in `custom-config.json` point to another OSM server, change both `connect-src` entries.
+The OSM development server (`https://master.apis.dev.openstreetmap.org`, see `localOverrides`) is only used when the GUI is served from `localhost` or `127.0.0.1`, where this header is not in play;
+a staging site that uses it needs it in `connect-src`.
+
 Add the origin (e.g. `https://widgets.example.com`) after existing entries in the directive, space-separated. To verify, `curl -I` the running container for the header, and check the browser devtools console for violation reports.
 
 Note that the browser checks every URL in a redirect chain. If a request is allowed but redirects to an origin that is not, the redirect is blocked, so the destination needs an entry too.
 
-Violations from production go to Logstash. Search the `csp` channel and filter on `source.keyword: wdqs-gui` to see only this application.
+A unit test (`wikibase/tests/queryService/Csp.test.mjs`) checks that the hosts named in `custom-config.json` are allowed by the header.
+
+## Sophox configuration and Map Editor
+
+Sophox settings live in `custom-config.json` (merged over `default-config.json`; upstream does not track this file, the fork does).
+It points the GUI at the same-origin `/sparql` endpoint, selects the `qlever` engine (`api.sparql.engine`),
+uses the [OSM wiki](https://wiki.openstreetmap.org/) as the Wikibase (labels, autocompletion) and
+[Sophox/Example_queries/Raw](https://wiki.openstreetmap.org/wiki/Sophox/Example_queries/Raw) as the examples page,
+and turns every Wikidata banner off (`bannerName` is empty, so none of `query-builder`, `graph-split`,
+`blazegraph-deprecation` and `qlever-migration` is shown). `api.sparql.dataUpdatedSubject` is the subject whose `schema:dateModified`
+feeds the "data updated" badge.
+
+The Map Editor (`#defaultView:Editor`, code in `wikibase/queryService/ui/resultBrowser/EditorResultBrowser.mjs` and `helper/Editor*.mjs`, popup templates in `templates.mustache`) logs in to OpenStreetMap with OAuth 2.0 (`api.osm.oauth2_client_id`).
+`oauth2_redirect_uri` is left unset, so the `land.html` next to the page that is being used is the redirect target.
+**Every deployment's `land.html` URL (for example `https://sophox.org/land.html`) must be registered as a redirect URI
+in the OSM OAuth2 application**; one application can list several. The application needs the `read_prefs` and `write_api` scopes.
+
+`localOverrides` in `custom-config.json` applies only when served from `localhost`, `127.0.0.1` or `file://`
+(the same hosts upstream treats as local). It points the editor at `master.apis.dev.openstreetmap.org`;
+replace the `oauth2_client_id` placeholder there with an app registered on that server
+(redirect URI `http://127.0.0.1:8080/land.html`).
+
+Other Sophox additions: the OSM and QLever prefixes in `RdfNamespaces.mjs`, local labels for OSM identifiers (`osmt:name`, ...) in `api/Wikibase.mjs`,
+iD edit links for OSM objects in `FormatterHelper.mjs`, and the CSP above.
+
+Unit tests: `npx grunt test`. Build: `npm ci && npm run build`. CI: `.github/workflows/test.yml` runs both on GitHub.
 
 ## Run tests
 
-Run eslint, JSHint, JSCS and QUnit tests.
+Run eslint, JSHint, jsonlint, banana, stylelint and the QUnit tests (headless Chrome via puppeteer).
 
 ```bash
-$ npm test
+$ npx grunt test
 ```
+
+(`npm test` also runs the Selenium browser tests, which Sophox does not use.)
 
 Autofix eslint errors
 
@@ -103,9 +154,11 @@ $ npx serve -p <PORT_NUMBER>
 ```
 
 ## Build
-Create a build with bundled and minified files.
+Create a build with bundled and minified files. Run `npm ci` first: the build no longer runs `grunt-auto-install`, which
+(with npm 7+) prunes the devDependencies that the build itself needs.
 
 ```bash
+$ npm ci
 $ npm run build
 ```
 
@@ -135,7 +188,9 @@ The following libraries must be kept at their current version:
  - `grunt-eslint@24.3.0` - cannot be upgraded further until ESLint is upgraded to version 9 across Mediawiki repos (in particular `eslint-config-wikimedia`). See [T364065](https://phabricator.wikimedia.org/T364065)
  - `downloadjs@1.4.4` - per the comment in `package.json`, this should not be upgraded past the current version until [this git issue](https://github.com/rndme/download/issues/56) is resolved. The issue has been open since 2017 and the library unmaintained since 2018 - replacing the library is probably a better path than waiting for an upgrade.
 
-## Publish new image version
+## Publish new image version (upstream, Wikimedia)
+
+> This section and the next one describe upstream's Wikimedia deployment; they do not apply to Sophox.
 
 To create a new image version merge your change into the main branch.
 
@@ -143,6 +198,7 @@ This triggers the publish-image pipeline. Image is available at `docker-registry
 
 
 ## Deploy in WMF environment (query.wikidata.org)
+
 > [!important]
 > This codebase is not automatically deployed by some [CD](https://en.wikipedia.org/wiki/Continuous_deployment) or by [the train](https://wikitech.wikimedia.org/wiki/Deployments/Train).
 >
