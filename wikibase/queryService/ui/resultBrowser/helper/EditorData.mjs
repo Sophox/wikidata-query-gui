@@ -306,11 +306,17 @@ export class EditorData {
 			return false;
 		}
 
+		// Only this user's changesets: another user's open one with the same task_id cannot be saved to
+		const userInfo = await this.getUserInfoAsync( false );
+		if ( !userInfo || !userInfo.userId ) {
+			return false;
+		}
+
 		let changesets;
 		try {
 			changesets = this._xmlParser.dom2js( await this.osmXhr( {
 				method: 'GET',
-				path: '/api/0.6/changesets?open=true',
+				path: '/api/0.6/changesets?open=true&user=' + encodeURIComponent( userInfo.userId ),
 				headers: { 'Content-Type': 'text/xml' }
 			} ) ).osm.changeset;
 		} catch ( err ) {
@@ -909,10 +915,12 @@ export class EditorData {
 						this.resetToolbar();
 						break;
 					case 'close-cs':
-						this.closeChangeset();
+						await this.closeChangeset();
 						break;
 				}
 			} catch ( err ) {
+				console.error( err );
+			} finally {
 				clicked = false;
 			}
 		}.bind( this ) );
