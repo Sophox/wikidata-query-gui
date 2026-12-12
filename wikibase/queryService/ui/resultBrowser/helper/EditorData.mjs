@@ -9,6 +9,8 @@ const MAP_DATATYPES = [
 	'http://www.opengis.net/ont/geosparql#wktLiteral', // used by Wikidata
 	'http://www.openlinksw.com/schemas/virtrdf#Geometry' // used by LinkedGeoData.org
 ];
+// The URI of an OSM node, way or relation; group 1 is e.g. node/123
+const OSM_ID = /^https:\/\/www\.openstreetmap\.org\/((relation|node|way)\/[0-9]+)$/;
 const GLOBE_EARTH = 'http://www.wikidata.org/entity/Q2';
 const CRS84 = 'http://www.opengis.net/def/crs/OGC/1.3/CRS84';
 /**
@@ -512,6 +514,22 @@ export class EditorData {
 	}
 
 	/**
+	 * @param {?Object} cell a result value
+	 * @return {boolean} it is the URI of an OSM node, way or relation
+	 */
+	static isOsmId( cell ) {
+		return !!cell && cell.type === 'uri' && OSM_ID.test( cell.value );
+	}
+
+	/**
+	 * @param {?Object} cell a result value
+	 * @return {boolean} it is a geo literal the editor can place on the map
+	 */
+	static isLocation( cell ) {
+		return !!cell && MAP_DATATYPES.includes( cell.datatype );
+	}
+
+	/**
 	 * @param {Object} row
 	 * @return {Object} GeoJson
 	 */
@@ -523,7 +541,7 @@ export class EditorData {
 		if ( row.id.type !== 'uri' ) {
 			throw new Error( "The type of the ID column must be 'uri', not '" + row.id.type + "'. Value = " + row.id.value );
 		}
-		const idMatch = row.id.value.match( /^https:\/\/www\.openstreetmap\.org\/((relation|node|way)\/[0-9]+)$/ );
+		const idMatch = row.id.value.match( OSM_ID );
 		if ( !idMatch ) {
 			throw new Error( 'id column must be a OSM URI.  value=' + row.id.value );
 		}

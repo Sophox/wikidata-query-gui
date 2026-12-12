@@ -44,6 +44,35 @@ export const EditorResultBrowser = ( function ( $, L, window ) {
 	SELF.prototype._markerLayer = null;
 
 	/**
+	 * Seen an OSM object URI in the "id" column and a geo literal in the "loc" column
+	 *
+	 * @private
+	 */
+	SELF.prototype._hasOsmId = false;
+	SELF.prototype._hasLoc = false;
+
+	/**
+	 * The view menu offers the Map Editor once the result has what it needs:
+	 * an "id" column with an OSM object URI and a "loc" column with a location.
+	 *
+	 * @param {Object} data a result value
+	 * @param {string} columnKey its column
+	 * @return {boolean} false once no more values need to be seen
+	 */
+	SELF.prototype.visit = function ( data, columnKey ) {
+		if ( columnKey === 'id' && EditorData.isOsmId( data ) ) {
+			this._hasOsmId = true;
+		} else if ( columnKey === 'loc' && EditorData.isLocation( data ) ) {
+			this._hasLoc = true;
+		}
+		if ( this._hasOsmId && this._hasLoc ) {
+			this._drawable = true;
+			return false;
+		}
+		return true;
+	};
+
+	/**
 	 * Draw a map to the given element
 	 *
 	 * @param {jQuery} $element target element
