@@ -2,6 +2,7 @@
 	"@metadata": {
 		"authors": [
 			"!Silent",
+			"ACheJu",
 			"Athena in Wonderland",
 			"Duke of Wikipädia",
 			"Eduardo Addad de Oliveira",
@@ -22,6 +23,7 @@
 	"wdqs-app-button-help": "Ajuda",
 	"wdqs-app-button-run": "Executar",
 	"wdqs-app-button-run-title": "Executar a consulta (CTRL + ENTER)",
+	"wdqs-app-button-cancel-title": "Cancelar consulta (CTRL + ESC)",
 	"wdqs-app-button-clear": "Limpar",
 	"wdqs-app-button-clear-title": "Limpar consulta",
 	"wdqs-app-button-restore-title": "Restaurar consulta anterior",
@@ -43,7 +45,6 @@
 	"wdqs-app-help-examples": "Consultas de exemplo",
 	"wdqs-app-query-builder-name": "Construtor de Consulta",
 	"wdqs-app-query-builder-banner-content": "Precisa de ajuda para criar uma consulta? Você pode construir consultas sem ter que escrever SPARQL no novo <a>Construtor de Consultas</a>.",
-	"wdqs-app-query-builder-example-banner-content": "Você pode criar consultas sem ter que escrever SPARQL no <a>Construtor de Consultas</a>",
 	"wdqs-app-help-datamodel": "Modelo de dados RDF",
 	"wdqs-app-help-prefixes": "Lista de prefixos",
 	"wdqs-app-help-copy": "Informações de licenciamento",
@@ -75,6 +76,9 @@
 	"wdqs-app-result-csv": "Arquivo CSV",
 	"wdqs-app-result-svg": "Imagem SVG",
 	"wdqs-app-result-html": "Tabela HTML",
+	"wdqs-app-result-geojson": "Arquivo GeoJSON",
+	"wdqs-app-result-gpx": "Arquivo GPX",
+	"wdqs-app-result-kml": "Arquivo KML",
 	"wdqs-app-shorturl-page-title": "URL curta para esta página",
 	"wdqs-app-editor-placeholder": "(escreva uma consulta SPARQL ou escolha uma consulta de exemplo)",
 	"wdqs-app-editor-addprefixes": "Adicione prefixos padrão",
@@ -106,6 +110,7 @@
 	"wdqs-dialog-examples-preview-result": "Vista prévia do resultado",
 	"wdqs-dialog-key-shortcut-title": "Teclas de atalho",
 	"wdqs-dialog-key-shortcut-run-query": "Executar consulta.",
+	"wdqs-dialog-key-shortcut-cancel-query": "Cancelar consulta.",
 	"wdqs-dialog-key-shortcut-esc": "Emprega o atual campo/área de texto de entrada.",
 	"wdqs-dialog-key-shortcut-show-shortcut-help": "Mostrar a ajuda sobre teclas de atalho para a página atual.",
 	"wdqs-dialog-key-shortcut-focus-textarea": "Foca na área de texto da consulta.",
@@ -130,6 +135,7 @@
 	"wdqs-ve-sb-suggestions": "Sugestões",
 	"wdqs-ve-sb-other": "Outro",
 	"wdqs-action-query": "Executando consulta",
+	"wdqs-action-stop-query": "A consulta foi cancelada",
 	"wdqs-action-render": "Renderização do resultado",
 	"wdqs-action-error-display": "Não é possível exibir o resultado",
 	"wdqs-action-timeout": "Atingido o tempo de limite da consulta",
@@ -145,5 +151,8 @@
 	"wdqs-embed-button-edit-code": "Editar SPARQL",
 	"wdqs-embed-button-edit-code-title": "Editar esta consulta com o editor SPARQL",
 	"wdqs-embed-explorer-button-incoming": "Mostrar links de entrada",
-	"wdqs-embed-explorer-button-outgoing": "Mostrar links de saída"
+	"wdqs-embed-explorer-button-outgoing": "Mostrar links de saída",
+	"wdqs-app-blazegraph-deprecation-banner-content": "<p>Migramos o Serviço de Consultas do Wikidata para <a href=\"https://query-next.wikidata.org/\">query-next.wikidata.org</a> a fim de aumentar a estabilidade, o desempenho e a sustentabilidade a longo prazo do acesso às consultas no Wikidata.</p><p>Você ainda pode realizar consultas na versão antiga por um período limitado aqui, mas observe que este domínio em breve será redirecionado para o novo endereço. </p><p>O novo Serviço de Consultas do Wikidata ainda utiliza SPARQL; no entanto, você precisará atualizar suas consultas para o novo serviço. Para saber como atualizar suas consultas para o novo Serviço de Consultas do Wikidata, acesse o <a href=\"https://www.wikidata.org/wiki/Wikidata:SPARQL_query_service/WDQS_backend_update/Migrate\">Guia de Migração</a>.</p>",
+	"wdqs-app-qlever-migration-banner-content": "<p>Bem-vindo à nova versão do Serviço de Consultas do Wikidata.</p><p>Assim como na versão anterior, você pode consultar o Wikidata usando SPARQL; no entanto, será necessário atualizar suas consultas para o novo serviço. Para saber como atualizar suas consultas para o novo Serviço de Consultas do Wikidata, acesse nosso <a href=\"https://www.wikidata.org/wiki/Wikidata:SPARQL_query_service/WDQS_backend_update/Migrate\">guia útil</a>.</p><p>Por tempo limitado, você ainda pode acessar o <a href=\"https://query.wikidata.org/\">antigo Serviço de Consultas</a>.</p>",
+	"wdqs-app-graph-split-banner-content": "Sua consulta inclui itens que descrevem artigos científicos? A divisão do gráfico afeta suas consultas. Saiba mais sobre isso nesta <a href=\"https://www.wikidata.org/wiki/Wikidata:SPARQL_query_service/WDQS_graph_split\">página de ajuda</a>."
 }

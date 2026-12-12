@@ -1,6 +1,7 @@
 {
 	"@metadata": {
 		"authors": [
+			"A100Star",
 			"Amire80",
 			"Guycn2",
 			"Strayblues",
@@ -38,7 +39,6 @@
 	"wdqs-app-help-examples": "שאילתות לדוגמה",
 	"wdqs-app-query-builder-name": "בונה השאילתות",
 	"wdqs-app-query-builder-banner-content": "נחוצה לך עזרה ביצירת שאילתה? אפשר לבנות שאילתות בלי צורך לכתוב SPARQL ב<a>בונה השאילתות</a> החדש.",
-	"wdqs-app-query-builder-example-banner-content": "אפשר ליצור שאילתות בלי צורך לכתוב SPARQL ב<a>בונה השאילתות</a>",
 	"wdqs-app-help-datamodel": "דגם נתונים ב־RDF",
 	"wdqs-app-help-prefixes": "רשימת תחיליות",
 	"wdqs-app-help-copy": "מידע על רישיון",
@@ -70,6 +70,9 @@
 	"wdqs-app-result-csv": "קובץ CSV",
 	"wdqs-app-result-svg": "תמונת SVG",
 	"wdqs-app-result-html": "טבלת HTML",
+	"wdqs-app-result-geojson": "קובץ GeoJSON",
+	"wdqs-app-result-gpx": "קובץ GPX",
+	"wdqs-app-result-kml": "קובץ KML",
 	"wdqs-app-shorturl-page-title": "כתובת מקוצרת אל הדף הזה",
 	"wdqs-app-editor-placeholder": "(יש להזין שאילתת ספארקל או לבחור שאילתה לדוגמה)",
 	"wdqs-app-editor-addprefixes": "הוספת תחיליות תקניות",
@@ -103,7 +106,7 @@
 	"wdqs-dialog-key-shortcut-run-query": "הרצת שאילתה.",
 	"wdqs-dialog-key-shortcut-cancel-query": "ביטול שאילתה.",
 	"wdqs-dialog-key-shortcut-esc": "עזיבת שדה הקלט הנוכחי.",
-	"wdqs-dialog-key-shortcut-show-shortcut-help": "הצגת עזרה על קיצורי מקישם עבור הדף הנוכחי.",
+	"wdqs-dialog-key-shortcut-show-shortcut-help": "הצגת עזרה על קיצורי מקשים עבור הדף הנוכחי.",
 	"wdqs-dialog-key-shortcut-focus-textarea": "התמקדות על שדה הכתיבה של השאילתה.",
 	"wdqs-dialog-key-shortcut-jump-to-result": "מעבַר לתוצאת השאילתה.",
 	"wdqs-dialog-key-shortcut-focus-filter": "התמקדות בכפתור \"סינון\" בסייען שאילתות.",
@@ -143,5 +146,7 @@
 	"wdqs-embed-button-edit-code-title": "עריכת השאילתה עם עורך SPARQL",
 	"wdqs-embed-explorer-button-incoming": "הצגת קישורים נכנסים",
 	"wdqs-embed-explorer-button-outgoing": "הצגת קישורים יוצאים",
-	"wdqs-app-graph-split-banner-content": "האם השאילתה שלך כוללת פריטים שמתארים מאמרים מדעיים? פיצול הגרף, שיקרה בעתיד הקרוב, ישפיע עליך. אפשר לקרוא עוד על הנושא ב<a href=\"https://www.wikidata.org/wiki/Special:MyLanguage/Wikidata:SPARQL_query_service/WDQS_backend_update/September_2024_scaling_update\">הכרזה הזאת</a>."
+	"wdqs-app-blazegraph-deprecation-banner-content": "<p>העברנו את שירות השאילתות של ויקינתונים אל <a href=\"https://query-next.wikidata.org/\">query-next.wikidata.org</a> כדי לשפר את היציבות, הביצועים והיכולת לספק גישה לוויקינתונים באמצעות שאילתות לאורך זמן.\n<p>עדיין אפשר להריץ שאילתות בגרסה הישנה למשך זמן מוגבל, אך חשוב לדעת שכתובת האתר הזאת תפנה בקרוב לכתובת החדשה.\n<p>שירות השאילתות החדש של ויקינתונים עדיין משתמש ב־SPARQL, אך יהיה צורך לעדכן את השאילתות כדי להתאים אותן לשירות החדש. למידע על אופן עדכון השאילתות לשירות השאילתות החדש של ויקינתונים, ניתן לעיין ב<a href=\"https://www.wikidata.org/wiki/Wikidata:SPARQL_query_service/WDQS_backend_update\">מדריך המעבר</a>.",
+	"wdqs-app-qlever-migration-banner-content": "<p>ברוך בואך לגרסה החדשה של שירות השאילתות של ויקינתונים.<p>בדומה לגרסה הישנה, אפשר להריץ שאילתות על ויקינתונים באמצעות SPARQL, אך יהיה צורך לעדכן את השאילתות כדי להתאים אותן לשירות החדש. כדי ללמוד איך לעדכן את השאילתות לשירות השאילתות החדש של ויקינתונים, ניתן לעיין ב<a href=\"https://www.wikidata.org/wiki/Wikidata:SPARQL_query_service/WDQS_backend_update/Migrate\">מדריך המועיל שלנו</a>.<p>למשך זמן מוגבל, עדיין אפשר לגשת ל<a href=\"https://query.wikidata.org/\">שירות השאילתות הישן</a>.",
+	"wdqs-app-graph-split-banner-content": "האם השאילתה שלך כוללת פריטים שמתארים מאמרים מדעיים? פיצול הגרף משפיע על השאילתות שלך. אפשר לקרוא עוד על הנושא ב<a href=\"https://www.wikidata.org/wiki/Wikidata:SPARQL_query_service/WDQS_graph_split\">דף העזרה</a> הזה."
 }

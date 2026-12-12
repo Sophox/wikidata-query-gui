@@ -1,6 +1,7 @@
 {
 	"@metadata": {
 		"authors": [
+			"EmpAhmadK",
 			"Tofeiku"
 		]
 	},
@@ -9,7 +10,8 @@
 	"wdqs-app-button-more-tools": "لبيه باڽق الت",
 	"wdqs-app-button-help": "بنتوان",
 	"wdqs-app-button-run": "جالنکن",
-	"wdqs-app-button-run-title": "لاکوکن جالنن (<CTRL> + <ENTER>)",
+	"wdqs-app-button-run-title": "لاکوکن جالنن (CTRL + ENTER)",
+	"wdqs-app-button-cancel-title": "بظل ڤرتاڽاءن (CTRL + ESC)",
 	"wdqs-app-button-clear": "برسيهکن",
 	"wdqs-app-button-clear-title": "برسيهکن ڤرتاڽاءن",
 	"wdqs-app-button-restore-title": "ڤوليهکن ڤرتاڽاءن سبلومڽ",
@@ -30,7 +32,7 @@
 	"wdqs-app-help-manual": "ڤندوان ڤڠݢونا",
 	"wdqs-app-help-examples": "ڤرتاڽاءن چونتوه",
 	"wdqs-app-query-builder-name": "ڤمبينا ڤرتاڽاءن",
-	"wdqs-app-help-datamodel": "موديل داتا ار. دي. ايف.",
+	"wdqs-app-help-datamodel": "موديل داتا ار.دي.ايف.",
 	"wdqs-app-help-prefixes": "سناراي اولن",
 	"wdqs-app-help-copy": "معلومت ڤليسينن",
 	"wdqs-app-help-queryhelper": "ڤمبنتو ڤرتاڽاءن",
@@ -47,8 +49,8 @@
 	"wdqs-app-result-tsv": "فاءيل تي. ايس. ۏي.",
 	"wdqs-app-result-csv": "فاءيل سي. ايس. ۏي.",
 	"wdqs-app-result-svg": "ايميج ايس. ۏي. جي.",
-	"wdqs-app-result-html": "جدوال ايچ. تي. عيم. ايل.",
-	"wdqs-app-shorturl-page-title": "يو. ار. ايل. ڤينديق کلامن اين",
+	"wdqs-app-result-html": "جدوال ايچ.تي.عيم.ايل.",
+	"wdqs-app-shorturl-page-title": "يو.ار.ايل. ڤينديق کلامن اين",
 	"wdqs-app-editor-addprefixes": "تمبه اولن ڤياواي",
 	"wdqs-app-resultbrowser-response-summary": "$1 {{PLURAL:$1|حاصيل}} دالم $2&nbsp;م. س.",
 	"wdqs-app-resultbrowser-stabilize": "ستابيلکن رڠکاين",
@@ -66,7 +68,7 @@
 	"wdqs-app-resultbrowser-timeline": "ݢاريس ماس",
 	"wdqs-app-resultbrowser-dimensions": "ديمينسي",
 	"wdqs-app-resultbrowser-graph": "ݢرف",
-	"wdqs-app-urlshortener-failed": "ڤمينديقن يو. ار. ايل. ݢاݢل",
+	"wdqs-app-urlshortener-failed": "ڤمينديقن يو.ار.ايل. ݢاݢل",
 	"wdqs-app-urlshortener-loading": "ممواتکن...",
 	"wdqs-dialog-examples-preview-query": "ڤرا‌‌ليهت ڤرتاڽاءن",
 	"wdqs-dialog-examples-preview-result": "ڤرا‌‌ليهت حاصيل",

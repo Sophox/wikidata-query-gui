@@ -4,6 +4,7 @@
 			"Eleassar",
 			"GeographieMan",
 			"HairyFotr",
+			"JanezPavelZebovec",
 			"Pickle12",
 			"P̲̳l̳eo",
 			"Upwinxp",
@@ -38,7 +39,6 @@
 	"wdqs-app-help-examples": "Zgledi poizvedb",
 	"wdqs-app-query-builder-name": "Gradilnik poizvedb",
 	"wdqs-app-query-builder-banner-content": "Potrebujete pomoč pri pripravi poizvedbe? Poizvedbe lahko ustvarjate, ne da bi morali pisati SPARQL, v novem <a>Gradilniku poizvedb</a>.",
-	"wdqs-app-query-builder-example-banner-content": "Poizvedbe lahko ustvarjate, ne da bi vam bilo treba pisati SPARQL, v <a>Gradilniku poizvedb</a>",
 	"wdqs-app-help-datamodel": "Podatkovni model RDF",
 	"wdqs-app-help-prefixes": "Seznam predpon",
 	"wdqs-app-help-copy": "Informacija o licenci",
@@ -70,6 +70,9 @@
 	"wdqs-app-result-csv": "Datoteka CSV",
 	"wdqs-app-result-svg": "Slika SVG",
 	"wdqs-app-result-html": "Tabela HTML",
+	"wdqs-app-result-geojson": "Datoteka GeoJSON",
+	"wdqs-app-result-gpx": "datoteka GPX",
+	"wdqs-app-result-kml": "datoteka KML",
 	"wdqs-app-shorturl-page-title": "Kratki URL do te strani",
 	"wdqs-app-editor-placeholder": "(Vnesite poizvedbo SPARQL ali izberite zgled poizvedbe)",
 	"wdqs-app-editor-addprefixes": "Dodaj standardne predpone",
@@ -142,5 +145,8 @@
 	"wdqs-embed-button-edit-code": "Uredi SPARQL",
 	"wdqs-embed-button-edit-code-title": "Uredi poizvedbo z urejevalnikom SPARQL",
 	"wdqs-embed-explorer-button-incoming": "Prikaži vhodne povezave",
-	"wdqs-embed-explorer-button-outgoing": "Prikaži izhodne povezave"
+	"wdqs-embed-explorer-button-outgoing": "Prikaži izhodne povezave",
+	"wdqs-app-blazegraph-deprecation-banner-content": "<p>Storitev poizvedb v Wikipodatkih smo preselili na <a href=\"https://query-next.wikidata.org/\">query-next.wikidata.org</a>, da bi izboljšali dolgoročno stabilnost, zmogljivost in trajnost dostopa do poizvedb v Wikipodatkih. <p>Za omejen čas lahko še vedno poizvedujete v stari različici tukaj, vendar upoštevajte, da bo ta domena kmalu preusmerjena na novo lokacijo.<p>Nova storitev poizvedb v Wikipodatkih še vedno uporablja SPARQL, vendar boste morali svoje poizvedbe prilagoditi novi storitvi. Če želite izvedeti, kako posodobiti poizvedbe za novo storitev poizvedb Wikipodatkov, obiščite <a href=\"https://www.wikidata.org/wiki/Wikidata:SPARQL_query_service/WDQS_backend_update/Migrate\">Vodnik za migracijo</a>.",
+	"wdqs-app-qlever-migration-banner-content": "Dobrodošli v novi različici storitve Wikidata Query Service.<p>Podobno kot v stari različici lahko poizvedujete po Wikipodatkih z uporabo SPARQL; vendar boste morali posodobiti svoje poizvedbe za novo storitev. Če želite izvedeti, kako posodobiti svoje poizvedbe za novo storitev Wikidata Query Service, obiščite naš <a href=\"https://www.wikidata.org/wiki/Wikidata:SPARQL_query_service/WDQS_backend_update/Migrate\">koristni vodnik</a>. V omejenem obdobju lahko še vedno dostopate do <a href=\"https://query.wikidata.org/\">stare storitve poizvedb</a>.",
+	"wdqs-app-graph-split-banner-content": "Ali vaša poizvedba vključuje predmete, ki opisujejo znanstvene članke? Razdelitev grafa vpliva na vaše poizvedbe. Več o tem si preberite na tej <a href=\"https://www.wikidata.org/wiki/Wikidata:SPARQL_query_service/WDQS_graph_split\">strani pomoči</a>."
 }

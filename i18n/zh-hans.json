@@ -52,7 +52,6 @@
 	"wdqs-app-help-examples": "示例查询",
 	"wdqs-app-query-builder-name": "查询生成器",
 	"wdqs-app-query-builder-banner-content": "您在创建查询方面需要帮助吗？您无需编写SPARQL，就可以在新版<a>查询生成器</a>中生成查询。",
-	"wdqs-app-query-builder-example-banner-content": "无需编写SPARQL，您就可以在<a>查询生成器</a>中生成查询。",
 	"wdqs-app-help-datamodel": "RDF数据模型",
 	"wdqs-app-help-prefixes": "前缀列表",
 	"wdqs-app-help-copy": "许可协议信息",
@@ -84,6 +83,9 @@
 	"wdqs-app-result-csv": "CSV文件",
 	"wdqs-app-result-svg": "SVG图像",
 	"wdqs-app-result-html": "HTML表格",
+	"wdqs-app-result-geojson": "GeoJSON文件",
+	"wdqs-app-result-gpx": "GPX文件",
+	"wdqs-app-result-kml": "KML文件",
 	"wdqs-app-shorturl-page-title": "至此页面的短URL",
 	"wdqs-app-editor-placeholder": "（输入SPARQL查询或选择查询示例）",
 	"wdqs-app-editor-addprefixes": "添加标准前缀",
@@ -157,5 +159,7 @@
 	"wdqs-embed-button-edit-code-title": "使用SPARQL编辑器编辑此查询",
 	"wdqs-embed-explorer-button-incoming": "显示传入链接",
 	"wdqs-embed-explorer-button-outgoing": "显示传出链接",
-	"wdqs-app-graph-split-banner-content": "您的查询是否包含描述科学论文的项目？即将出现的图分割会对此产生影响。请透过<a href=\"https://www.wikidata.org/wiki/Special:MyLanguage/Wikidata:SPARQL_query_service/WDQS_backend_update/September_2024_scaling_update\">此公告</a>来了解更多。"
+	"wdqs-app-blazegraph-deprecation-banner-content": "维基数据查询服务将<a href=\"https://www.wikidata.org/wiki/Wikidata:SPARQL_query_service/WDQS_backend_update\">从Blazegraph迁出</a>。请在<a href=\"https://query-next.wikidata.org/\">query-next.wikidata.org</a>协助我们测试新的后端。",
+	"wdqs-app-qlever-migration-banner-content": "欢迎来到<b>QLever</b>版本的维基数据查询服务。QLever和Blazegraph使用相同的SPARQL语言。不过，它不会自动包含前缀或<a href=\"https://wikitech.wikimedia.org/wiki/Wikidata_Query_Service/Migration/label_and_mwapi_service_replacement_evaluation\">标签服务</a>。您需要相应地更新您的查询。<br>需要使用Blazegraph版本吗？请访问<a href=\"https://query.wikidata.org/\">query.wikidata.org</a>。",
+	"wdqs-app-graph-split-banner-content": "您的查询是否包含描述科学论文的项目？图分割会影响您的查询。请在此<a href=\"https://www.wikidata.org/wiki/Wikidata:SPARQL_query_service/WDQS_graph_split\">帮助页面</a>来了解更多。"
 }

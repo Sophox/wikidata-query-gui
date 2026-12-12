@@ -1,0 +1,39 @@
+include:
+  - project: 'repos/releng/kokkuri'
+    file: 'includes/images.yaml'
+
+stages:
+  - build
+  - test
+  - publish
+
+build-image:
+  extends: .kokkuri:build-image
+  stage: build
+  variables:
+    BUILD_VARIANT: production
+
+test-on-merge-requests:
+  stage: test
+  rules:
+    - if: $CI_PIPELINE_SOURCE == 'merge_request_event'
+  # Note: Browser test is not run due to issues, see https://phabricator.wikimedia.org/T384237
+  image:
+    name: docker-registry.wikimedia.org/releng/node24-test-browser
+    # WMF node image runs npm ci and npm test in entrypoint. Gitlab
+    # does not allow to have no 'script' in job spec. Below is the
+    # workaround to have entrypoint script run
+    entrypoint: [""]
+  script:
+   - "/run.sh"
+
+publish-image:
+  extends: .kokkuri:build-and-publish-image
+  stage: publish
+  variables:
+    BUILD_VARIANT: production
+    PUBLISH_IMAGE_TAG: $KOKKURI_PIPELINE_TIMESTAMP
+  tags:
+    - trusted
+  rules:
+    - if: $CI_COMMIT_BRANCH == $CI_DEFAULT_BRANCH

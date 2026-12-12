@@ -6,6 +6,7 @@
 			"Luky001",
 			"Oujon",
 			"Spider 001757",
+			"Wizzard",
 			"Yardom78"
 		]
 	},
@@ -37,7 +38,6 @@
 	"wdqs-app-help-examples": "Príklady dotazov",
 	"wdqs-app-query-builder-name": "Názov dopytovača",
 	"wdqs-app-query-builder-banner-content": "Potrebujete pomôcť s vytvorením dopytu? V novom <a>Query Builder</a> dokážete vytvoriť dopyt bez použitia SPARQL.",
-	"wdqs-app-query-builder-example-banner-content": "V novom <a>Query Builder</a> dokážete vytvoriť dopyt bez použitia SPARQL.",
 	"wdqs-app-help-datamodel": "Dátový model RDF",
 	"wdqs-app-help-prefixes": "Zoznam predpôn",
 	"wdqs-app-help-copy": "Licenčné informácie",
@@ -69,6 +69,9 @@
 	"wdqs-app-result-csv": "Súbor CSV",
 	"wdqs-app-result-svg": "Obrázok SVG",
 	"wdqs-app-result-html": "Tabuľka HTML",
+	"wdqs-app-result-geojson": "Súbor GeoJSON",
+	"wdqs-app-result-gpx": "Súbor GPX",
+	"wdqs-app-result-kml": "Súbor KML",
 	"wdqs-app-shorturl-page-title": "Krátka adresa URL k tejto stránke",
 	"wdqs-app-editor-placeholder": "(Zadajte dotaz SPARQL alebo vyberte príklad dotazu)",
 	"wdqs-app-editor-addprefixes": "Pridať štandardné predpony",
@@ -142,5 +145,7 @@
 	"wdqs-embed-button-edit-code-title": "Upraviť tento dotaz pomocou editora SPARQL",
 	"wdqs-embed-explorer-button-incoming": "Zobraziť prichádzajúce odkazy",
 	"wdqs-embed-explorer-button-outgoing": "Zobraziť odchádzajúce odkazy",
-	"wdqs-app-graph-split-banner-content": "Obsahuje váš dopyt položky popisujúce vedecké články? Nadchádzajúce rozdelenie grafu vás ovplyvní. Viac sa o tom dozviete v <a href=\"https://www.wikidata.org/wiki/Special:MyLanguage/Wikidata:SPARQL_query_service/WDQS_backend_update/September_2024_scaling_update\">tomto oznámení</a> ."
+	"wdqs-app-blazegraph-deprecation-banner-content": "Služba Wikidata Query Service bude <a href=\"https://www.wikidata.org/wiki/Wikidata:SPARQL_query_service/WDQS_backend_update\">migrovaná z Blazegraphu</a>. Pomôžte nám otestovať nový backend na <a href=\"https://query-next.wikidata.org/\">query-next.wikidata.org</a>.",
+	"wdqs-app-qlever-migration-banner-content": "Vitajte vo verzii <b>QLever</b> služby Wikidata Query Service. QLever používa rovnaký jazyk SPARQL ako Blazegraph. Neobsahuje však automaticky predpony ani <a href=\"https://wikitech.wikimedia.org/wiki/Wikidata_Query_Service/Migration/label_and_mwapi_service_replacement_evaluation\">službu označení</a>. Svoje dotazy budete musieť podľa toho aktualizovať.<br> Potrebujete verziu Blazegraphu? Navštívte stránku <a href=\"https://query.wikidata.org/\">query.wikidata.org</a>.",
+	"wdqs-app-graph-split-banner-content": "Obsahuje váš dopyt položky popisujúce vedecké články? Rozdelenie grafu ovplyvňuje vaše dopyty. Viac sa o tom dozviete na <a href=\"https://www.wikidata.org/wiki/Wikidata:SPARQL_query_service/WDQS_graph_split\">tejto stránke pomocníka</a>."
 }

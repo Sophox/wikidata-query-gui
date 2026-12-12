@@ -2,7 +2,8 @@
 	"@metadata": {
 		"authors": [
 			"Aue Nai",
-			"Htawmonzel"
+			"Htawmonzel",
+			"咽頭べさ"
 		]
 	},
 	"wdqs-app-button-examples": "ဥပမာဂမၠိုင်",
@@ -10,8 +11,8 @@
 	"wdqs-app-button-help": "ရီု",
 	"wdqs-app-button-run": "ဗလး",
 	"wdqs-app-button-run-title": "Execute ဂလာန်သၟာန် (<CTRL> + <ENTER>)",
-	"wdqs-app-button-clear": "ဖအး",
-	"wdqs-app-button-clear-title": "ဖအး ဂလာန်သၟာန်",
+	"wdqs-app-button-clear": "ဖ္အး",
+	"wdqs-app-button-clear-title": "ဖ္အး ဂလာန်သၟာန်",
 	"wdqs-app-button-restore-title": "ကလေင်ကေတ် ဂလာန်သၟာန် ကၠာဂှ်",
 	"wdqs-app-button-display": "ဗဗဵု",
 	"wdqs-app-button-display-title": "ဗဗဵု မထ္ၜး နကဵု သ္ၚိအင်၊ ဗီုရုပ်",
@@ -63,6 +64,7 @@
 	"wdqs-app-resultbrowser-dimensions": "ပမာဏ",
 	"wdqs-app-resultbrowser-graph": "ဂရာပ်",
 	"wdqs-app-toast-leave-fullscreen": "ဍဵု [esc] သွက်ဂွံ တိတ် မုက်သခြိန်ပေင်င်",
+	"wdqs-app-urlshortener-loading": "တံၚ်ဂြဲမံၚ်ဖၟိုဟ်...",
 	"wdqs-dialog-examples-preview-query": "ဂလာန်သၟာန် နမူနာ",
 	"wdqs-dialog-examples-preview-result": "ဗဵုသွဟ် နမူနာ",
 	"wdqs-dialog-key-shortcut-title": "Keyboard Shortcuts",
@@ -71,7 +73,7 @@
 	"wdqs-dialog-key-shortcut-help-menu": "ဒၞာဲရုဲစှ် မေန်နူ အရီုအဗင်",
 	"wdqs-dialog-key-shortcut-show-language": "ထ္ၜး စရင် အရေဝ်ဘာသာ",
 	"wdqs-dialog-key-shortcut-close-button": "ကၟာတ်",
-	"wdqs-ve-filter": "ဖဍိုဟ်",
+	"wdqs-ve-filter": "ခဍိုဟ်",
 	"wdqs-ve-show": "ထ္ၜး",
 	"wdqs-ve-limit": "ပိုင်ခြာ",
 	"wdqs-ve-remove-row-title": "ပတိတ်ထောအ် ကရုင်ဏအ်",

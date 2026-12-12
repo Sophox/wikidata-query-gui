@@ -15,6 +15,7 @@
 			"Matěj Suchánek",
 			"McDutchie",
 			"Robby",
+			"Stjn",
 			"Waldyrious",
 			"Yupik"
 		]
@@ -47,7 +48,6 @@
 	"wdqs-app-help-examples": "Button message in help dropdown",
 	"wdqs-app-query-builder-name": "Name of the [[wikidata:Wikidata:Query Builder|Wikidata Query Builder]] service.",
 	"wdqs-app-query-builder-banner-content": "Message in Wikidata Query Service top banner linking to the Query Builder service.",
-	"wdqs-app-query-builder-example-banner-content": "Message in banner at the bottom of the examples dialog of the Wikidata Query Service, linking to the Query Builder service.",
 	"wdqs-app-help-datamodel": "Button message in help dropdown",
 	"wdqs-app-help-prefixes": "Button message in help dropdown",
 	"wdqs-app-help-copy": "Link to page with licensing information",
@@ -65,7 +65,7 @@
 	"wdqs-app-result-shorturl": "Link message in the footer link dropdown",
 	"wdqs-app-result-shorturl-title": "Title of link message in the footer link dropdown",
 	"wdqs-app-result-shorturl-query": "Message for link that points to the query that was used to create these results",
-	"wdqs-app-result-shorturl-query-title": "Title for {{msg-mw|wdqs-app-result-shorturl-query}}, explaining that it is pointing to the query that was used to retrieve the currently visible results, not necessarily the query that is currently visible in the editor.",
+	"wdqs-app-result-shorturl-query-title": "Title for {{msg-wm|wdqs-app-result-shorturl-query}}, explaining that it is pointing to the query that was used to retrieve the currently visible results, not necessarily the query that is currently visible in the editor.",
 	"wdqs-app-result-rawgraphs": "''This message is currently unused because wikidata.rawgraphs.io is down, though it may be used again in the future.''\n\nLink message in the footer link dropdown",
 	"wdqs-app-result-rawgraphs-title": "''This message is currently unused because wikidata.rawgraphs.io is down, though it may be used again in the future.''\n\nTitle of link message in the footer link dropdown",
 	"wdqs-app-result-embed": "Link message in the footer link dropdown",
@@ -79,6 +79,9 @@
 	"wdqs-app-result-csv": "Link message in the footer download dropdown",
 	"wdqs-app-result-svg": "Link message in the footer download dropdown",
 	"wdqs-app-result-html": "Link message in the footer download dropdown",
+	"wdqs-app-result-geojson": "Link message in the footer download dropdown",
+	"wdqs-app-result-gpx": "Link message in the footer download dropdown",
+	"wdqs-app-result-kml": "Link message in the footer download dropdown",
 	"wdqs-app-shorturl-page-title": "Title of link message on the left side of the editor",
 	"wdqs-app-editor-placeholder": "Placeholder message in editor box.\n\nThis message has to be displayed left to right. If you are translating into a right-to-left language, you shouldn't write the name \"SPARQL\" in Latin letters.",
 	"wdqs-app-editor-addprefixes": "Button message in the prefix menu",
@@ -152,5 +155,7 @@
 	"wdqs-embed-button-edit-code-title": "Title for the Edit Code button in embed",
 	"wdqs-embed-explorer-button-incoming": "Title for button to show incoming links",
 	"wdqs-embed-explorer-button-outgoing": "Title for button to show outgoing links",
+	"wdqs-app-blazegraph-deprecation-banner-content": "Message in the top banner explaining the migration away from Blazegraph to QLever. Meant to be shown on the Blazegraph endpoint.",
+	"wdqs-app-qlever-migration-banner-content": "Message in the top banner explaining the migration to QLever. Meant to be shown on the QLever endpoint.",
 	"wdqs-app-graph-split-banner-content": "Message in a banner about the graph split, linking to the announcement."
 }

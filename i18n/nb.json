@@ -37,7 +37,6 @@
 	"wdqs-app-help-examples": "Eksempelspørringer",
 	"wdqs-app-query-builder-name": "Spørringsbygger",
 	"wdqs-app-query-builder-banner-content": "Trenger du hjelp til å opprette en spørring? Med den nye <a>spørringsbyggeren</a> kan du lage spørringer uten å skrive SPARQL selv.",
-	"wdqs-app-query-builder-example-banner-content": "Med <a>spørrebyggeren</a> kan du opprette spørringer uten å måtte skrive SPARQL.",
 	"wdqs-app-help-datamodel": "RDF-datamodell",
 	"wdqs-app-help-prefixes": "Liste over prefikser",
 	"wdqs-app-help-copy": "Lisensinformasjon",
@@ -69,6 +68,9 @@
 	"wdqs-app-result-csv": "CSV-fil",
 	"wdqs-app-result-svg": "SVG-bilde",
 	"wdqs-app-result-html": "HTML-tabell",
+	"wdqs-app-result-geojson": "GeoJSON-fil",
+	"wdqs-app-result-gpx": "GPX-fil",
+	"wdqs-app-result-kml": "KML-fil",
 	"wdqs-app-shorturl-page-title": "Kort URL til denne siden",
 	"wdqs-app-editor-placeholder": "(Sett inn en SPARQL-spørring eller velg et spørringseksempel)",
 	"wdqs-app-editor-addprefixes": "Legg til standardprefikser",
@@ -141,5 +143,6 @@
 	"wdqs-embed-button-edit-code": "Rediger SPARQL",
 	"wdqs-embed-button-edit-code-title": "Rediger denne spørringen med SPARQL-redigereren",
 	"wdqs-embed-explorer-button-incoming": "Vis lenker inn",
-	"wdqs-embed-explorer-button-outgoing": "Vis lenker ut"
+	"wdqs-embed-explorer-button-outgoing": "Vis lenker ut",
+	"wdqs-app-graph-split-banner-content": "Inkluderer spørringen elementer som beskriver vitenskapelige artikler? Da påvirker grafsplitten spørringen din. Lær mer om dette på <a href=\"https://www.wikidata.org/wiki/Wikidata:SPARQL_query_service/WDQS_graph_split\">denne hjelpesiden</a>."
 }

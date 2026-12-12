@@ -42,7 +42,6 @@
 	"wdqs-app-help-examples": "Esimerkkikyselyt",
 	"wdqs-app-query-builder-name": "Kyselyrakentaja",
 	"wdqs-app-query-builder-banner-content": "Tarvitsetko apua kyselyn luomisessa? Voit tehdä kyselyitä ilman SPARQL:in kirjoitusta uudessa <a>Kyselyin rakennustyökalussa</a>.",
-	"wdqs-app-query-builder-example-banner-content": "Voit luoda kyselyitä ilman SPARQL:in kirjoittamista <a>Kyselyrakentajassa</a>",
 	"wdqs-app-help-datamodel": "RDF-tietomalli",
 	"wdqs-app-help-prefixes": "Luettelo etuliitteistä",
 	"wdqs-app-help-copy": "Tietoa lisenssistä",
@@ -74,8 +73,11 @@
 	"wdqs-app-result-csv": "CSV-tiedosto",
 	"wdqs-app-result-svg": "SVG-kuva",
 	"wdqs-app-result-html": "HTML-taulukko",
+	"wdqs-app-result-geojson": "GeoJSON-tiedosto",
+	"wdqs-app-result-gpx": "GPX-tiedosto",
+	"wdqs-app-result-kml": "KML-tiedosto",
 	"wdqs-app-shorturl-page-title": "Lyhyt URL-osoite tälle sivulle",
-	"wdqs-app-editor-placeholder": "(Tuo SPARQL-kysely tai valitse esimerkkikysely)",
+	"wdqs-app-editor-placeholder": "(Lisää SPARQL-kysely tai valitse esimerkkikysely)",
 	"wdqs-app-editor-addprefixes": "Lisää perusetuliitteet",
 	"wdqs-app-resultbrowser-response-summary": "$1 {{PLURAL:$1|tulos|tulosta}} ajassa $2&nbsp;ms",
 	"wdqs-app-resultbrowser-stabilize": "Vakauta verkko",
@@ -147,5 +149,7 @@
 	"wdqs-embed-button-edit-code-title": "Muokkaa tätä kyselyä SPARQL-muokkaimella",
 	"wdqs-embed-explorer-button-incoming": "Näytä saapuvat linkit",
 	"wdqs-embed-explorer-button-outgoing": "Näytä lähtevät linkit",
-	"wdqs-app-graph-split-banner-content": "Sisältääkö kyselysi tieteellisiä artikkeleita kuvaavia kohteita? Tuleva graafin jako tulee vaikuttamaan sinuun. Lisätietoja löytyy <a href=\"https://www.wikidata.org/wiki/Special:MyLanguage/Wikidata:SPARQL_query_service/WDQS_backend_update/September_2024_scaling_update\">tästä ilmoituksesta</a>."
+	"wdqs-app-blazegraph-deprecation-banner-content": "<p>Olemme siirtäneet Wikidatan kyselypalvelun osoitteeseen <a href=\"https://query-next.wikidata.org/\">query-next.wikidata.org</a> parantaaksemme kyselypalvelun vakautta, suorituskykyä ja kestävyyttä.<p>Voit edelleen suorittaa kyselyitä vanhalla versiolla jonkin aikaa täällä, mutta huomaa, että tämä verkkotunnus uudelleenohjataan pian uuteen sijaintiin.<p>Wikidatan kyselypalvelu käyttää edelleen SPARQLia, mutta kyselyitä saattaa olla tarpeen päivittää, jotta ne toimivat uudessa palvelussa. Lisätietoja kyselyiden päivittämisestä uutta Wikidatan kyselypalvelua varten löytyy <a href=\"https://www.wikidata.org/wiki/Wikidata:SPARQL_query_service/WDQS_backend_update/Migrate\">Migration Guidesta</a>.",
+	"wdqs-app-qlever-migration-banner-content": "<p>Tervetuloa käyttämään Wikidatan kyselypalvelun uutta versiota.<p>Voit suorittaa kyselyitä Wikidatassa SPARQLilla, kuten kyselypalvelun vanhassakin versiossa, mutta kyselyitä saattaa olla tarpeen päivittää, jotta ne toimivat uudessa palvelussa. Lisätietoja kyselyiden päivittämisestä uutta Wikidatan kyselypalvelua varten löytyy <a href=\"https://www.wikidata.org/wiki/Wikidata:SPARQL_query_service/WDQS_backend_update/Migrate\">oppaastamme</a>.<p><a href=\"https://query.wikidata.org/\">.Vanha kyselypalvelu</a> käytettävissä vielä rajoitetun ajan.",
+	"wdqs-app-graph-split-banner-content": "Sisältääkö kyselysi tieteellisiä artikkeleita kuvaavia kohteita? Graafin jako vaikuttaa kyselyihisi. Lisätietoja tästä löytyy <a href\n=\"https://www.wikidata.org/wiki/Wikidata:SPARQL_query_service/WDQS_graph_split\">ohjesivulta</a>."
 }

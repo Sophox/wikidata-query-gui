@@ -14,15 +14,16 @@
 			"NikosLikomitros",
 			"Nikosgranturismogt",
 			"Norhorn",
-			"Stam.nikos"
+			"Stam.nikos",
+			"Warudo"
 		]
 	},
 	"wdqs-app-button-examples": "Παραδείγματα",
 	"wdqs-app-button-prefixes": "Προθέματα",
-	"wdqs-app-button-more-tools": "περισσότερα εργαλεία",
+	"wdqs-app-button-more-tools": "Περισσότερα εργαλεία",
 	"wdqs-app-button-help": "Βοήθεια",
 	"wdqs-app-button-run": "Εκτέλεση",
-	"wdqs-app-button-run-title": "Εκτέλεση ερωτήματος (<CTRL> + <ENTER>)",
+	"wdqs-app-button-run-title": "Εκτέλεση ερωτήματος (CTRL + ENTER)",
 	"wdqs-app-button-cancel-title": "Ακύρωση ερωτήματος (CTRL + ESC)",
 	"wdqs-app-button-clear": "Εκκαθάριση",
 	"wdqs-app-button-clear-title": "Εκκαθάριση ερωτήματος",
@@ -45,7 +46,6 @@
 	"wdqs-app-help-examples": "Παραδείγματα Ερωτημάτων",
 	"wdqs-app-query-builder-name": "Εργαλείο δημιουργίας ερωτημάτων",
 	"wdqs-app-query-builder-banner-content": "Χρειάζεστε βοήθεια για τη δημιουργία ενός ερωτήματος; Μπορείτε να δημιουργήσετε ερωτήματα χωρίς να χρειάζεται να γράψετε SPARQL στο νέο <a>Εργαλείο Δημιουργίας Ερωτημάτων</a>.",
-	"wdqs-app-query-builder-example-banner-content": "Μπορείτε να δημιουργήσετε ερωτήματα χωρίς να χρειάζεται να γράψετε SPARQL στο <a>Εργαλείο Δημιουργίας Ερωτημάτων</a>",
 	"wdqs-app-help-datamodel": "Μοντέλο Δεδομένων RDF",
 	"wdqs-app-help-prefixes": "Κατάλογος προθεμάτων",
 	"wdqs-app-help-copy": "Πληροφορίες αδειοδότησης",
@@ -77,10 +77,13 @@
 	"wdqs-app-result-csv": "Αρχείο CSV",
 	"wdqs-app-result-svg": "Εικόνα SVG",
 	"wdqs-app-result-html": "Πίνακας HTML",
+	"wdqs-app-result-geojson": "Αρχείο GeoJSON",
+	"wdqs-app-result-gpx": "Αρχείο GPX",
+	"wdqs-app-result-kml": "Αρχείο KML",
 	"wdqs-app-shorturl-page-title": "Σύντομο URL γι' αυτή τη σελίδα",
 	"wdqs-app-editor-placeholder": "(Εισαγάγετε ένα ερώτημα SPARQL ή να διαλέξτε ένα παράδειγμα ερωτήματος)",
 	"wdqs-app-editor-addprefixes": "Προσθήκη Standard Προθεμάτων",
-	"wdqs-app-resultbrowser-response-summary": "$1 {{PLURAL:$1|αποτέλεσμα|αποτελέσματα}} στο $2&nbsp;ms",
+	"wdqs-app-resultbrowser-response-summary": "$1 {{PLURAL:$1|αποτέλεσμα|αποτελέσματα}} σε $2&nbsp;ms",
 	"wdqs-app-resultbrowser-stabilize": "Σταθεροποίηση του δικτύου",
 	"wdqs-app-resultbrowser-hierarchical-lr": "Ιεραρχική διάταξη από αριστερά προς τα δεξιά",
 	"wdqs-app-resultbrowser-hierarchical-ud": "Ιεραρχική διάταξη πάνω προς τα κάτω",
@@ -150,5 +153,7 @@
 	"wdqs-embed-button-edit-code-title": "Επεξεργασία καταχώρησης με τον επεξεργαστή SPARQL",
 	"wdqs-embed-explorer-button-incoming": "Εμφάνιση ερχόμενων συνδέσμων",
 	"wdqs-embed-explorer-button-outgoing": "Εμφάνιση εξωτερικών συνδέσμων",
-	"wdqs-app-graph-split-banner-content": "Το ερώτημά σας περιλαμβάνει στοιχεία που περιγράφουν επιστημονικά άρθρα; Ο επερχόμενος διαχωρισμός γραφήματος θα σας επηρεάσει. Μάθετε περισσότερα σχετικά με <a href=\"https://www.wikidata.org/wiki/Special:MyLanguage/Wikidata:SPARQL_query_service/WDQS_backend_update/September_2024_scaling_update\">αυτήν την ανακοίνωση</a> ."
+	"wdqs-app-blazegraph-deprecation-banner-content": "Η υπηρεσία ερωτημάτων Wikidata θα <a href=\"https://www.wikidata.org/wiki/Wikidata:SPARQL_query_service/WDQS_backend_update\">μεταφερθεί μακριά από το Blazegraph</a>. Βοηθήστε μας να δοκιμάσουμε το νέο backend στο <a href=\"https://query-next.wikidata.org/\">query-next.wikidata.org</a> .",
+	"wdqs-app-qlever-migration-banner-content": "Καλώς ορίσατε στην έκδοση <b>QLever</b> της Υπηρεσίας Ερωτημάτων Wikidata. Το QLever χρησιμοποιεί την ίδια γλώσσα SPARQL με το Blazegraph. Ωστόσο, δεν περιλαμβάνει αυτόματα προθέματα ή την <a href=\"https://wikitech.wikimedia.org/wiki/Wikidata_Query_Service/Migration/label_and_mwapi_service_replacement_evaluation\">υπηρεσία ετικετών</a>. Θα χρειαστεί να ενημερώσετε τα ερωτήματά σας ανάλογα.<br> Χρειάζεστε την έκδοση Blazegraph; Επισκεφθείτε το <a href=\"https://query.wikidata.org/\">query.wikidata.org</a>.",
+	"wdqs-app-graph-split-banner-content": "Το ερώτημά σας περιλαμβάνει στοιχεία που περιγράφουν επιστημονικά άρθρα; Ο διαχωρισμός γραφήματος θα επηρεάσει τα ερωτήματά σας. Μάθετε περισσότερα σχετικά με αυτό σε αυτήν τη<a href=\"https://www.wikidata.org/wiki/Special:MyLanguage/Wikidata:SPARQL_query_service/WDQS_backend_update/September_2024_scaling_update\">σελίδα βοήθειας</a>."
 }

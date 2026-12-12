@@ -10,6 +10,7 @@
 			"Irus",
 			"Kareyac",
 			"Laboramus",
+			"Mitte27",
 			"Movses",
 			"Nitch",
 			"Okras",
@@ -48,7 +49,6 @@
 	"wdqs-app-help-examples": "Примеры запросов",
 	"wdqs-app-query-builder-name": "Конструктор запросов",
 	"wdqs-app-query-builder-banner-content": "Вам нужна помощь в создании запроса?\nВы можете создавать запросы без написания SPARQL в новом конструкторе запросов.",
-	"wdqs-app-query-builder-example-banner-content": "Вы можете создавать запросы без написания SPARQL в новом конструкторе запросов.",
 	"wdqs-app-help-datamodel": "Модель данных RDF",
 	"wdqs-app-help-prefixes": "Список префиксов",
 	"wdqs-app-help-copy": "Информация о лицензировании",
@@ -80,6 +80,9 @@
 	"wdqs-app-result-csv": "CSV-файл",
 	"wdqs-app-result-svg": "Изображение SVG",
 	"wdqs-app-result-html": "HTML-таблица",
+	"wdqs-app-result-geojson": "GeoJSON-файл",
+	"wdqs-app-result-gpx": "GPX-файл",
+	"wdqs-app-result-kml": "KML-файл",
 	"wdqs-app-shorturl-page-title": "Короткий URL-адрес к этой странице",
 	"wdqs-app-editor-placeholder": "(Введите запрос на SPARQL или выберите один из примеров)",
 	"wdqs-app-editor-addprefixes": "Добавить стандартные префиксы",
@@ -152,5 +155,6 @@
 	"wdqs-embed-button-edit-code": "Изменить SPARQL-код",
 	"wdqs-embed-button-edit-code-title": "Изменить этот запрос с помощью SPARQL-редактора",
 	"wdqs-embed-explorer-button-incoming": "Показать входящие ссылки",
-	"wdqs-embed-explorer-button-outgoing": "Показать исходящие ссылки"
+	"wdqs-embed-explorer-button-outgoing": "Показать исходящие ссылки",
+	"wdqs-app-graph-split-banner-content": "Включает ли ваш запрос элементы, описывающие научные статьи? Разделение графа влияет на ваши запросы. Подробнее об этом вы можете узнать на этой <a href=\"https://www.wikidata.org/wiki/Wikidata:SPARQL_query_service/WDQS_graph_split\">странице справки</a>."
 }

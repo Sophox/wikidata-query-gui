@@ -35,7 +35,6 @@
 	"wdqs-app-help-examples": "Contoh Pertanyaan",
 	"wdqs-app-query-builder-name": "Pembina Pertanyaan",
 	"wdqs-app-query-builder-banner-content": "Adakah anda memerlukan bantuan mencipta pertanyaan? Anda boleh membina pertanyaan tanpa menulis SPARQL dalam <a>Pembina Pertanyaan</a> baru.",
-	"wdqs-app-query-builder-example-banner-content": "Anda boleh mencipta pertanyaan tanpa menulis SPARQL dalam <a>Pembina Pertanyaan</a>",
 	"wdqs-app-help-datamodel": "Model Data RDF",
 	"wdqs-app-help-prefixes": "Senarai awalan",
 	"wdqs-app-help-copy": "Maklumat perlesenan",
@@ -67,6 +66,9 @@
 	"wdqs-app-result-csv": "Fail CSV",
 	"wdqs-app-result-svg": "Imej SVG",
 	"wdqs-app-result-html": "Jadual HTML",
+	"wdqs-app-result-geojson": "Fail GeoJSON",
+	"wdqs-app-result-gpx": "Fail GPX",
+	"wdqs-app-result-kml": "Fail KML",
 	"wdqs-app-shorturl-page-title": "URL singkat ke halaman ini",
 	"wdqs-app-editor-placeholder": "(Masukkan kueri SPARQL atau pilih contoh kueri)",
 	"wdqs-app-editor-addprefixes": "Tambah Awalan Standard",
@@ -139,5 +141,8 @@
 	"wdqs-embed-button-edit-code": "Sunting SPARQL",
 	"wdqs-embed-button-edit-code-title": "Sunting pertanyaan ini dengan penyunting SPARQL",
 	"wdqs-embed-explorer-button-incoming": "Tunjuk pautan masuk",
-	"wdqs-embed-explorer-button-outgoing": "Tunjuk pautan keluar"
+	"wdqs-embed-explorer-button-outgoing": "Tunjuk pautan keluar",
+	"wdqs-app-blazegraph-deprecation-banner-content": "<p>Kami telah memindahkan Perkhidmatan Pertanyaan Wikidata ke <a href=\"https://query-next.wikidata.org/\">query-next.wikidata.org</a> untuk meningkatkan kestabilan jangka masa panjang, prestasi dan kemampanan akses pertanyaan ke Wikidata.<p> Anda masih boleh membuat pertanyaan pada versi lama bagi masa terhad di sini, tetapi tolong ambil perhatian yang domain ini akan dilencongkan ke lokasi baharu tidak lama lagi.<p> Perkhidmatan Pertanyaan Wikidata yang baharu masih menggunakan SPARQL; namun, anda perlu mengemas kini pertanyaan anda untuk perkhidmatan baharu tersebut. Untuk mengetahui cara mengemas kini pertanyaan anda untuk Perkhidmatan Pertanyaan Wikidata yang baharu, lawati <a href=\"https://www.wikidata.org/wiki/Wikidata:SPARQL_query_service/WDQS_backend_update/Migrate\">Panduan Penghijrahan</a>.",
+	"wdqs-app-qlever-migration-banner-content": "<p>Selamat datang ke versi baharu Perkhidmatan Pertanyaan Wikidata.<p> Sama seperti versi lama, anda boleh membuat pertanyaan di Wikidata menggunakan SPARQL, namun anda perlu mengemas kini pertanyaan anda untuk perkhidmatan baharu tersebt. Untuk mengetahui cara mengemas kini pertanyaan anda untuk Perkhidmatan Pertanyaan Wikidata baharu, lawati <a href=\"https://www.wikidata.org/wiki/Wikidata:SPARQL_query_service/WDQS_backend_update\">panduan berguna</a> yang disediakan oleh kami.<p>Untuk masa yang terhad, anda masih boleh mengakses <a href=\"https://query.wikidata.org/\">Perkhidmatan Pertanyaan lama</a> tersebut.",
+	"wdqs-app-graph-split-banner-content": "Adakah pertanyaan anda termasuk Item yang menerangkan rencana saintifik? Pemisahan graf mempengaruhi pertanyaan anda. Sila ketahui lebih lanjut mengenainya di <a href=\"https://www.wikidata.org/wiki/Wikidata:SPARQL_query_service/WDQS_graph_split\">laman bantuan</a> ini."
 }

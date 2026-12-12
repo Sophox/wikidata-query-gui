@@ -37,7 +37,6 @@
 	"wdqs-app-help-examples": "Example Queries",
 	"wdqs-app-query-builder-name": "Query Builder",
 	"wdqs-app-query-builder-banner-content": "Do you need help creating a query? You can build queries without having to write SPARQL in the new <a>Query Builder</a>.",
-	"wdqs-app-query-builder-example-banner-content": "You can create queries without having to write SPARQL in the <a>Query Builder</a>",
 	"wdqs-app-help-datamodel": "RDF Data Model",
 	"wdqs-app-help-prefixes": "List of prefixes",
 	"wdqs-app-help-copy": "Licensing information",
@@ -69,6 +68,9 @@
 	"wdqs-app-result-csv": "CSV file",
 	"wdqs-app-result-svg": "SVG Image",
 	"wdqs-app-result-html": "HTML table",
+	"wdqs-app-result-geojson": "GeoJSON file",
+	"wdqs-app-result-gpx": "GPX file",
+	"wdqs-app-result-kml": "KML file",
 	"wdqs-app-shorturl-page-title": "Short URL to this page",
 	"wdqs-app-editor-placeholder": "(Input a SPARQL query or choose a query example)",
 	"wdqs-app-editor-addprefixes": "Add Standard Prefixes",
@@ -142,5 +144,7 @@
 	"wdqs-embed-button-edit-code-title": "Edit this query with the SPARQL editor",
 	"wdqs-embed-explorer-button-incoming": "Show incoming links",
 	"wdqs-embed-explorer-button-outgoing": "Show outgoing links",
-	"wdqs-app-graph-split-banner-content": "Does your query include Items describing scientific articles? The upcoming graph split will affect you. Please learn more about it in <a href=\"https://www.wikidata.org/wiki/Special:MyLanguage/Wikidata:SPARQL_query_service/WDQS_backend_update/September_2024_scaling_update\">this announcement</a>."
+	"wdqs-app-blazegraph-deprecation-banner-content": "<p>We have migrated the Wikidata Query Service to <a href=\"https://query-next.wikidata.org/\">query-next.wikidata.org</a> to increase the long-term stability, performance, and sustainability of query access to Wikidata.<p>You can still query on the old version for a limited time here, but please note that this domain will soon redirect to the new location.<p>The new Wikidata Query Service still uses SPARQL; however, you will need to update your queries for the new service. To learn how to update your queries for the new Wikidata Query Service, visit the <a href=\"https://www.wikidata.org/wiki/Wikidata:SPARQL_query_service/WDQS_backend_update/Migrate\">Migration Guide</a>.",
+	"wdqs-app-qlever-migration-banner-content": "<p>Welcome to the new version of the Wikidata Query Service.<p>Similar to the old version, you can query Wikidata using SPARQL; however, you will need to update your queries for the new service. To learn how to update your queries for the new Wikidata Query Service, visit our <a href=\"https://www.wikidata.org/wiki/Wikidata:SPARQL_query_service/WDQS_backend_update/Migrate\">helpful guide</a>.<p>For a limited time, you can still access the <a href=\"https://query.wikidata.org/\">old Query Service</a>.",
+	"wdqs-app-graph-split-banner-content": "Does your query include Items describing scientific articles? The graph split affects your queries. Please learn more about it on this <a href=\"https://www.wikidata.org/wiki/Wikidata:SPARQL_query_service/WDQS_graph_split\">help page</a>."
 }

@@ -6,6 +6,7 @@
 			"Mjälten",
 			"Rockyfelle",
 			"Sabelöga",
+			"Stefan2255",
 			"Sturban",
 			"WikiPhoenix",
 			"Yupik"
@@ -39,7 +40,6 @@
 	"wdqs-app-help-examples": "Exempelförfrågan",
 	"wdqs-app-query-builder-name": "Sökfrågebyggare",
 	"wdqs-app-query-builder-banner-content": "Behöver du hjälp med att skapa en sökfråga? Du kan bygga sökfrågor utan att behöva skriva SPARQL med den nya <a>Sökfrågebyggaren</a>.",
-	"wdqs-app-query-builder-example-banner-content": "Du kan skapa sökfrågor utan att behöva skriva SPARQL med <a>Sökfrågebyggaren</a>",
 	"wdqs-app-help-datamodel": "RDF-datamodell",
 	"wdqs-app-help-prefixes": "Lista över prefix",
 	"wdqs-app-help-copy": "Licensinformation",
@@ -71,6 +71,9 @@
 	"wdqs-app-result-csv": "CSV-fil",
 	"wdqs-app-result-svg": "SVG-bild",
 	"wdqs-app-result-html": "HTML-tabell",
+	"wdqs-app-result-geojson": "JSON-fil",
+	"wdqs-app-result-gpx": "GPX-fil",
+	"wdqs-app-result-kml": "KML-fil",
 	"wdqs-app-shorturl-page-title": "Kort webbadress till denna sida",
 	"wdqs-app-editor-placeholder": "(Skriv en SPARQL-fråga eller välj ett exempel)",
 	"wdqs-app-editor-addprefixes": "Lägg till standardprefix",
@@ -127,6 +130,7 @@
 	"wdqs-ve-sb-suggestions": "Förslag",
 	"wdqs-ve-sb-other": "Övrigt",
 	"wdqs-action-query": "Bearbetar förfrågan",
+	"wdqs-action-stop-query": "Sökningen avbröts",
 	"wdqs-action-render": "Renderar resultat",
 	"wdqs-action-error-display": "Det gick inte att visa resultatet",
 	"wdqs-action-timeout": "Förfrågan nådde tidsgränsen",
@@ -143,5 +147,5 @@
 	"wdqs-embed-button-edit-code-title": "Redigera denna fråga med SPARQL-redigeraren",
 	"wdqs-embed-explorer-button-incoming": "Visa inkommande länkar",
 	"wdqs-embed-explorer-button-outgoing": "Visa utgående länkar",
-	"wdqs-app-graph-split-banner-content": "Innehåller din fråga artiklar som beskriver vetenskapliga artiklar? Den kommande grafdelningen kommer att påverka dig. Läs mer om det i <a href=\"https://www.wikidata.org/wiki/Special:MyLanguage/Wikidata:SPARQL_query_service/WDQS_backend_update/September_2024_scaling_update\">detta tillkännagivande</a> ."
+	"wdqs-app-graph-split-banner-content": "\nInnehåller din fråga artiklar som beskriver vetenskapliga artiklar? Grafuppdelningen påverkar dina frågor. Läs mer om det på den här <a href=\"https://www.wikidata.org/wiki/Wikidata:SPARQL_query_service/WDQS_graph_split\">hjälpsidan</a>."
 }

@@ -33,7 +33,6 @@
 	"wdqs-app-help-examples": "Consultas de exemplo",
 	"wdqs-app-query-builder-name": "Generator de consultas",
 	"wdqs-app-query-builder-banner-content": "Ha tu besonio de auxilio pro crear un consulta? Tu pote crear consultas sin scriber codice SPARQL in le nove <a>generator de consultas</a>.",
-	"wdqs-app-query-builder-example-banner-content": "Tu pote crear consultas sin scriber codice SPARQL in le <a>generator de consultas</a>.",
 	"wdqs-app-help-datamodel": "Modello de datos RDF",
 	"wdqs-app-help-prefixes": "Lista de prefixos",
 	"wdqs-app-help-copy": "Information de licentia",
@@ -65,6 +64,9 @@
 	"wdqs-app-result-csv": "File CSV",
 	"wdqs-app-result-svg": "Imagine SVG",
 	"wdqs-app-result-html": "Tabella HTML",
+	"wdqs-app-result-geojson": "File GeoJSON",
+	"wdqs-app-result-gpx": "File GPX",
+	"wdqs-app-result-kml": "File KML",
 	"wdqs-app-shorturl-page-title": "URL curte a iste pagina",
 	"wdqs-app-editor-placeholder": "(Entra un consulta SPARQL o selige un exemplo de consulta)",
 	"wdqs-app-editor-addprefixes": "Adjunger prefixos standard",
@@ -138,5 +140,5 @@
 	"wdqs-embed-button-edit-code-title": "Modificar iste consulta con le editor SPARQL",
 	"wdqs-embed-explorer-button-incoming": "Monstrar ligamines entrante",
 	"wdqs-embed-explorer-button-outgoing": "Monstrar ligamines sortiente",
-	"wdqs-app-graph-split-banner-content": "Include tu consulta elementos que describe articulos scientific? Le imminente separation del graphicos te concernera. Per favor lege plus sur illo in <a href=\"https://www.wikidata.org/wiki/Special:MyLanguage/Wikidata:SPARQL_query_service/WDQS_backend_update/September_2024_scaling_update\">iste annuncio</a>."
+	"wdqs-app-graph-split-banner-content": "Include tu consulta elementos que describe articulos scientific? Le separation del graphicos affecta tu consultas. Per favor lege plus sur iste <a href=\"https://www.wikidata.org/wiki/Wikidata:SPARQL_query_service/WDQS_graph_split\">pagina de adjuta</a>."
 }

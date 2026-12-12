@@ -1,6 +1,8 @@
 {
 	"@metadata": {
 		"authors": [
+			"Chpol",
+			"Derugon",
 			"Djiboun",
 			"Fitoschido",
 			"Gomoko",
@@ -45,7 +47,6 @@
 	"wdqs-app-help-examples": "Exemples de requêtes",
 	"wdqs-app-query-builder-name": "Constructeur de requête",
 	"wdqs-app-query-builder-banner-content": "Avez-vous besoin d’aide pour créer une requête ? Vous pouvez construire des requêtes sans avoir à écrire du SPARQL dans le nouveau <a>Constructeur de requêtes</a>.",
-	"wdqs-app-query-builder-example-banner-content": "Vous pouvez créer des requêtes sans avoir à écrire de SPARQL dans le <a>Constructeur de requêtes</a>.",
 	"wdqs-app-help-datamodel": "Modèle de données RDF",
 	"wdqs-app-help-prefixes": "Liste de préfixes",
 	"wdqs-app-help-copy": "Informations sur les conditions de licence",
@@ -77,6 +78,9 @@
 	"wdqs-app-result-csv": "Fichier CSV",
 	"wdqs-app-result-svg": "Image SVG",
 	"wdqs-app-result-html": "Tableau HTML",
+	"wdqs-app-result-geojson": "Fichier GeoJSON",
+	"wdqs-app-result-gpx": "Fichier GPX",
+	"wdqs-app-result-kml": "Fichier KML",
 	"wdqs-app-shorturl-page-title": "URL courte de cette page",
 	"wdqs-app-editor-placeholder": "(Entrez une requête SPARQL ou choisissez un exemple de requête)",
 	"wdqs-app-editor-addprefixes": "Ajouter des préfixes standards",
@@ -150,5 +154,5 @@
 	"wdqs-embed-button-edit-code-title": "Modifier cette requête avec l’éditeur SPARQL",
 	"wdqs-embed-explorer-button-incoming": "Afficher les liens entrants",
 	"wdqs-embed-explorer-button-outgoing": "Afficher les liens sortants",
-	"wdqs-app-graph-split-banner-content": "Votre requête inclut-elle des éléments décrivant des articles scientifiques ? La division du graphique à venir vous concernera. Veuillez en apprendre plus à ce sujet dans <a href=\"https://www.wikidata.org/wiki/Special:MyLanguage/Wikidata:SPARQL_query_service/WDQS_backend_update/September_2024_scaling_update\">cette annonce</a> ."
+	"wdqs-app-graph-split-banner-content": "Votre requête inclut-elle des éléments décrivant des articles scientifiques ? La division du graphe concerne vos requêtes. Veuillez en apprendre plus à ce sujet sur cette <a href=\"https://www.wikidata.org/wiki/Wikidata:SPARQL_query_service/WDQS_graph_split\">page d’aide</a>."
 }

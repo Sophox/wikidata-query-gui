@@ -3,6 +3,7 @@
 		"authors": [
 			"Kly",
 			"LNDDYL",
+			"LowensteinYang",
 			"捍粵者",
 			"蘭斯特"
 		]
@@ -35,7 +36,6 @@
 	"wdqs-app-help-examples": "範例查詢",
 	"wdqs-app-query-builder-name": "查詢建置器",
 	"wdqs-app-query-builder-banner-content": "您需要協助來建立查詢嗎？在新的<a>查詢建置器</a>您可以不必編寫 SPARQL 來建置查詢。",
-	"wdqs-app-query-builder-example-banner-content": "您可以不必在<a>查詢建置器</a>編寫 SPARQL 來建立查詢",
 	"wdqs-app-help-datamodel": "RDF 資料模型",
 	"wdqs-app-help-prefixes": "前綴清單",
 	"wdqs-app-help-copy": "授權條款",
@@ -67,6 +67,9 @@
 	"wdqs-app-result-csv": "CSV 檔案",
 	"wdqs-app-result-svg": "SVG 圖片",
 	"wdqs-app-result-html": "HTML 表格",
+	"wdqs-app-result-geojson": "GeoJSON 檔案",
+	"wdqs-app-result-gpx": "GPX 檔案",
+	"wdqs-app-result-kml": "KML 檔案",
 	"wdqs-app-shorturl-page-title": "連至此頁面的短網址",
 	"wdqs-app-editor-placeholder": "(輸入 SPARQL 查詢或選擇查詢範例)",
 	"wdqs-app-editor-addprefixes": "增加標準前綴",
@@ -140,5 +143,7 @@
 	"wdqs-embed-button-edit-code-title": "以 SPARQL 編輯器來編輯此查詢",
 	"wdqs-embed-explorer-button-incoming": "顯示導入連結",
 	"wdqs-embed-explorer-button-outgoing": "顯示導出連結",
-	"wdqs-app-graph-split-banner-content": "您的查詢項目是否包含描述科學內容的條目？即將出現的圖表分割會對此產生影響。請透過<a href=\"https://www.wikidata.org/wiki/Special:MyLanguage/Wikidata:SPARQL_query_service/WDQS_backend_update/September_2024_scaling_update\">此公告</a>來了解更多。"
+	"wdqs-app-blazegraph-deprecation-banner-content": "<p>我們已將維基數據查詢服務遷移至 <a href=\"https://query-next.wikidata.org/\">query-next.wikidata.org</a>，以提升維基數據查詢存取的長期穩定性、效能及永續性。<p>您仍可在有限時間內透過此處查詢舊版本，但請注意，此網域即將重定向至新位置。<p>新的維基數據查詢服務仍使用SPARQL；不過，您需要針對新服務更新您的查詢。如需了解如何針對新的維基數據查詢服務更新您的查詢，請參閱 <a href=\"https://www.wikidata.org/wiki/Wikidata:SPARQL_query_service/WDQS_backend_update/Migrate\">遷移指南</a>。",
+	"wdqs-app-qlever-migration-banner-content": "<p>歡迎使用新版維基數據查詢服務。<p>與舊版類似，您可以使用SPARQL查詢維基數據；不過，您需要針對新服務更新您的查詢。若要了解如何針對新版維基數據查詢服務更新您的查詢，請參閱我們的 <a href=\"https://www.wikidata.org/wiki/Wikidata:SPARQL_query_service/WDQS_backend_update/Migrate\">實用指南</a>。<p>在有限的時間內，您仍可存取 <a href=\"https://query.wikidata.org/\">舊版查詢服務</a>。",
+	"wdqs-app-graph-split-banner-content": "您的查詢項目是否包含描述科學內容的條目？圖表分割會影響到您的查詢。請透過<a href=\"https://www.wikidata.org/wiki/Wikidata:SPARQL_query_service/WDQS_graph_split\">說明頁面</a>來了解更多。"
 }

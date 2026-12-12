@@ -1,7 +1,9 @@
 {
   "api": {
     "sparql": {
-      "uri": "/sparql"
+      "uri": "/sparql",
+      "engine": "qlever",
+      "dataUpdatedSubject": "https://www.openstreetmap.org"
     },
     "wikibase": {
       "uri": "https://wiki.openstreetmap.org/w/api.php"
@@ -27,7 +29,10 @@
     "favicon": "favicon.ico",
     "copyrightUrl": "https://www.openstreetmap.org/copyright"
   },
+  "//bannerName": "No Wikidata banner (query-builder, graph-split, blazegraph-deprecation, qlever-migration) applies to Sophox",
   "bannerName": "",
+  "//disabledResultBrowsers": "Polestar (Graph builder) hard-codes wikidatasparql:// and its bundle uses eval, which the Content Security Policy blocks",
+  "disabledResultBrowsers": ["Polestar"],
   "prefixes": {},
   "localOverrides": {
     "api": {

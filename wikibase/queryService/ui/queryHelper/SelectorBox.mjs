@@ -1,0 +1,505 @@
+import { api as wikibaseQueryServiceApi } from '../../api/api.mjs';
+import { i18n } from '../../ui/i18n/i18n.mjs';
+import { createQueryTemplater } from './SelectorBoxQueryTemplater.mjs';
+
+export const SelectorBox = ( function ( $ ) {
+	'use strict';
+
+	const SPARQL_TIMEOUT = 4 * 1000;
+
+	/**
+	 * A selector box for selecting and changing properties and items
+	 *
+	 * @class wikibase.queryService.ui.queryHelper.SelectorBox
+	 * @license GNU GPL v2+
+	 *
+	 * @author Jonas Kress
+	 * @constructor
+	 * @param {wikibase.queryService.api.Wikibase} [api]
+	 * @param {wikibase.queryService.api.Sparql} sparqlApi
+	 */
+	function SELF( api, sparqlApi ) {
+		this._api = api || new wikibaseQueryServiceApi.Wikibase();
+		this._sparqlApi = sparqlApi;
+		this._queryTemplater = createQueryTemplater( sparqlApi.isBlazegraphCompatible() );
+	}
+
+	/**
+	 * @property {wikibase.queryService.api.Wikibase}
+	 * @private
+	 */
+	SELF.prototype._api = null;
+
+	/**
+	 * @property {wikibase.queryService.api.Sparql}
+	 * @private
+	 */
+	SELF.prototype._sparqlApi = null;
+
+	/**
+	 * @property {wikibase.queryService.ui.queryHelper.SparqlQuery}
+	 * @private
+	 */
+	SELF.prototype._query = null;
+
+	/**
+	 * @param {wikibase.queryService.ui.queryHelper.SparqlQuery} query
+	 */
+	SELF.prototype.setQuery = function ( query ) {
+		this._query = query;
+	};
+
+	/**
+	 * Add selector box to element
+	 *
+	 * @param {jQuery} $element
+	 * @param {Object} triple
+	 * @param {Function} listener a function called when value selected
+	 * @param {Object} toolbar {icon:callback}
+	 */
+	SELF.prototype.add = function ( $element, triple, listener, toolbar ) {
+		switch ( $element.data( 'type' ).toLowerCase() ) {
+			case 'number':
+				this._createInput( $element, listener, toolbar );
+				break;
+			default:
+				this._createSelect( $element, triple, listener, toolbar );
+		}
+	};
+
+	/**
+	 * @private
+	 * @param {jQuery} $element
+	 * @param {Function} [listener]
+	 * @param {Object.<string,Function>} [toolbar]
+	 */
+	SELF.prototype._createInput = function ( $element, listener, toolbar ) {
+		const $input = $( '<input>' ).attr( 'type', $element.data( 'type' ) );
+		const $close = this._getCloseButton();
+		const $toolbar = this._getToolbar( toolbar, $element );
+		const $content = $( '<div>' ).append( $close, ' ', $input, ' ', $toolbar );
+
+		$element.clickover( {
+			placement: 'bottom',
+			'global_close': false,
+			'html': true,
+			'sanitize': false,
+			'content': function () {
+				return $content;
+			}
+		} ).click( function ( e ) {
+			$input.val( $element.data( 'value' ) || '' );
+		} );
+
+		$input.on( 'keyup mouseup', function () {
+			if ( listener ) {
+				listener( $input.val() );
+			}
+		} );
+	};
+
+	/**
+	 * @private
+	 * @param {jQuery} $element
+	 * @param {Object} triple
+	 * @param {Function} [listener]
+	 * @param {Object.<string,Function>} [toolbar]
+	 */
+	SELF.prototype._createSelect = function ( $element, triple, listener, toolbar ) {
+		const self = this;
+		const $select = this._getSelectBox( $element );
+		const $close = this._getCloseButton();
+		const $toolbar = this._getToolbar( toolbar, $element );
+		const $content = $( '<div>' ).append( $close, ' ', $select, ' ', $toolbar );
+
+		if ( $element.children().length === 0 ) {
+			this._createSelectInline( $element, triple, listener );
+			return;
+		}
+
+		$element.clickover( {
+			placement: 'bottom',
+			'global_close': false,
+			'html': true,
+			'sanitize': false,
+			'content': function () {
+				return $content;
+			}
+		} ).click( function ( e ) {
+			$select.toggleClass( 'open' );
+
+			if ( !$select.data( 'select2' ) ) {
+				$.proxy( self._renderSelect2( $select, $element, triple ), self );
+			}
+
+			if ( $select.hasClass( 'open' ) ) {
+				if ( $element.data( 'auto_open' ) ) {
+					$select.data( 'select2' ).open();
+				}
+			}
+			return false;
+		} );
+
+		$select.change( function ( e ) {
+			if ( listener ) {
+				const id = $select.val();
+				const text = $select.find( 'option:selected' ).text();
+				const data = $element.data( 'items' );
+				const propertyId = data && data[id] && data[id].propertyId || null;
+
+				if ( propertyId ) {
+					listener( id, text, propertyId );
+				} else {
+					self._suggestPropertyId( id ).always( function ( propertyId ) {
+						listener( id, text, propertyId );
+					} );
+				}
+			}
+			$element.click();// hide clickover
+			$select.html( '' );
+		} );
+	};
+
+	/**
+	 * @private
+	 */
+	SELF.prototype._suggestPropertyId = function ( id ) {
+		const deferred = $.Deferred();
+		/* jshint multistr: true */
+		const query = 'SELECT ?id (COUNT(?id) AS ?count) WHERE { { SELECT ?id WHERE {\
+						?i ?prop <http://www.wikidata.org/entity/{ITEM_ID}>.\
+						?id <http://wikiba.se/ontology#directClaim> ?prop.\
+						?id <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://wikiba.se/ontology#Property>.\
+					}\
+					LIMIT 10000 } } GROUP BY ?id ORDER BY DESC(?count) LIMIT 1'
+			.replace( '{ITEM_ID}', id );
+
+		this._sparqlApi.query( query, ( SPARQL_TIMEOUT / 2 ) ).done( function ( data ) {
+
+			try {
+				deferred.resolve( data.results.bindings[0].id.value.split( '/' ).pop() );
+			} catch ( e ) {
+				deferred.reject();
+			}
+
+		} ).fail( function () {
+			deferred.reject();
+		} );
+
+		return deferred.promise();
+	};
+
+	/**
+	 * @private
+	 */
+	SELF.prototype._createSelectInline = function ( $element, triple, listener ) {
+		const $select = this._getSelectBox( $element );
+
+		$element.replaceWith( $select );
+		this._renderSelect2( $select, $element, triple );
+
+		$select.change( function ( e ) {
+			if ( listener ) {
+				const id = $select.val();
+				const data = $element.data( 'items' );
+				const propertyId = data && data[id] && data[id].propertyId || null;
+
+				listener( id, $select.find( 'option:selected' ).text(), propertyId );
+			}
+		} );
+
+	};
+
+	/**
+	 * @private
+	 */
+	SELF.prototype._getSelectBox = function ( $element ) {
+		const id = $element.data( 'id' );
+		const label = $element.text();
+
+		const $select = $( '<select>' );
+		if ( id ) {
+			$select.append( $( '<option>' ).attr( 'value', id ).text( label ) );
+		}
+
+		return $select;
+	};
+
+	/**
+	 * @private
+	 */
+	SELF.prototype._getCloseButton = function () {
+		return $( '<a href="#" data-dismiss="clickover">' ).append(
+			'<span class="glyphicon glyphicon-remove" aria-hidden="true"></span>' );
+	};
+
+	/**
+	 * @private
+	 * @param {Object.<string,Function>} [toolbar]
+	 * @param {jQuery} $element
+	 * @return {jQuery}
+	 */
+	SELF.prototype._getToolbar = function ( toolbar, $element ) {
+		const $toolbar = $( '<span>' );
+
+		$.each( toolbar, function ( icon, callback ) {
+			const $link = $( '<a>' ).attr( 'href', '#' );
+			$link.prepend( '<span class="glyphicon glyphicon-' + icon +
+					'" aria-hidden="true"></span>', ' ' );
+
+			$link.click( function () {
+				if ( callback() ) {
+					$element.click();// close popover
+				}
+
+				return false;
+			} );
+			$toolbar.append( $link, ' ' );
+		} );
+
+		return $toolbar;
+	};
+
+	/**
+	 * @private
+	 */
+	SELF.prototype._createLookupService = function ( $element, triple ) {
+		const self = this;
+		const type = $element.data( 'type' );
+		const sparql = $element.data( 'sparql' );
+
+		return function ( params, success, failure ) {
+			$.when(
+				self._searchEntitiesSparql( params.data.term, type, triple, sparql ),
+				self._searchEntities( params.data.term, type )
+			).done( function ( r1, r2 ) {
+
+				self._addItemMetaData( $element, r1.concat( r2 ) );
+
+				if ( r1.length > 0 ) {
+					r1 = [ {
+						text: i18n.getMessage( 'wdqs-ve-sb-suggestions', 'Suggestions' ),
+						children: r1
+					} ];
+				}
+
+				if ( r2.length > 0 && r1.length > 0 ) {
+					r2 = [ {
+						text: i18n.getMessage( 'wdqs-ve-sb-other', 'Other' ),
+						children: r2
+					} ];
+				}
+
+				success( {
+					results: r1.concat( r2 )
+				} );
+			} );
+		};
+	};
+
+	/**
+	 * @private
+	 */
+	SELF.prototype._addItemMetaData = function ( $element, items ) {
+		const data = {};
+
+		for ( const item of items ) {
+			if ( !data[item.data.id] ) {
+				data[item.data.id] = {};
+			}
+
+			data[item.data.id].text = item.text;
+
+			if ( item.data.propertyId ) {
+				data[item.data.id].propertyId = item.data.propertyId;
+			}
+		}
+
+		$element.data( 'items', data );
+	};
+
+	/**
+	 * @private
+	 * @param {string} term
+	 * @param {string} type
+	 * @param {Object} triple
+	 * @param {string} [sparql]
+	 * @return {string}
+	 */
+	SELF.prototype._getSparqlTemplate = function ( term, type, triple, sparql ) {
+		const definition = this._getSparqlTemplateDefinition( term, type, triple, sparql );
+		let template = typeof definition === 'function' ? definition.apply( this ) : definition;
+
+		if ( sparql ) {
+			template = template.replace( '{SPARQL}', sparql );
+		}
+
+		return template;
+	};
+
+	/**
+	 * @private
+	 * @return {string|Function|null}
+	 */
+	SELF.prototype._getSparqlTemplateDefinition = function ( term, type, triple, sparql ) {
+		if ( sparql ) {
+			const query = this._queryTemplater.getSparqlQueries();
+			if ( term ) {
+				return query.search;
+			}
+
+			return query.suggest;
+		}
+
+		const query = this._queryTemplater.getQueriesByEntityType( type );
+		if ( term && term.trim() !== '' ) {
+			if ( !triple ) {
+				return null;
+			}
+
+			return query.search;
+
+		} else {
+			if ( type === 'property' ) {
+				if ( !triple ) {
+					return query.genericSuggest;
+				}
+
+				if ( triple.object.startsWith( '?' ) ) {
+					return query.seeAlso;
+				}
+			} else {
+				if ( !triple ) {
+					return query.genericSuggest;
+				}
+			}
+			return query.suggest;
+		}
+
+	};
+
+	/**
+	 * @private
+	 */
+	SELF.prototype._searchEntitiesSparqlCreateQuery = function ( term, type, triple, sparql ) {
+		let query = this._getSparqlTemplate( term, type, triple, sparql );
+
+		function findFirstStringProperty( predicate ) {
+			if ( typeof predicate === 'string' ) {
+				return predicate;
+			} else {
+				return findFirstStringProperty( predicate.items[0] );
+			}
+		}
+
+		if ( query ) {
+			if ( triple ) {
+				query = query
+					.replace( '{PROPERTY_URI}', findFirstStringProperty( triple.predicate ) )
+					.replace( '{ITEM_URI}', triple.object );
+			}
+			if ( term ) {
+				query = query.replace( '{TERM}', term );
+			}
+
+			query = query.replace( /\{LANGUAGE\}/g, $.i18n && $.i18n().locale || 'en' );
+		}
+
+		return query;
+	};
+
+	/**
+	 * @private
+	 */
+	SELF.prototype._searchEntitiesSparql = function ( term, type, triple, sparql ) {
+		const deferred = $.Deferred();
+
+		const query = this._searchEntitiesSparqlCreateQuery( term, type, triple, sparql );
+		if ( !query ) {
+			return deferred.resolve( [] ).promise();
+		}
+
+		this._sparqlApi.query( query, SPARQL_TIMEOUT ).done( function ( data ) {
+			const r = data.results.bindings.map( function ( d ) {
+				const id = d.id.value.split( '/' ).pop();
+				const propertyId = d.property && d.property.value.split( '/' ).pop() || null;
+				return {
+					id,
+					text: d.label && d.label.value || id,
+					data: {
+						id,
+						propertyId,
+						description: d.description && d.description.value || '',
+						rank: d.rank && d.rank.value || null
+					}
+				};
+			} );
+
+			deferred.resolve( r );
+		} ).always( function () {
+			deferred.resolve( [] );
+		} );
+
+		return deferred.promise();
+	};
+
+	/**
+	 * @private
+	 */
+	SELF.prototype._searchEntities = function ( term, type ) {
+		const deferred = $.Deferred();
+
+		if ( !term || term.trim() === '' ) {
+			return deferred.resolve( [] ).promise();
+		}
+
+		this._api.searchEntities( term, type ).done( function ( data ) {
+			const r = data.search.map( function ( d ) {
+				return {
+					id: d.id,
+					text: d.label || d.id,
+					data: d
+				};
+			} );
+			deferred.resolve( r );
+		} );
+
+		return deferred.promise();
+	};
+
+	/**
+	 * @private
+	 */
+	SELF.prototype._renderSelect2 = function ( $select, $element, triple ) {
+		const formatter = function ( item, li ) {
+			if ( !item.data ) {
+				return item.text;
+			}
+
+			return $( '<span>' )
+				.append(
+					$( '<b>' )
+						.text( item.text + ' (' + item.data.id + ')' ) // TODO parentheses should be i18n-ed
+				)
+				.add( $( '<br>' ) )
+				.add(
+					$( '<small>' )
+						.text( item.data.description )
+				);
+
+		};
+		const transport = this._createLookupService( $element, triple );
+
+		$select.select2( {
+			width: 'auto',
+			templateResult: formatter,
+			ajax: {
+				delay: 250,
+				transport
+			},
+			cache: true
+		} );
+	};
+
+	return SELF;
+}( jQuery ) );

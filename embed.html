@@ -370,17 +370,21 @@ body {
 						<span class="dropup"><span class="caret download-caret"></span></span>
 					</a>
 					<ul class="dropdown-menu download-dropdown-menu" role="menu">
-							<li><a id="downloadJSON" href="#"><span class="fa fa-file-code-o" aria-hidden="true"></span> <span data-i18n="wdqs-app-result-json"></span></a></li>
-							<li><a id="downloadFull-JSON" href="#"><span class="fa fa-file-code-o" aria-hidden="true"></span> <span data-i18n="wdqs-app-result-json-verbose"></span></a></li>
+							<li><a id="downloadJSON" href="#"><span data-i18n="wdqs-app-result-json"></span></a></li>
+							<li><a id="downloadFull-JSON" href="#"><span data-i18n="wdqs-app-result-json-verbose"></span></a></li>
 							<li role="separator" class="divider"></li>
-							<li><a id="downloadSimple-TSV" href="#"><span class="fa fa-file-excel-o" aria-hidden="true"></span> <span data-i18n="wdqs-app-result-tsv"></span></a></li>
-							<li><a id="downloadTSV" href="#"><span class="fa fa-file-excel-o" aria-hidden="true"></span> <span data-i18n="wdqs-app-result-tsv-verbose"></span></a></li>
+							<li><a id="downloadSimple-TSV" href="#"><span data-i18n="wdqs-app-result-tsv"></span></a></li>
+							<li><a id="downloadTSV" href="#"><span data-i18n="wdqs-app-result-tsv-verbose"></span></a></li>
 							<li role="separator" class="divider"></li>
-							<li><a id="downloadCSV" href="#"><span class="fa fa-file-excel-o" aria-hidden="true"></span> <span data-i18n="wdqs-app-result-csv"></span></a></li>
+							<li><a id="downloadCSV" href="#"><span data-i18n="wdqs-app-result-csv"></span></a></li>
 							<li role="separator" class="divider"></li>
-							<li><a id="downloadHTML" href="#"><span class="fa fa-file-code-o" aria-hidden="true"></span> <span data-i18n="wdqs-app-result-html"></span></a></li>
+							<li><a id="downloadHTML" href="#"><span data-i18n="wdqs-app-result-html"></span></a></li>
 							<li role="separator" class="divider"></li>
-							<li><a id="downloadSVG" href="#"><span class="fa fa-file-image-o" aria-hidden="true"></span> <span data-i18n="wdqs-app-result-svg"></span></a></li>
+							<li><a id="downloadSVG" href="#"><span data-i18n="wdqs-app-result-svg"></span></a></li>
+							<li role="separator" class="divider"></li>
+							<li><a id="downloadGeoJSON" href="#"><span data-i18n="wdqs-app-result-geojson"></span></a></li>
+							<li><a id="downloadGPX" href="#"><span data-i18n="wdqs-app-result-gpx"></span></a></li>
+							<li><a id="downloadKML" href="#"><span data-i18n="wdqs-app-result-kml"></span></a></li>
 					</ul>
 				</li>
 				<li>
@@ -473,7 +477,6 @@ body {
 	<script src="node_modules/leaflet-minimap/dist/Control.MiniMap.min.js"></script>
 	<script src="node_modules/d3/d3.js"></script>
 	<script src="node_modules/dimple-js/dist/dimple.latest.js"></script>
-	<script src="node_modules/js-cookie/src/js.cookie.js"></script>
 	<script src="node_modules/vis-network/dist/vis-network.js"></script>
 	<script src="node_modules/vis-timeline/standalone/umd/vis-timeline-graph2d.js"></script>
 	<script src="node_modules/select2/dist/js/select2.js"></script>
@@ -505,49 +508,8 @@ body {
 
 	<!-- endbuild -->
 
-	<!-- build:js js/embed.wdqs.min.js -->
-	<script src="wikibase/config.js"></script>
-	<script src="wikibase/queryService/VariableNames.js"></script>
-	<script src="wikibase/queryService/ui/i18n/getMessage.js"></script>
-	<script src="wikibase/queryService/ui/dialog/QueryExampleDialog.js"></script>
-	<script src="wikibase/queryService/ui/ResultView.js"></script>
-	<script src="wikibase/queryService/ui/resultBrowser/helper/FormatterHelper.js"></script>
-	<script src="wikibase/queryService/ui/resultBrowser/helper/Options.js"></script>
-	<script src="wikibase/queryService/ui/resultBrowser/AbstractResultBrowser.js"></script>
-	<script src="wikibase/queryService/ui/resultBrowser/AbstractChartResultBrowser.js"></script>
-	<script src="wikibase/queryService/ui/resultBrowser/AbstractDimpleChartResultBrowser.js"></script>
-	<script src="wikibase/queryService/ui/resultBrowser/ImageResultBrowser.js"></script>
-	<script src="wikibase/queryService/ui/resultBrowser/TableResultBrowser.js"></script>
-	<script src="wikibase/queryService/ui/resultBrowser/helper/EditorData.js"></script>
-	<script src="wikibase/queryService/ui/resultBrowser/helper/EditorMarker.js"></script>
-	<script src="wikibase/queryService/ui/resultBrowser/EditorResultBrowser.js"></script>
-	<script src="wikibase/queryService/ui/resultBrowser/CoordinateResultBrowser.js"></script>
-	<script src="wikibase/queryService/ui/resultBrowser/TreeMapResultBrowser.js"></script>
-	<script src="wikibase/queryService/ui/resultBrowser/TreeResultBrowser.js"></script>
-	<script src="wikibase/queryService/ui/resultBrowser/BubbleChartResultBrowser.js"></script>
-	<script src="wikibase/queryService/ui/resultBrowser/LineChartResultBrowser.js"></script>
-	<script src="wikibase/queryService/ui/resultBrowser/BarChartResultBrowser.js"></script>
-	<script src="wikibase/queryService/ui/resultBrowser/ScatterChartResultBrowser.js"></script>
-	<script src="wikibase/queryService/ui/resultBrowser/AreaChartResultBrowser.js"></script>
-	<script src="wikibase/queryService/ui/resultBrowser/TimelineResultBrowser.js"></script>
-	<script src="wikibase/queryService/ui/resultBrowser/MultiDimensionResultBrowser.js"></script>
-	<script src="wikibase/queryService/ui/resultBrowser/GraphResultBrowser.js"></script>
-	<script src="wikibase/queryService/ui/resultBrowser/GraphResultBrowserNodeBrowser.js"></script>
-	<script src="wikibase/queryService/ui/resultBrowser/PolestarResultBrowser.js"></script>
-	<script src="wikibase/queryService/api/Sparql.js"></script>
-	<script src="wikibase/queryService/api/QuerySamples.js"></script>
-	<script src="wikibase/queryService/api/EntityInLanguageCache.js"></script>
-	<script src="wikibase/queryService/api/Wikibase.js"></script>
-	<script src="wikibase/queryService/api/Tracking.js"></script>
-	<script src="wikibase/queryService/api/UrlShortener.js"></script>
-	<script src="wikibase/queryService/RdfNamespaces.js"></script>
-	<script src="wikibase/queryService/ui/Banner.js"></script>
-	<script src="wikibase/queryService/ui/queryHelper/QueryHelper.js"></script>
-	<script src="wikibase/queryService/ui/queryHelper/SparqlQuery.js"></script>
-	<script src="wikibase/queryService/ui/queryHelper/SelectorBox.js"></script>
-	<script src="wikibase/queryService/ui/queryHelper/QueryTemplate.js"></script>
-	<script src="wikibase/queryService/ui/toolbar/ActionBar.js"></script>
-	<script src="wikibase/embedInit.js"></script>
+	<!-- build:mjs wikibase/embedInit.mjs -->
+	<script src="wikibase/embedInit.mjs" type="module"></script>
 	<!-- endbuild -->
 </body>
 </html>
