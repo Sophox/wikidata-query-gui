@@ -1,0 +1,48 @@
+{
+  "api": {
+    "sparql": {
+      "uri": "/sparql",
+      "engine": "qlever",
+      "dataUpdatedSubject": "https://www.openstreetmap.org"
+    },
+    "wikibase": {
+      "uri": "https://wiki.openstreetmap.org/w/api.php"
+    },
+    "examples": {
+      "server": "https://wiki.openstreetmap.org/",
+      "apiPath": "w/api.php",
+      "pageTitle": "Sophox/Example_queries/Raw",
+      "pagePathElement": "wiki/"
+    },
+    "osm": {
+      "//": "oauth2_redirect_uri is deliberately unset: land.html next to the current page is used. Register every deployment's land.html URL (e.g. https://sophox.org/land.html) as a redirect URI of this OSM OAuth2 app; one app can list several.",
+      "version": "0.5",
+      "program": "Sophox",
+      "baseurl": "https://www.openstreetmap.org",
+      "apiurl": "https://api.openstreetmap.org",
+      "oauth2_client_id": "bL2oiD7HFZjV9eWSjHHkRylCs27l7AYs0peStzpIxV0"
+    }
+  },
+  "brand": {
+    "title": "OSM Sophox",
+    "logo": "logo.svg",
+    "favicon": "favicon.ico",
+    "copyrightUrl": "https://www.openstreetmap.org/copyright"
+  },
+  "//bannerName": "No Wikidata banner (query-builder, graph-split, blazegraph-deprecation, qlever-migration) applies to Sophox",
+  "bannerName": "",
+  "prefixes": {},
+  "localOverrides": {
+    "api": {
+      "osm": {
+        "//": "PLACEHOLDER: register an app at https://master.apis.dev.openstreetmap.org/oauth2/applications with redirect URI http://127.0.0.1:8080/land.html (plain http is allowed only for 127.0.0.1), scopes read_prefs and write_api, and put its client id here. Applies on localhost, 127.0.0.1 and file:// only.",
+        "baseurl": "https://master.apis.dev.openstreetmap.org",
+        "apiurl": "https://master.apis.dev.openstreetmap.org",
+        "oauth2_client_id": "TODO_REGISTER_DEV_OSM_OAUTH2_CLIENT_ID"
+      },
+      "sparql": {
+        "uri": "http://sophox.localhost/sparql"
+      }
+    }
+  }
+}

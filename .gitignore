@@ -10,7 +10,6 @@ npm-debug.log
 style.css
 target
 *.log
-custom-config.json
 tests/specs/log/*.mp4
 tests/specs/log/*.png
 tests/selenium/log/*.png

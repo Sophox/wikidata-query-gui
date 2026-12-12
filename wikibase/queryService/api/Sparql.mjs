@@ -23,6 +23,7 @@ export const Sparql = ( function ( $ ) {
 	};
 
 	const DEFAULT_LANGUAGE = 'en';
+	const DEFAULT_DATA_UPDATED_SUBJECT = 'http://www.wikidata.org';
 
 	/**
 	 * SPARQL API for the Wikibase query service
@@ -37,13 +38,15 @@ export const Sparql = ( function ( $ ) {
 	 * @param {string} serviceUri URI to the SPARQL service endpoint
 	 * @param {string} [language]
 	 * @param {string} [engine]
+	 * @param {string} [dataUpdatedSubject] URI of the subject that carries schema:dateModified
 	 */
-	function SELF( serviceUri, language, engine ) {
+	function SELF( serviceUri, language, engine, dataUpdatedSubject ) {
 		if ( !serviceUri ) {
 			throw new Error( 'serviceUri missing' );
 		}
 		this._serviceUri = serviceUri;
 		this._engine = engine;
+		this._dataUpdatedSubject = dataUpdatedSubject || DEFAULT_DATA_UPDATED_SUBJECT;
 		this._language = language || DEFAULT_LANGUAGE;
 	}
 
@@ -63,6 +66,12 @@ export const Sparql = ( function ( $ ) {
 	 * @private
 	 */
 	SELF.prototype._engine = null;
+
+	/**
+	 * @property {string}
+	 * @private
+	 */
+	SELF.prototype._dataUpdatedSubject = null;
 
 	/**
 	 * @property {number}
@@ -123,7 +132,7 @@ export const Sparql = ( function ( $ ) {
 		// Cache the update time only for a minute
 		const deferred = $.Deferred();
 		const query = encodeURI( 'prefix schema: <http://schema.org/> '
-				+ 'SELECT * WHERE {<http://www.wikidata.org> schema:dateModified ?y}' );
+				+ 'SELECT * WHERE {<' + this._dataUpdatedSubject + '> schema:dateModified ?y}' );
 		const url = this._serviceUri + '?query=' + query + '&nocache='
 				+ Math.floor( Date.now() / 60000 );
 		const settings = {

@@ -138,6 +138,7 @@ module.exports = function ( grunt ) {
 						expand: true,
 						flatten: true,
 						src: [
+							'throbbler.gif',
 							'**/leaflet-fullscreen/**/*.png'
 						],
 						dest: buildFolder + '/css/',
@@ -157,6 +158,7 @@ module.exports = function ( grunt ) {
 						cwd: './',
 						src: [
 							'*.html',
+							'github.svg', 'templates.mustache',
 							'logo.svg', 'logo-embed.svg', 'robots.txt', 'favicon.*'
 						],
 						dest: buildFolder
@@ -187,6 +189,14 @@ module.exports = function ( grunt ) {
 							'default-config.json'
 						],
 						dest: buildFolder + '/default-config.json',
+						filter: 'isFile'
+					},
+					{ // Sophox overrides
+						expand: false,
+						src: [
+							'custom-config.json'
+						],
+						dest: buildFolder + '/custom-config.json',
 						filter: 'isFile'
 					}
 				]
@@ -299,9 +309,6 @@ module.exports = function ( grunt ) {
 			formatPatchDeploy: { // generate patch file for deploy commit(s)
 				command: 'git -C ' + buildFolder + ' format-patch --output-directory .. @{u}'
 			}
-		},
-		'auto_install': {
-			local: {}
 		}
 	} );
 
@@ -369,8 +376,10 @@ module.exports = function ( grunt ) {
 	grunt.registerTask( 'build', [
 		'clean', 'create_build'
 	] );
+	// 'auto_install' ('npm install --production') is dropped: with npm >= 7 it prunes the devDependencies
+	// that the build itself needs (grunt-usemin, ...). Run 'npm ci' before building instead.
 	grunt.registerTask( 'create_build', [
-		'auto_install', 'only_build'
+		'only_build'
 	] );
 	grunt.registerTask( 'only_build', [
 		'less', 'copy', 'useminPrepare', 'concat', 'cssmin', 'uglify', 'filerev', 'rollup', 'usemin', 'htmlmin', 'merge-i18n'
