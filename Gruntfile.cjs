@@ -158,7 +158,7 @@ module.exports = function ( grunt ) {
 						cwd: './',
 						src: [
 							'*.html',
-							'github.svg', 'templates.mustache',
+							'github.svg', 'templates.mustache', 'land.js',
 							'logo.svg', 'logo-embed.svg', 'robots.txt', 'favicon.*'
 						],
 						dest: buildFolder
