@@ -1,0 +1,41 @@
+name: Test
+
+on:
+  push:
+    branches: [master, qlever]
+  pull_request:
+  workflow_dispatch:
+
+# A newer push to the same branch or PR cancels the run it replaces.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+# The two jobs run side by side: lint and unit tests take about a minute, the production build about two.
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npx grunt test
+
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      # Only the unit tests need a browser.
+      PUPPETEER_SKIP_CHROMIUM_DOWNLOAD: "true"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm run build
