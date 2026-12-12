@@ -637,6 +637,7 @@ export const App = ( function ( $, window, _, moment ) {
 		// The popover is created once; its title and content are read from `status` whenever it is shown
 		$label.popover( {
 			html: true,
+			animation: false,
 			trigger: 'manual',
 			placement: 'top',
 			title: function () {
@@ -695,7 +696,9 @@ export const App = ( function ( $, window, _, moment ) {
 
 		$label.on( 'mouseenter', function () {
 			isHovering = true;
-			// The popover appears as soon as the answer is in, for as long as the pointer is still here
+			// Show the last answer at once, if there is one; the new answer replaces it when it arrives.
+			// Without an answer yet, the popover appears as soon as it is in, for as long as the pointer is still here.
+			showPopover();
 			updateDataStatus();
 		} ).on( 'mouseleave', function () {
 			isHovering = false;

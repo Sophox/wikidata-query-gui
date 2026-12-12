@@ -242,7 +242,8 @@ export const CoordinateResultBrowser = ( function ( $, L, d3, _, wellknown, wind
 
 		// mini map
 		const options = { zoomLevelOffset: -7, toggleDisplay: true };
-		new L.Control.MiniMap( new L.TileLayer( TILE_LAYER.wikimedia.url, TILE_LAYER.wikimedia.url.options ), options ).addTo( this._map );
+		const miniLayer = this._getTileLayerConfig();
+		new L.Control.MiniMap( new L.TileLayer( miniLayer.url, miniLayer.options ), options ).addTo( this._map );
 	};
 
 	/**
@@ -584,14 +585,21 @@ export const CoordinateResultBrowser = ( function ( $, L, d3, _, wellknown, wind
 	/**
 	 * @private
 	 */
-	SELF.prototype._setTileLayer = function () {
-		let layer = TILE_LAYER.osm;
-
+	SELF.prototype._getTileLayerConfig = function () {
 		if ( window.location.host === 'query.wikidata.org' ||
 				window.location.host === 'localhost' ||
 				window.location.host.endsWith( '.wmflabs.org' ) ) {
-			layer = TILE_LAYER.wikimedia;
+			return TILE_LAYER.wikimedia;
 		}
+
+		return TILE_LAYER.osm;
+	};
+
+	/**
+	 * @private
+	 */
+	SELF.prototype._setTileLayer = function () {
+		const layer = this._getTileLayerConfig();
 
 		L.tileLayer( layer.url, layer.options ).addTo( this._map );
 	};

@@ -12,12 +12,6 @@ export const EditorResultBrowser = ( function ( $, L, window ) {
 			options: {
 				attribution: '&copy; <a href="https://osm.org/copyright">OpenStreetMap</a> contributors'
 			}
-		},
-		'Wikimedia': {
-			url: 'https://maps.wikimedia.org/osm-intl/{z}/{x}/{y}{r}.png',
-			options: {
-				attribution: '<a href="https://maps.wikimedia.org/">Wikimedia</a> | &copy; <a href="https://openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-			}
 		}
 	};
 
@@ -92,7 +86,7 @@ export const EditorResultBrowser = ( function ( $, L, window ) {
 
 		let center = [ 0, 0 ];
 		if ( userInfo && userInfo.home ) {
-			center = [ userInfo.home.lon, userInfo.home.lat ];
+			center = [ userInfo.home.lat, userInfo.home.lon ];
 		}
 
 		this._markerLayer = new EditorMarker( {

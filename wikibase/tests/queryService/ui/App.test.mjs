@@ -140,11 +140,12 @@ import { RdfNamespaces } from '../../../queryService/RdfNamespaces.mjs';
 
 		this.$label.trigger( 'mouseenter' );
 		assert.strictEqual( this.requests.length, 1, 'one request per hover' );
-		assert.strictEqual( $( '.popover.in' ).length, 0, 'nothing to show before the answer' );
+		assert.strictEqual( $( '.popover.in' ).length, 1, 'the previous answer is shown at once' );
+		assert.strictEqual( $( '.popover-title' ).text(), 'noon' );
 
 		this.requests[0].resolve( '1:00 PM, Dec 1, 2026', 60 * 20 );
-		assert.strictEqual( $( '.popover.in' ).length, 1, 'shown without a second mouseenter' );
-		assert.strictEqual( $( '.popover-title' ).text(), '1:00 PM, Dec 1, 2026' );
+		assert.strictEqual( $( '.popover.in' ).length, 1, 'still shown, without a second mouseenter' );
+		assert.strictEqual( $( '.popover-title' ).text(), '1:00 PM, Dec 1, 2026', 'and refreshed by the new answer' );
 		assert.ok( $( '.popover-content .badge' ).text().length > 0, 'content has the age' );
 		assert.ok( this.$label.find( 'a.badge.list-group-item-danger' ).length === 1, 'the same answer updates the badge' );
 		assert.strictEqual( this.requests.length, 1, 'still just one request' );
@@ -165,14 +166,16 @@ import { RdfNamespaces } from '../../../queryService/RdfNamespaces.mjs';
 
 		this.$label.trigger( 'mouseenter' );
 		this.$label.trigger( 'mouseleave' );
-		this.requests[0].resolve( 'noon', 30 );
 		assert.strictEqual( $( '.popover.in' ).length, 0 );
+		this.requests[0].resolve( 'noon', 30 );
+		assert.strictEqual( $( '.popover.in' ).length, 0, 'the late answer does not bring it back' );
 	} );
 
 	QUnit.test( 'hovering during the initial request reuses it', function ( assert ) {
 		this.app._initDataUpdated();
 		this.$label.trigger( 'mouseenter' );
 		assert.strictEqual( this.requests.length, 1, 'no second request while one is in flight' );
+		assert.strictEqual( $( '.popover.in' ).length, 0, 'nothing to show before the first answer' );
 
 		this.requests[0].resolve( 'noon', 30 );
 		assert.strictEqual( $( '.popover.in' ).length, 1 );
