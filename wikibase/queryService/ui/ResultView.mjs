@@ -156,6 +156,13 @@ export const ResultView = ( function ( $, download, window ) {
 			object: null,
 			$element: null
 		},
+		Editor: {
+			icon: 'glyphicon-map-marker',
+			label: [ 'sophox-app-resultbrowser-editor', 'Map Editor' ],
+			class: 'EditorResultBrowser',
+			object: null,
+			$element: null
+		},
 		Map: {
 			icon: 'glyphicon-map-marker',
 			label: [ 'wdqs-app-resultbrowser-map', 'Map' ],
@@ -788,23 +795,36 @@ export const ResultView = ( function ( $, download, window ) {
 		$( window ).off( 'scroll.resultBrowser' );
 		$( window ).off( 'resize.resultBrowser' );
 		this._actionBar.show( 'wdqs-action-render', '', 'success', 100 );
+		function afterDraw() {
+			$( '#MJX-CHTML-styles' ).replaceWith( MathJax.chtmlStylesheet() );
+			self._actionBar.hide();
+
+			const title = self._query.match( /#title:(.*)/ );
+
+			if ( title && title[ 1 ] ) {
+				self._actionBar.show( title[ 1 ], '' );
+			}
+		}
+
+		function onDrawError( e ) {
+			self._drawErrorResult( resultBrowser );
+
+			window.console.error( e );
+		}
+
 		window.setTimeout( function () {
 			try {
 				$( '#query-result' ).show();
 				MathJax.startup.output.clearCache();
-				resultBrowser.draw( $( '#query-result' ) );
-				$( '#MJX-CHTML-styles' ).replaceWith( MathJax.chtmlStylesheet() );
-				self._actionBar.hide();
-
-				const title = self._query.match( /#title:(.*)/ );
-
-				if ( title && title[ 1 ] ) {
-					self._actionBar.show( title[ 1 ], '' );
+				const drawn = resultBrowser.draw( $( '#query-result' ) );
+				if ( drawn && typeof drawn.then === 'function' ) {
+					// Asynchronous result browsers (e.g. the Map Editor) report errors via the promise
+					drawn.then( afterDraw ).catch( onDrawError );
+				} else {
+					afterDraw();
 				}
 			} catch ( e ) {
-				self._drawErrorResult( resultBrowser );
-
-				window.console.error( e );
+				onDrawError( e );
 			}
 
 			self._handleQueryResultBrowsers();

@@ -2,6 +2,7 @@ import { AreaChartResultBrowser } from './AreaChartResultBrowser.mjs';
 import { BarChartResultBrowser } from './BarChartResultBrowser.mjs';
 import { BubbleChartResultBrowser } from './BubbleChartResultBrowser.mjs';
 import { CoordinateResultBrowser } from './CoordinateResultBrowser.mjs';
+import { EditorResultBrowser } from './EditorResultBrowser.mjs';
 import { GraphResultBrowser } from './GraphResultBrowser.mjs';
 import { GraphResultBrowserNodeBrowser } from './GraphResultBrowserNodeBrowser.mjs';
 import { ImageResultBrowser } from './ImageResultBrowser.mjs';
@@ -19,6 +20,7 @@ export const ResultBrowser = {
 	BarChartResultBrowser,
 	BubbleChartResultBrowser,
 	CoordinateResultBrowser,
+	EditorResultBrowser,
 	GraphResultBrowser,
 	GraphResultBrowserNodeBrowser,
 	ImageResultBrowser,

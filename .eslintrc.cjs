@@ -78,5 +78,21 @@ module.exports = {
 		'unicorn/prefer-date-now': 'off',
 		'unicorn/prefer-includes': 'off',
 		'unicorn/prefer-string-slice': 'off'
-	}
+	},
+	overrides: [
+		{
+			// Sophox Map Editor: OSM tag and column names like tag_1, async/await with native promises,
+			// and console diagnostics for editors of the data
+			files: [
+				'wikibase/queryService/ui/resultBrowser/EditorResultBrowser.mjs',
+				'wikibase/queryService/ui/resultBrowser/helper/Editor*.mjs',
+				'wikibase/tests/queryService/ui/resultBrowser/helper/EditorData.test.mjs'
+			],
+			rules: {
+				camelcase: 'off',
+				'no-console': 'off',
+				'promise/no-native': 'off'
+			}
+		}
+	]
 };

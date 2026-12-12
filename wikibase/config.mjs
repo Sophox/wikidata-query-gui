@@ -39,7 +39,9 @@ export const CONFIG = ( function ( window, $ ) {
 
 	const hostname = window.location.hostname.toLowerCase();
 
-	if ( hostname === '' || hostname === 'localhost' || hostname === '127.0.0.1' ) {
+	const isLocal = hostname === '' || hostname === 'localhost' || hostname === '127.0.0.1';
+
+	if ( isLocal ) {
 		// Override for local debugging
 		presets.i18nLoad = function ( lang ) {
 			return $.when(
@@ -57,7 +59,12 @@ export const CONFIG = ( function ( window, $ ) {
 	 * @return {Object}
 	 */
 	function getEffectiveConfig() {
-		return $.extend( true, {}, presets, defaultConfig, customConfig );
+		const config = $.extend( true, {}, presets, defaultConfig, customConfig );
+		if ( isLocal && config.localOverrides ) {
+			// Sophox: e.g. use the OSM dev server and OAuth client when served from localhost
+			$.extend( true, config, config.localOverrides );
+		}
+		return config;
 	}
 
 	/**
