@@ -266,6 +266,11 @@ export const ResultView = ( function ( $, download, window ) {
 	 * @private
 	 */
 	SELF.prototype._init = function () {
+		// Deployments can hide result views, see `disabledResultBrowsers` in the config
+		this._resultBrowsers = Object.fromEntries(
+			Object.entries( this._resultBrowsers ).filter( ( [ key ] ) => !SELF.disabledResultBrowsers.includes( key ) )
+		);
+
 		if ( !this._trackingApi ) {
 			this._trackingApi = api.getTrackingServiceBasedOnGlobalContext();
 		}
@@ -775,7 +780,7 @@ export const ResultView = ( function ( $, download, window ) {
 	/**
 	 * @private
 	 */
-	SELF.prototype._drawErrorResult = function ( resultBrowser ) {
+	SELF.prototype._drawErrorResult = function ( resultBrowser, reason ) {
 		const data = _.find( this._resultBrowsers, function ( browser ) {
 			if ( browser.object === resultBrowser ) {
 				return browser;
@@ -783,7 +788,12 @@ export const ResultView = ( function ( $, download, window ) {
 		} );
 
 		this._resultBrowsers.Table.object.draw( $( '#query-result' ) );
-		this._actionBar.show( 'wdqs-action-error-display', data && data.label || null, 'warning' );
+		let extraText = data && data.label || null;
+		if ( reason ) {
+			// Sophox: say why, e.g. the Map Editor's "Query has no id column"
+			extraText = extraText ? extraText + ' - ' + reason : reason;
+		}
+		this._actionBar.show( 'wdqs-action-error-display', extraText, 'warning' );
 	};
 
 	/**
@@ -807,7 +817,7 @@ export const ResultView = ( function ( $, download, window ) {
 		}
 
 		function onDrawError( e ) {
-			self._drawErrorResult( resultBrowser );
+			self._drawErrorResult( resultBrowser, e && e.message );
 
 			window.console.error( e );
 		}
@@ -894,6 +904,13 @@ export const ResultView = ( function ( $, download, window ) {
 	SELF.prototype.setLanguage = function ( language ) {
 		this._queryExampleDialog.setLanguage( language );
 	};
+
+	/**
+	 * Keys of `_resultBrowsers` to leave out; set before the first instance is created.
+	 *
+	 * @property {string[]}
+	 */
+	SELF.disabledResultBrowsers = [];
 
 	return SELF;
 

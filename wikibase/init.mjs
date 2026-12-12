@@ -9,6 +9,7 @@ import { TooltipRdf } from './queryService/ui/editor/tooltip/Rdf.mjs';
 import { FormatterHelper } from './queryService/ui/resultBrowser/helper/FormatterHelper.mjs';
 import { RdfNamespaces } from './queryService/RdfNamespaces.mjs';
 import { App } from './queryService/ui/App.mjs';
+import { ResultView } from './queryService/ui/ResultView.mjs';
 import { QueryHelper } from './queryService/ui/queryHelper/QueryHelper.mjs';
 import { SelectorBox } from './queryService/ui/queryHelper/SelectorBox.mjs';
 import Cookies from '../node_modules/js-cookie/dist/js.cookie.mjs';
@@ -122,6 +123,8 @@ import Cookies from '../node_modules/js-cookie/dist/js.cookie.mjs';
 		}
 
 		setLanguage( lang, false, afterLanguageChange );
+
+		ResultView.disabledResultBrowsers = config.disabledResultBrowsers || [];
 
 		app = new App(
 			$( '.wikibase-queryservice ' ),
