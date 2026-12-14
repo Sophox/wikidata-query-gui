@@ -154,6 +154,15 @@ import { Sparql } from '../../queryService/api/Sparql.mjs';
 			new Sparql( '/sparql', 'en', 'qlever' ).queryDataUpdatedTime();
 			assert.ok( decodeURIComponent( ajax.secondCall.args[0] ).includes( '<http://www.wikidata.org> schema:dateModified' ) );
 		} );
+
+		QUnit.test( 'the wiki data time is asked for with its own subject', ( assert ) => {
+			const ajax = sinon.stub( $, 'ajax' ).returns( $.Deferred() );
+			const api = new Sparql( '/sparql', 'en', 'qlever', 'https://www.openstreetmap.org', 'https://wiki.openstreetmap.org' );
+			assert.strictEqual( api.getWikiUpdatedSubject(), 'https://wiki.openstreetmap.org' );
+			api.queryDataUpdatedTime( api.getWikiUpdatedSubject() );
+			assert.ok( decodeURIComponent( ajax.firstCall.args[0] ).includes( '<https://wiki.openstreetmap.org> schema:dateModified' ) );
+			assert.strictEqual( new Sparql( '/sparql', 'en', 'qlever' ).getWikiUpdatedSubject(), null, 'none unless configured' );
+		} );
 	} );
 
 }( jQuery, QUnit, sinon ) );

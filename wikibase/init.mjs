@@ -86,8 +86,8 @@ import Cookies from '../node_modules/js-cookie/dist/js.cookie.mjs';
 
 		$( '#query-form' ).attr( 'action', config.api.sparql.uri );
 		const api = new wikibaseQueryServiceApi.Wikibase( config.api.wikibase.uri, lang );
-		const sparqlApi = new wikibaseQueryServiceApi.Sparql( config.api.sparql.uri, lang, config.api.sparql.engine, config.api.sparql.dataUpdatedSubject );
-		const sparqlApiHelper = new wikibaseQueryServiceApi.Sparql( config.api.sparql.uri, lang, config.api.sparql.engine, config.api.sparql.dataUpdatedSubject );
+		const sparqlApi = new wikibaseQueryServiceApi.Sparql( config.api.sparql.uri, lang, config.api.sparql.engine, config.api.sparql.dataUpdatedSubject, config.api.sparql.wikiUpdatedSubject );
+		const sparqlApiHelper = new wikibaseQueryServiceApi.Sparql( config.api.sparql.uri, lang, config.api.sparql.engine, config.api.sparql.dataUpdatedSubject, config.api.sparql.wikiUpdatedSubject );
 		const querySamplesApi = new wikibaseQueryServiceApi.QuerySamples(
 			lang,
 			config.api.examples

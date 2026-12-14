@@ -39,14 +39,16 @@ export const Sparql = ( function ( $ ) {
 	 * @param {string} [language]
 	 * @param {string} [engine]
 	 * @param {string} [dataUpdatedSubject] URI of the subject that carries schema:dateModified
+	 * @param {string} [wikiUpdatedSubject] URI of the subject that carries schema:dateModified of the wiki data items
 	 */
-	function SELF( serviceUri, language, engine, dataUpdatedSubject ) {
+	function SELF( serviceUri, language, engine, dataUpdatedSubject, wikiUpdatedSubject ) {
 		if ( !serviceUri ) {
 			throw new Error( 'serviceUri missing' );
 		}
 		this._serviceUri = serviceUri;
 		this._engine = engine;
 		this._dataUpdatedSubject = dataUpdatedSubject || DEFAULT_DATA_UPDATED_SUBJECT;
+		this._wikiUpdatedSubject = wikiUpdatedSubject || null;
 		this._language = language || DEFAULT_LANGUAGE;
 	}
 
@@ -72,6 +74,19 @@ export const Sparql = ( function ( $ ) {
 	 * @private
 	 */
 	SELF.prototype._dataUpdatedSubject = null;
+
+	/**
+	 * @property {string|null}
+	 * @private
+	 */
+	SELF.prototype._wikiUpdatedSubject = null;
+
+	/**
+	 * @return {string|null} the subject of the time of the wiki data items, if the config has one
+	 */
+	SELF.prototype.getWikiUpdatedSubject = function () {
+		return this._wikiUpdatedSubject;
+	};
 
 	/**
 	 * @property {number}
@@ -128,11 +143,11 @@ export const Sparql = ( function ( $ ) {
 	 *
 	 * @return {jQuery.Promise}
 	 */
-	SELF.prototype.queryDataUpdatedTime = function () {
+	SELF.prototype.queryDataUpdatedTime = function ( subject ) {
 		// Cache the update time only for a minute
 		const deferred = $.Deferred();
 		const query = encodeURI( 'prefix schema: <http://schema.org/> '
-				+ 'SELECT * WHERE {<' + this._dataUpdatedSubject + '> schema:dateModified ?y}' );
+				+ 'SELECT * WHERE {<' + ( subject || this._dataUpdatedSubject ) + '> schema:dateModified ?y}' );
 		const url = this._serviceUri + '?query=' + query + '&nocache='
 				+ Math.floor( Date.now() / 60000 );
 		const settings = {
