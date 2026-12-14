@@ -196,6 +196,18 @@ export const App = ( function ( $, window, _, moment ) {
 		this._initEditor();
 		this._initQueryHelper();
 		this._initDataUpdated();
+		// The OSM wiki's data items come from a poller that records its time: a few days old is still fine
+		const wikiSubject = this._sparqlApi.getWikiUpdatedSubject && this._sparqlApi.getWikiUpdatedSubject();
+		if ( wikiSubject ) {
+			this._initDataUpdated( {
+				selector: '.wikiDataUpdated',
+				subject: wikiSubject,
+				successWithin: 3 * 24 * 60 * 60,
+				warningWithin: 7 * 24 * 60 * 60,
+				icon: 'glyphicon-book',
+				message: 'wdqs-app-footer-wiki-updated-ago'
+			} );
+		}
 		this._initQuery();
 		this._initRdfNamespaces();
 		this._initHandlers();
@@ -620,9 +632,18 @@ export const App = ( function ( $, window, _, moment ) {
 	/**
 	 * @private
 	 */
-	SELF.prototype._initDataUpdated = function () {
+	SELF.prototype._initDataUpdated = function ( options ) {
 		const self = this;
-		const $label = $( '.dataUpdated' );
+		// Which badge, whose time, how old is still green or yellow (seconds), the glyph and the popover message
+		options = Object.assign( {
+			selector: '.dataUpdated',
+			subject: undefined,
+			successWithin: 60 * 2,
+			warningWithin: 60 * 15,
+			icon: 'glyphicon-refresh',
+			message: 'wdqs-app-footer-updated-ago'
+		}, options );
+		const $label = $( options.selector );
 
 		// What the last answer said: { title, text } on success, { failed: true } if the service did not answer
 		let status = null;
@@ -647,7 +668,7 @@ export const App = ( function ( $, window, _, moment ) {
 				if ( !status || status.failed ) {
 					return '[unable to connect]';
 				}
-				return $.i18n( 'wdqs-app-footer-updated-ago', '<span class="badge">' + status.text + '</span>' );
+				return $.i18n( options.message, '<span class="badge">' + status.text + '</span>' );
 			}
 		} );
 
@@ -663,14 +684,14 @@ export const App = ( function ( $, window, _, moment ) {
 				return request;
 			}
 
-			const current = self._sparqlApi.queryDataUpdatedTime();
+			const current = self._sparqlApi.queryDataUpdatedTime( options.subject );
 			request = current;
 
 			current.done( function ( time, difference ) {
 				let labelClass = 'list-group-item-danger';
-				if ( difference <= 60 * 2 ) {
+				if ( difference <= options.successWithin ) {
 					labelClass = 'list-group-item-success';
-				} else if ( difference <= 60 * 15 ) {
+				} else if ( difference <= options.warningWithin ) {
 					labelClass = 'list-group-item-warning';
 				}
 
@@ -678,7 +699,7 @@ export const App = ( function ( $, window, _, moment ) {
 					title: time,
 					text: moment.duration( -difference, 'seconds' ).humanize( true )
 				};
-				$label.html( $( '<a>' ).addClass( 'glyphicon glyphicon-refresh badge ' + labelClass ).html( ' ' ) );
+				$label.html( $( '<a>' ).addClass( 'glyphicon badge ' + options.icon + ' ' + labelClass ).html( ' ' ) );
 			} ).fail( function () {
 				status = { failed: true };
 			} ).always( function () {

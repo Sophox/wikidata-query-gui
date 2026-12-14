@@ -95,7 +95,7 @@ uses the [OSM wiki](https://wiki.openstreetmap.org/) as the Wikibase (labels, au
 [Sophox/Example_queries/Raw](https://wiki.openstreetmap.org/wiki/Sophox/Example_queries/Raw) as the examples page,
 and turns every Wikidata banner off (`bannerName` is empty, so none of `query-builder`, `graph-split`,
 `blazegraph-deprecation` and `qlever-migration` is shown). `api.sparql.dataUpdatedSubject` is the subject whose `schema:dateModified`
-feeds the "data updated" badge.
+feeds the "data updated" badge; `api.sparql.wikiUpdatedSubject` does the same for a second badge, the time of the OSM wiki data items (green within 3 days, yellow within 7).
 
 The Map Editor (`#defaultView:Editor`, code in `wikibase/queryService/ui/resultBrowser/EditorResultBrowser.mjs` and `helper/Editor*.mjs`, popup templates in `templates.mustache`) logs in to OpenStreetMap with OAuth 2.0 (`api.osm.oauth2_client_id`).
 `oauth2_redirect_uri` is left unset, so the `land.html` next to the page that is being used is the redirect target.

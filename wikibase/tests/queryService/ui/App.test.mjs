@@ -192,4 +192,37 @@ import { RdfNamespaces } from '../../../queryService/RdfNamespaces.mjs';
 		assert.strictEqual( $( '.popover-content' ).text(), '[unable to connect]' );
 	} );
 
+	QUnit.test( 'a second badge has its own limits, glyph and message', function ( assert ) {
+		const $wiki = $( '<span>' ).addClass( 'wikiDataUpdated' ).appendTo( 'body' );
+		const subjects = [];
+		this.app._sparqlApi.queryDataUpdatedTime = ( subject ) => {
+			subjects.push( subject );
+			const deferred = $.Deferred();
+			this.requests.push( deferred );
+			return deferred;
+		};
+		this.app._initDataUpdated( {
+			selector: '.wikiDataUpdated',
+			subject: 'https://wiki.example',
+			successWithin: 3 * 86400,
+			warningWithin: 7 * 86400,
+			icon: 'glyphicon-book',
+			message: 'wiki-message'
+		} );
+		assert.deepEqual( subjects, [ 'https://wiki.example' ], 'asks for the time of its own subject' );
+
+		this.requests[0].resolve( 'noon', 2 * 86400 );
+		assert.strictEqual( $wiki.find( 'a.badge.glyphicon-book.list-group-item-success' ).length, 1, 'two days old is green' );
+		$wiki.trigger( 'mouseenter' );
+		this.requests[1].resolve( 'noon', 5 * 86400 );
+		assert.strictEqual( $wiki.find( 'a.badge.list-group-item-warning' ).length, 1, 'five days old is yellow' );
+		assert.ok( $( '.popover-content' ).text().indexOf( 'wiki-message' ) === 0, 'with its own message' );
+		$wiki.trigger( 'mouseleave' );
+		$wiki.trigger( 'mouseenter' );
+		this.requests[2].resolve( 'noon', 9 * 86400 );
+		assert.strictEqual( $wiki.find( 'a.badge.list-group-item-danger' ).length, 1, 'nine days old is red' );
+
+		$wiki.popover( 'destroy' ).remove();
+	} );
+
 }( jQuery, QUnit, sinon, download ) );

@@ -3,7 +3,8 @@
     "sparql": {
       "uri": "/sparql",
       "engine": "qlever",
-      "dataUpdatedSubject": "https://www.openstreetmap.org"
+      "dataUpdatedSubject": "https://www.openstreetmap.org",
+      "wikiUpdatedSubject": "https://wiki.openstreetmap.org"
     },
     "wikibase": {
       "uri": "https://wiki.openstreetmap.org/w/api.php"
